@@ -25,6 +25,7 @@ import {
 import { inspectCloud, evidenceSummary } from "./evidence.mjs";
 import { routing } from "./sources.mjs";
 import { caseNumber } from "./case-design.mjs";
+import { trackingSummary } from "./tracking.mjs";
 import { testsFor } from "./export.mjs";
 export function handoff(s, who) {
   const target = next(s);
@@ -134,6 +135,7 @@ export function contractExample(s) {
       arkBuild: s.ark?.ref ?? null,
       javaBuild: s.java?.ref ?? null,
       ...evidenceSummary(s),
+      tracking: trackingSummary(s),
       sampleAccepted: false,
       productionEvidence: false,
     },

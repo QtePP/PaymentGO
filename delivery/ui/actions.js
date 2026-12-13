@@ -175,7 +175,7 @@ function download(which) {
       ? [
           "PaymentGo-SR-DEMO-217-" + number(s) + ".md",
           files
-            .filter(([name]) => name.endsWith(".md") && !/^(06|07)-/.test(name))
+            .filter(([name]) => name.endsWith(".md") && !/^(06|07|08)-/.test(name))
             .map(([, txt]) => txt)
             .join("\n---\n\n"),
         ]
@@ -207,7 +207,7 @@ function archivePanel(idx) {
   openPanel(
     "已归档 · PRD v" + h.version,
     `<p>AC-02 缓存 ${h.minutes} 分钟 · ${pair(h)} · ${h.report?.id || "未执行"}</p>
- ${h.report ? results(h.report.cases, false) : ""} <div class="notice">仅保留当时的快照。分支报告能否复用以当前构建与条件为准。</div>`,
+ ${h.report ? results(h.report.cases, false) : ""}${h.tracking?.length ? `<h4>打点演练 · 历史构建</h4>${h.tracking.map((r) => `<div class="kv"><span>${r.traceId}　${r.label}</span><b>${trackLabels[r.data.verdict]}</b></div>`).join("")}` : ""} <div class="notice">仅保留当时的快照。分支报告能否复用以当前构建与条件为准。</div>`,
     btn("返回记录", "close", "outline"),
     "wide",
   );
@@ -223,7 +223,7 @@ function notice(err) {
 function save() {
   if (live || loadError) return;
   try {
-    sessionStorage.setItem(cacheKey, JSON.stringify({ who, page, events }));
+    sessionStorage.setItem(cacheKey, JSON.stringify({ who, page, events, sampleKey }));
   } catch (err) {
     storageOK = false;
   }
@@ -239,7 +239,7 @@ async function submit(answer) {
   if (loadError) throw Error(loadError);
   const { kind, role, expected } = dialogCtx;
   let value, note;
-  if (kind === "sync") value = answer;
+  if (kind === "sync" || kind === "tracking") value = answer;
   if (kind === "sdd" || kind === "apiPush" || kind === "apiTest")
     value = $("input[name=variant]:checked").value;
   if (kind === "materials")
@@ -281,11 +281,13 @@ async function submit(answer) {
     closePanel();
     proposal = false;
     go(
-      kind === "sdd"
-        ? "sources"
-        : ["appTest", "apiPush", "apiTest", "materials"].includes(kind)
-          ? "qa"
-          : "home",
+      kind === "tracking"
+        ? "tracking"
+        : kind === "sdd"
+          ? "sources"
+          : ["appTest", "apiPush", "apiTest", "materials"].includes(kind)
+            ? "qa"
+            : "home",
     );
     save();
     toast(s.events.at(-1).title + " · " + status(s));
@@ -298,7 +300,7 @@ document.addEventListener("click", async (e) => {
   if (!b || submitting) return;
   const [act, arg] = b.dataset.do.split(":");
   try {
-    if (designAction(act, arg)) return;
+    if (trackingAction(act, arg) || designAction(act, arg)) return;
     switch (act) {
       case "nav":
         mobileNav = !mobileNav;
@@ -421,6 +423,8 @@ document.addEventListener("click", async (e) => {
           loadError = "";
           who = "pm";
           storyFilter = "all";
+          sampleKey = "equal";
+          onlyGaps = false;
           age = 4;
           proposal = false;
           closePanel();
@@ -490,6 +494,7 @@ if (live) {
     try {
       const local = JSON.parse(raw);
       install(local.events);
+      if (Object.hasOwn(trackExamples, local.sampleKey)) sampleKey = local.sampleKey;
       if (Object.hasOwn(roles, local.who) && !params.has("role")) who = local.who;
       if (Object.hasOwn(nav, local.page)) page = local.page;
     } catch (err) {

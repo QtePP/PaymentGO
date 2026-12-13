@@ -1,0 +1,208 @@
+{
+  "traceId": "TC-41",
+  "caseNo": "DEMO217_ASYNC_008",
+  "revision": 2,
+  "arkBuild": "ARK-2.9",
+  "ruleRef": "demo-0.2.0",
+  "runRef": "demo-exposure",
+  "input": {
+    "rules": [
+      {
+        "action": "show",
+        "module": "showcase",
+        "channel": "OPERATION",
+        "event": "S003",
+        "min_ratio": 0.5,
+        "min_ms": 500
+      },
+      {
+        "action": "show",
+        "module": "grid_module",
+        "channel": "OPERATION",
+        "event": "S002",
+        "min_ratio": 0.5,
+        "min_ms": 500
+      },
+      {
+        "action": "show",
+        "module": "grid",
+        "channel": "OPERATION",
+        "event": "S003",
+        "min_ratio": 0.5,
+        "min_ms": 500
+      },
+      {
+        "action": "click",
+        "module": "grid",
+        "channel": "OPERATION",
+        "event": "C001"
+      }
+    ],
+    "facts": [
+      {
+        "action": "show",
+        "step": "entry",
+        "page": "P001",
+        "module": "showcase",
+        "object": "card_a",
+        "slot": "1",
+        "ratio": 0.8,
+        "continuous_ms": 750
+      },
+      {
+        "action": "show",
+        "step": "entry",
+        "page": "P001",
+        "module": "grid_module",
+        "object": "grid_root",
+        "slot": "1",
+        "ratio": 0.8,
+        "continuous_ms": 750
+      },
+      {
+        "action": "show",
+        "step": "entry",
+        "page": "P001",
+        "module": "grid",
+        "object": "svc_1",
+        "slot": "1",
+        "ratio": 0.8
+      },
+      {
+        "action": "show",
+        "step": "entry",
+        "page": "P001",
+        "module": "grid",
+        "object": "svc_2",
+        "slot": "2",
+        "ratio": 0.8,
+        "continuous_ms": 750
+      },
+      {
+        "action": "show",
+        "step": "entry",
+        "page": "P001",
+        "module": "grid",
+        "object": "svc_3",
+        "slot": "3",
+        "ratio": 0.8,
+        "continuous_ms": 750
+      },
+      {
+        "action": "show",
+        "step": "entry",
+        "page": "P001",
+        "module": "grid",
+        "object": "svc_4",
+        "slot": "4",
+        "ratio": 0.8,
+        "continuous_ms": 750
+      },
+      {
+        "action": "show",
+        "step": "entry",
+        "page": "P001",
+        "module": "grid",
+        "object": "svc_5",
+        "slot": "5",
+        "ratio": 0.8,
+        "continuous_ms": 750
+      },
+      {
+        "action": "show",
+        "step": "entry",
+        "page": "P001",
+        "module": "grid",
+        "object": "svc_6",
+        "slot": "6",
+        "ratio": 0.45,
+        "continuous_ms": 750
+      },
+      {
+        "action": "click",
+        "step": "tap3",
+        "page": "P001",
+        "module": "grid",
+        "object": "svc_3",
+        "slot": "3"
+      }
+    ],
+    "reports": [
+      {
+        "channel": "OPERATION",
+        "event": "S003",
+        "step": "entry",
+        "page": "P001",
+        "module": "showcase",
+        "object": "card_a",
+        "slot": "1"
+      },
+      {
+        "channel": "OPERATION",
+        "event": "S002",
+        "step": "entry",
+        "page": "P001",
+        "module": "grid_module",
+        "object": "grid_root",
+        "slot": "1"
+      },
+      {
+        "channel": "OPERATION",
+        "event": "S003",
+        "step": "entry",
+        "page": "P001",
+        "module": "grid",
+        "object": "svc_1",
+        "slot": "1"
+      },
+      {
+        "channel": "OPERATION",
+        "event": "S003",
+        "step": "entry",
+        "page": "P001",
+        "module": "grid",
+        "object": "svc_2",
+        "slot": "2"
+      },
+      {
+        "channel": "OPERATION",
+        "event": "S003",
+        "step": "entry",
+        "page": "P001",
+        "module": "grid",
+        "object": "svc_3",
+        "slot": "3"
+      },
+      {
+        "channel": "OPERATION",
+        "event": "S003",
+        "step": "entry",
+        "page": "P001",
+        "module": "grid",
+        "object": "svc_4",
+        "slot": "4"
+      },
+      {
+        "channel": "OPERATION",
+        "event": "S003",
+        "step": "entry",
+        "page": "P001",
+        "module": "grid",
+        "object": "svc_5",
+        "slot": "5"
+      },
+      {
+        "channel": "OPERATION",
+        "event": "C001",
+        "step": "tap3",
+        "page": "P001",
+        "module": "grid",
+        "object": "svc_3",
+        "slot": "3"
+      }
+    ],
+    "sources": {
+      "OPERATION": "fixture"
+    }
+  }
+}

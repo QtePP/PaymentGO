@@ -434,6 +434,24 @@
             "caseNo": "DEMO217_API_005",
             "suite": "apiTest",
             "externalId": null
+          },
+          {
+            "template": "测试用例.xlsx",
+            "review": "评审脑图.xmind",
+            "plan": "测试方案.md",
+            "traceId": "TC-41",
+            "caseNo": "DEMO217_ASYNC_008",
+            "suite": "appTest",
+            "externalId": null
+          },
+          {
+            "template": "测试用例.xlsx",
+            "review": "评审脑图.xmind",
+            "plan": "测试方案.md",
+            "traceId": "TC-42",
+            "caseNo": "DEMO217_ASYNC_009",
+            "suite": "appTest",
+            "externalId": null
           }
         ]
       }
@@ -717,6 +735,423 @@
         },
         "simulationRef": "DEMO-110"
       },
+      "tracking": {
+        "mode": "fixture",
+        "cases": [
+          {
+            "traceId": "TC-41",
+            "caseNo": "DEMO217_ASYNC_008",
+            "samples": [
+              "equal",
+              "batch",
+              "exposure",
+              "hilog",
+              "extra"
+            ]
+          },
+          {
+            "traceId": "TC-42",
+            "caseNo": "DEMO217_ASYNC_009",
+            "samples": [
+              "h5",
+              "param"
+            ]
+          },
+          {
+            "traceId": "TC-31",
+            "caseNo": "DEMO217_ASYNC_006",
+            "samples": [
+              "refresh",
+              "repeated"
+            ]
+          },
+          {
+            "traceId": "TC-32",
+            "caseNo": "DEMO217_ASYNC_007",
+            "samples": [
+              "reenter"
+            ]
+          }
+        ],
+        "records": [
+          {
+            "caseNo": "DEMO217_ASYNC_006",
+            "traceId": "TC-31",
+            "label": "同次刷新去重",
+            "variant": "refresh",
+            "revision": 2,
+            "arkBuild": "ARK-2.9",
+            "engine": "Harmony Device 0.2.0",
+            "data": {
+              "verdict": "PASS",
+              "expected": 1,
+              "physical_reports": 1,
+              "logical_reports": 1,
+              "matched": 1,
+              "missing": 0,
+              "duplicate": 0,
+              "unexpected": 0,
+              "invalid_params": 0,
+              "match_percent": 100,
+              "evidence": {
+                "OPERATION": "FIXTURE"
+              },
+              "skipped_by_threshold": 0,
+              "needs_review": [],
+              "issues": [],
+              "instances": [
+                {
+                  "channel": "OPERATION",
+                  "step": "visit1",
+                  "event": "demo_commute_visible",
+                  "page": "P001",
+                  "module": "commute",
+                  "object": "commute_card",
+                  "slot": "1"
+                }
+              ]
+            },
+            "simulation": true,
+            "deviceContacted": false,
+            "automationAccepted": false
+          },
+          {
+            "caseNo": "DEMO217_ASYNC_007",
+            "traceId": "TC-32",
+            "label": "退出后重新进入",
+            "variant": "reenter",
+            "revision": 2,
+            "arkBuild": "ARK-2.9",
+            "engine": "Harmony Device 0.2.0",
+            "data": {
+              "verdict": "PASS",
+              "expected": 2,
+              "physical_reports": 2,
+              "logical_reports": 2,
+              "matched": 2,
+              "missing": 0,
+              "duplicate": 0,
+              "unexpected": 0,
+              "invalid_params": 0,
+              "match_percent": 100,
+              "evidence": {
+                "OPERATION": "FIXTURE"
+              },
+              "skipped_by_threshold": 0,
+              "needs_review": [],
+              "issues": [],
+              "instances": [
+                {
+                  "channel": "OPERATION",
+                  "step": "visit1",
+                  "event": "demo_commute_visible",
+                  "page": "P001",
+                  "module": "commute",
+                  "object": "commute_card",
+                  "slot": "1"
+                },
+                {
+                  "channel": "OPERATION",
+                  "step": "visit2",
+                  "event": "demo_commute_visible",
+                  "page": "P001",
+                  "module": "commute",
+                  "object": "commute_card",
+                  "slot": "1"
+                }
+              ]
+            },
+            "simulation": true,
+            "deviceContacted": false,
+            "automationAccepted": false
+          },
+          {
+            "caseNo": "DEMO217_ASYNC_008",
+            "traceId": "TC-41",
+            "label": "漏报与重报相抵",
+            "variant": "equal",
+            "revision": 2,
+            "arkBuild": "ARK-2.9",
+            "engine": "Harmony Device 0.2.0",
+            "data": {
+              "verdict": "FAIL",
+              "expected": 8,
+              "physical_reports": 8,
+              "logical_reports": 8,
+              "matched": 7,
+              "missing": 1,
+              "duplicate": 1,
+              "unexpected": 0,
+              "invalid_params": 0,
+              "match_percent": 87.5,
+              "evidence": {
+                "OPERATION": "FIXTURE"
+              },
+              "skipped_by_threshold": 1,
+              "needs_review": [],
+              "issues": [
+                {
+                  "channel": "OPERATION",
+                  "step": "entry",
+                  "event": "S003",
+                  "page": "P001",
+                  "module": "grid",
+                  "object": "svc_2",
+                  "slot": "2",
+                  "issue": "duplicate",
+                  "count": 1,
+                  "reports": [
+                    6
+                  ]
+                },
+                {
+                  "channel": "OPERATION",
+                  "step": "entry",
+                  "event": "S003",
+                  "page": "P001",
+                  "module": "grid",
+                  "object": "svc_4",
+                  "slot": "4",
+                  "issue": "missing"
+                }
+              ],
+              "instances": [
+                {
+                  "channel": "OPERATION",
+                  "step": "entry",
+                  "event": "S003",
+                  "page": "P001",
+                  "module": "showcase",
+                  "object": "card_a",
+                  "slot": "1"
+                },
+                {
+                  "channel": "OPERATION",
+                  "step": "entry",
+                  "event": "S002",
+                  "page": "P001",
+                  "module": "grid_module",
+                  "object": "grid_root",
+                  "slot": "1"
+                },
+                {
+                  "channel": "OPERATION",
+                  "step": "entry",
+                  "event": "S003",
+                  "page": "P001",
+                  "module": "grid",
+                  "object": "svc_1",
+                  "slot": "1"
+                },
+                {
+                  "channel": "OPERATION",
+                  "step": "entry",
+                  "event": "S003",
+                  "page": "P001",
+                  "module": "grid",
+                  "object": "svc_2",
+                  "slot": "2"
+                },
+                {
+                  "channel": "OPERATION",
+                  "step": "entry",
+                  "event": "S003",
+                  "page": "P001",
+                  "module": "grid",
+                  "object": "svc_3",
+                  "slot": "3"
+                },
+                {
+                  "channel": "OPERATION",
+                  "step": "entry",
+                  "event": "S003",
+                  "page": "P001",
+                  "module": "grid",
+                  "object": "svc_4",
+                  "slot": "4"
+                },
+                {
+                  "channel": "OPERATION",
+                  "step": "entry",
+                  "event": "S003",
+                  "page": "P001",
+                  "module": "grid",
+                  "object": "svc_5",
+                  "slot": "5"
+                },
+                {
+                  "channel": "OPERATION",
+                  "step": "tap3",
+                  "event": "C001",
+                  "page": "P001",
+                  "module": "grid",
+                  "object": "svc_3",
+                  "slot": "3"
+                }
+              ]
+            },
+            "simulation": true,
+            "deviceContacted": false,
+            "automationAccepted": false
+          },
+          {
+            "caseNo": "DEMO217_ASYNC_008",
+            "traceId": "TC-41",
+            "label": "合并上报",
+            "variant": "batch",
+            "revision": 2,
+            "arkBuild": "ARK-2.9",
+            "engine": "Harmony Device 0.2.0",
+            "data": {
+              "verdict": "PASS",
+              "expected": 8,
+              "physical_reports": 4,
+              "logical_reports": 8,
+              "matched": 8,
+              "missing": 0,
+              "duplicate": 0,
+              "unexpected": 0,
+              "invalid_params": 0,
+              "match_percent": 100,
+              "evidence": {
+                "OPERATION": "FIXTURE"
+              },
+              "skipped_by_threshold": 1,
+              "needs_review": [],
+              "issues": [],
+              "instances": [
+                {
+                  "channel": "OPERATION",
+                  "step": "entry",
+                  "event": "S003",
+                  "page": "P001",
+                  "module": "showcase",
+                  "object": "card_a",
+                  "slot": "1"
+                },
+                {
+                  "channel": "OPERATION",
+                  "step": "entry",
+                  "event": "S002",
+                  "page": "P001",
+                  "module": "grid_module",
+                  "object": "grid_root",
+                  "slot": "1"
+                },
+                {
+                  "channel": "OPERATION",
+                  "step": "entry",
+                  "event": "S003",
+                  "page": "P001",
+                  "module": "grid",
+                  "object": "svc_1",
+                  "slot": "1"
+                },
+                {
+                  "channel": "OPERATION",
+                  "step": "entry",
+                  "event": "S003",
+                  "page": "P001",
+                  "module": "grid",
+                  "object": "svc_2",
+                  "slot": "2"
+                },
+                {
+                  "channel": "OPERATION",
+                  "step": "entry",
+                  "event": "S003",
+                  "page": "P001",
+                  "module": "grid",
+                  "object": "svc_3",
+                  "slot": "3"
+                },
+                {
+                  "channel": "OPERATION",
+                  "step": "entry",
+                  "event": "S003",
+                  "page": "P001",
+                  "module": "grid",
+                  "object": "svc_4",
+                  "slot": "4"
+                },
+                {
+                  "channel": "OPERATION",
+                  "step": "entry",
+                  "event": "S003",
+                  "page": "P001",
+                  "module": "grid",
+                  "object": "svc_5",
+                  "slot": "5"
+                },
+                {
+                  "channel": "OPERATION",
+                  "step": "tap3",
+                  "event": "C001",
+                  "page": "P001",
+                  "module": "grid",
+                  "object": "svc_3",
+                  "slot": "3"
+                }
+              ]
+            },
+            "simulation": true,
+            "deviceContacted": false,
+            "automationAccepted": false
+          },
+          {
+            "caseNo": "DEMO217_ASYNC_009",
+            "traceId": "TC-42",
+            "label": "缺少 H5 云端凭证",
+            "variant": "h5",
+            "revision": 2,
+            "arkBuild": "ARK-2.9",
+            "engine": "Harmony Device 0.2.0",
+            "data": {
+              "verdict": "UNVERIFIED",
+              "expected": 2,
+              "physical_reports": 1,
+              "logical_reports": 1,
+              "matched": 1,
+              "missing": 0,
+              "duplicate": 0,
+              "unexpected": 0,
+              "invalid_params": 0,
+              "match_percent": null,
+              "evidence": {
+                "H5": "CLOUD_REQUIRED",
+                "MAINTENANCE": "FIXTURE"
+              },
+              "skipped_by_threshold": 0,
+              "needs_review": [],
+              "issues": [],
+              "instances": [
+                {
+                  "channel": "MAINTENANCE",
+                  "step": "feed",
+                  "event": "demo_result",
+                  "page": "P001",
+                  "module": "grid",
+                  "object": "grid_root",
+                  "slot": "1"
+                },
+                {
+                  "channel": "H5",
+                  "step": "open",
+                  "event": "demo_gift_open",
+                  "page": "H5_page",
+                  "module": "gift",
+                  "object": "gift_home",
+                  "slot": "1"
+                }
+              ]
+            },
+            "simulation": true,
+            "deviceContacted": false,
+            "automationAccepted": false
+          }
+        ],
+        "automationAccepted": false
+      },
       "sampleAccepted": false,
       "productionEvidence": false
     },
@@ -797,6 +1232,41 @@
         "kind": "materials",
         "actorRole": "qa",
         "timeMs": 1797212400000
+      },
+      {
+        "serial": 12,
+        "version": 2,
+        "kind": "tracking",
+        "actorRole": "qa",
+        "timeMs": 1797212640000
+      },
+      {
+        "serial": 13,
+        "version": 2,
+        "kind": "tracking",
+        "actorRole": "qa",
+        "timeMs": 1797212880000
+      },
+      {
+        "serial": 14,
+        "version": 2,
+        "kind": "tracking",
+        "actorRole": "qa",
+        "timeMs": 1797213120000
+      },
+      {
+        "serial": 15,
+        "version": 2,
+        "kind": "tracking",
+        "actorRole": "qa",
+        "timeMs": 1797213360000
+      },
+      {
+        "serial": 16,
+        "version": 2,
+        "kind": "tracking",
+        "actorRole": "qa",
+        "timeMs": 1797213600000
       }
     ],
     "externalWrites": false
@@ -898,6 +1368,51 @@
         "value": 7
       },
       "at": 1797212400000
+    },
+    {
+      "cmd": {
+        "role": "qa",
+        "kind": "tracking",
+        "expected": "tracking|2|ARK-2.9|0",
+        "value": "refresh"
+      },
+      "at": 1797212640000
+    },
+    {
+      "cmd": {
+        "role": "qa",
+        "kind": "tracking",
+        "expected": "tracking|2|ARK-2.9|1",
+        "value": "reenter"
+      },
+      "at": 1797212880000
+    },
+    {
+      "cmd": {
+        "role": "qa",
+        "kind": "tracking",
+        "expected": "tracking|2|ARK-2.9|2",
+        "value": "equal"
+      },
+      "at": 1797213120000
+    },
+    {
+      "cmd": {
+        "role": "qa",
+        "kind": "tracking",
+        "expected": "tracking|2|ARK-2.9|3",
+        "value": "batch"
+      },
+      "at": 1797213360000
+    },
+    {
+      "cmd": {
+        "role": "qa",
+        "kind": "tracking",
+        "expected": "tracking|2|ARK-2.9|4",
+        "value": "h5"
+      },
+      "at": 1797213600000
     }
   ]
 }

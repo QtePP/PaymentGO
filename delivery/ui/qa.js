@@ -70,6 +70,7 @@ function appPanel() {
   const actions = next(s);
   const preview = s.appTest?.cases || [];
   return `<section class="mobile-evidence">
+ <div class="line-note track-entry">${icon("GitBranch", 17)}<span>端侧打点核验　${s.tracking.length ? "本轮已登记 " + s.tracking.length + " 组演练" : "刷新、重入、八宫格、运维与 H5"}</span>${btn("核对实例", "page:tracking", "link", "ChevronRight")}</div>
  <div class="sectitle"><h3>${icon("Smartphone")}端侧自动化 ${tag("判据待确认", "amber")}</h3>${s.ark && !s.ask && !s.plan ? jump("materials", "outline") : ""}</div>
  <p>仅登记材料，不按数量或组合判定通过。${s.ark ? "端包 " + s.ark.ref : "等待端包。"}</p>
  <div class="slots">${slotNames.map((k) => `<div><b>${k}</b><small>${s.materials[k] ? safe(s.materials[k]) : "未登记"}</small></div>`).join("")}</div>
@@ -89,7 +90,7 @@ function qaView() {
  <div class="proof-links">${btn("推送与内容报告", "stage:push", "link", "FileText")}${btn("执行结果报告", "stage:run", "link", "FileText")}<span class="spacer"></span>${btn("导出验收记录", "file:3", "link", "Download")}</div>
  ${appPanel()}
  <details class="app-observations archive-lines"><summary>运营管理台 · 两条待复核</summary><p>管理台用例独立留档，不纳入云龙执行计数。</p>${results(testsFor(s, focus).filter((c) => caseLane(c) === "mgmt"))}</details>
- <details class="app-observations archive-lines"><summary>其他验收条件 · 6 条基线用例</summary><p>只保留原始用例，不计为本次已执行。</p>${items
+ <details class="app-observations archive-lines"><summary>其他验收条件 · 6 条基线与 2 条专项对照</summary><p>只保留原始用例，不计为本次已执行。</p>${items
    .filter((a) => a !== focus)
    .map((a) => section(a.id + " · " + a.title, "", results(fixedChecks(a))))
    .join("")}</details></div>`;

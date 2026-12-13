@@ -1,6 +1,7 @@
 /** Explicit checkpoints let reviewers reproduce branches without editing the state. */
 import { make, apply, needs, initial } from "./model.mjs";
 export const scenes = {
+  tracking: ["端侧打点核验", "逐实例对比漏重相抵、批次展开和证据不足。", "qa", "tracking"],
   cases: ["用例设计与三件套", "按四个分支查看测试点、风险和双语表头。", "qa", "cases"],
   archive: ["SDD 归档缺项", "平台基线已确认，DBOX 的 spec 仍缺回读。", "se", "sources"],
   clone: ["参考用例返回 0", "目标身份不一致，不能采信这份执行记录。", "qa", "qa"],
@@ -53,5 +54,6 @@ export function fixture(id) {
     add("appTest");
   }
   if (["proof", "closed"].includes(id)) add("materials", 7);
+  if (id === "closed") for (const key of ["refresh", "reenter", "equal", "batch", "h5"]) add("tracking", key);
   return seq;
 }

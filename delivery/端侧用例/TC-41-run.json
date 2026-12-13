@@ -1,0 +1,76 @@
+{
+  "name": "PaymentGo-TC-41",
+  "steps": [
+    {
+      "op": "mark",
+      "label": "开始记录"
+    },
+    {
+      "op": "wait_for",
+      "id": "REPLACE_home_root",
+      "timeout_ms": 8000
+    },
+    {
+      "op": "swipe",
+      "direction": "right"
+    },
+    {
+      "op": "wait_for",
+      "id": "REPLACE_feed_root",
+      "timeout_ms": 8000
+    },
+    {
+      "op": "swipe_until",
+      "container_id": "REPLACE_feed_root",
+      "direction": "up",
+      "id": "REPLACE_grid_root",
+      "max_swipes": 4
+    },
+    {
+      "op": "wait_for",
+      "id": "REPLACE_grid_root",
+      "timeout_ms": 8000
+    },
+    {
+      "op": "observe",
+      "id": "REPLACE_grid_root",
+      "samples": 3,
+      "interval_ms": 250
+    },
+    {
+      "op": "wait_for",
+      "id": "REPLACE_service_3",
+      "timeout_ms": 8000
+    },
+    {
+      "op": "tap",
+      "id": "REPLACE_service_3"
+    },
+    {
+      "op": "wait_for",
+      "id": "REPLACE_service_detail",
+      "timeout_ms": 8000
+    },
+    {
+      "op": "back"
+    },
+    {
+      "op": "wait_for",
+      "id": "REPLACE_grid_root",
+      "timeout_ms": 8000
+    },
+    {
+      "op": "swipe",
+      "direction": "left"
+    },
+    {
+      "op": "wait_for",
+      "id": "REPLACE_home_root",
+      "timeout_ms": 8000
+    },
+    {
+      "op": "mark",
+      "label": "结束记录"
+    }
+  ]
+}

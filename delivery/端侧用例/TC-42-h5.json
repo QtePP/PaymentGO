@@ -1,0 +1,75 @@
+{
+  "traceId": "TC-42",
+  "caseNo": "DEMO217_ASYNC_009",
+  "revision": 2,
+  "arkBuild": "ARK-2.9",
+  "ruleRef": "demo-0.2.0",
+  "runRef": "demo-h5",
+  "input": {
+    "rules": [
+      {
+        "action": "request_end",
+        "module": "grid",
+        "channel": "MAINTENANCE",
+        "event": "demo_result",
+        "required": [
+          "funcId",
+          "subFuncId",
+          "innerEventID",
+          "transId",
+          "requestId"
+        ],
+        "params": {
+          "funcResult": "success"
+        }
+      },
+      {
+        "action": "enter",
+        "module": "gift",
+        "channel": "H5",
+        "event": "demo_gift_open"
+      }
+    ],
+    "facts": [
+      {
+        "step": "feed",
+        "action": "request_end",
+        "page": "P001",
+        "module": "grid",
+        "object": "grid_root",
+        "slot": "1"
+      },
+      {
+        "step": "open",
+        "action": "enter",
+        "page": "H5_page",
+        "module": "gift",
+        "object": "gift_home",
+        "slot": "1"
+      }
+    ],
+    "reports": [
+      {
+        "channel": "MAINTENANCE",
+        "step": "feed",
+        "event": "demo_result",
+        "page": "P001",
+        "module": "grid",
+        "object": "grid_root",
+        "slot": "1",
+        "params": {
+          "funcId": "demo_func",
+          "subFuncId": "demo_sub",
+          "innerEventID": "demo_inner",
+          "transId": "tx_a",
+          "requestId": "rq_a",
+          "funcResult": "success"
+        }
+      }
+    ],
+    "sources": {
+      "MAINTENANCE": "fixture",
+      "H5": "unavailable"
+    }
+  }
+}

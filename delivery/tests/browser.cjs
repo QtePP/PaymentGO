@@ -27,7 +27,7 @@ const act = async (p, k, value = "") => {
   const { demo } = await import("../demo.mjs");
   const { scenes } = await import("../scenes.mjs");
   const b = await chromium.launch(process.env.PW_BIN ? { executablePath: process.env.PW_BIN } : {});
-  const server = demo(fs.readFileSync(html));
+  const server = demo(fs.readFileSync(html), "intro", process.env.PAYMENTGO_TEST_HARMONY === "1");
   const errors = [];
   const tab = async (w = 1366, h = 900) => {
     const p = await b.newPage({ viewport: { width: w, height: h } });
@@ -106,6 +106,43 @@ const act = async (p, k, value = "") => {
     await opened.close();
     console.log("Offline end-to-end, expiry, stale source, repair, export and branching passed");
     await p.close();
+    const tracking = await tab();
+    const entry = pathToFileURL(path.resolve(path.dirname(html), "PaymentGo-端侧核验.html")).href;
+    await tracking.goto(entry);
+    await text(tracking, "87.5%");
+    await click(tracking, "trackfilter:gaps");
+    assert.equal(await tracking.locator(".track-row").count(), 2);
+    await click(tracking, "trackslot:1");
+    assert.match(await tracking.locator("dialog").innerText(), /#4、#6/);
+    await click(tracking, "close");
+    await click(tracking, "variant:batch");
+    await text(tracking, "100%");
+    await click(tracking, "trackrecord");
+    await click(tracking, "submit:batch");
+    await text(tracking, "本端包已登记");
+    await tracking.reload();
+    await text(tracking, "本端包已登记");
+    await click(tracking, "trackplan");
+    await text(tracking, "swipe_until");
+    await click(tracking, "close");
+    const report = tracking.waitForEvent("download");
+    await click(tracking, "trackresult");
+    const fn = await (await report).path();
+    await tracking.locator("#local-result").setInputFiles(fn);
+    await text(tracking, "本地摘要 · 只读预览");
+    await click(tracking, "close");
+    await click(tracking, "trackcase:TC-42");
+    await text(tracking, "缺云端凭证");
+    await tracking.locator("#local-result").setInputFiles(fn);
+    await text(tracking, "摘要归属不符");
+    await click(tracking, "close");
+    await click(tracking, "page:cases");
+    await click(tracking, "branch:ASYNC");
+    await click(tracking, "testcase:TC-31");
+    await click(tracking, "trackcase:TC-31");
+    await text(tracking, "同次刷新");
+    await tracking.close();
+    console.log("Tracking details, batch, persistence, local file isolation, H5 and test-case links passed");
     const special = await tab();
     await special.goto(pathToFileURL(path.resolve(path.dirname(html), "PaymentGo-云龙APITest.html")).href);
     await text(special, "证据不足");
@@ -194,7 +231,19 @@ const act = async (p, k, value = "") => {
         await checkPage(pg, scene);
         if (width !== 320) await shot(pg, "inspect-" + width + "-" + scene);
       }
-      for (const to of ["home", "mine", "log", "helper", "prd", "se", "stories", "cases", "qa", "sources"]) {
+      for (const to of [
+        "home",
+        "mine",
+        "log",
+        "helper",
+        "prd",
+        "se",
+        "stories",
+        "cases",
+        "tracking",
+        "qa",
+        "sources",
+      ]) {
         if (width < 1121) await click(pg, "nav");
         await click(pg, "page:" + to);
         await checkPage(pg, width + "-" + to);
@@ -262,6 +311,12 @@ const act = async (p, k, value = "") => {
     await act(qa, "appTest");
     await act(qa, "materials");
     await text(pm, "端侧判据待确认");
+    await click(qa, "page:tracking");
+    await click(qa, "trackrecord");
+    await click(qa, "submit:equal");
+    await text(qa, "本端包已登记");
+    await click(pm, "page:tracking");
+    await text(pm, "本端包已登记");
     await java.reload({ waitUntil: "domcontentloaded" });
     await text(java, "端侧判据待确认");
     console.log("Six windows, stale decision, parallel commits, shared review and refresh passed");

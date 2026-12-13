@@ -8,6 +8,8 @@ import { items, storyRef, sides } from "./model.mjs";
 import { replay } from "./model.mjs";
 import { fixture, scenes } from "./scenes.mjs";
 import { contractExample } from "./adapters.mjs";
+import { trackCases, trackExamples, gesturePlan } from "./harmony-fixtures.mjs";
+import { caseNumber } from "./case-design.mjs";
 import { sheetRows } from "./case-design.mjs";
 import { caseRows } from "./cases.mjs";
 import { localPlan } from "./sources.mjs";
@@ -45,6 +47,9 @@ const samples = Object.fromEntries(
 const scripts = [
   "columns.mjs",
   "case-design.mjs",
+  "harmony-fixtures.mjs",
+  "harmony-records.mjs",
+  "tracking.mjs",
   "sources.mjs",
   "test-plan.mjs",
   "evidence.mjs",
@@ -57,6 +62,8 @@ const scripts = [
   "ui/shell.js",
   "ui/extras.js",
   "ui/qa.js",
+  "ui/tracking.js",
+  "ui/import-check.js",
   "ui/design.js",
   "ui/views.js",
   "ui/actions.js",
@@ -68,7 +75,10 @@ const scripts = [
   )
   .join("\n");
 const html = read("ui/base.html")
-  .replace("/*STYLE*/", () => read("ui/style.css") + "\n" + read("ui/design.css"))
+  .replace(
+    "/*STYLE*/",
+    () => read("ui/style.css") + "\n" + read("ui/design.css") + "\n" + read("ui/tracking.css"),
+  )
   .replace(
     "/*SCRIPT*/",
     () =>
@@ -91,7 +101,27 @@ writeFileSync(
   join(dest, "PaymentGo-测试设计.html"),
   html.replace('<html lang="zh-CN">', '<html lang="zh-CN" data-scene="cases">'),
 );
+writeFileSync(
+  join(dest, "PaymentGo-端侧核验.html"),
+  html.replace('<html lang="zh-CN">', '<html lang="zh-CN" data-scene="tracking">'),
+);
 const s = replay(fixture("closed"));
+const directory = join(dest, "端侧用例");
+mkdirSync(directory, { recursive: true });
+for (const traceId of trackCases)
+  writeFileSync(join(directory, traceId + "-run.json"), JSON.stringify(gesturePlan(traceId), null, 2) + "\n");
+for (const [key, { traceId, input }] of Object.entries(trackExamples)) {
+  const record = {
+    traceId,
+    caseNo: caseNumber(traceId),
+    revision: s.version,
+    arkBuild: s.ark.ref,
+    ruleRef: "demo-0.2.0",
+    runRef: "demo-" + key,
+    input,
+  };
+  writeFileSync(join(directory, traceId + "-" + key + ".json"), JSON.stringify(record, null, 2) + "\n");
+}
 mkdirSync(join(dest, "适配样例"), { recursive: true });
 for (const name of Object.keys(scenes)) {
   const rows = fixture(name);

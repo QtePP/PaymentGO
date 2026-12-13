@@ -1,0 +1,81 @@
+{
+  "name": "PaymentGo-TC-31",
+  "steps": [
+    {
+      "op": "mark",
+      "label": "开始记录"
+    },
+    {
+      "op": "wait_for",
+      "id": "REPLACE_home_root",
+      "timeout_ms": 8000
+    },
+    {
+      "op": "swipe",
+      "direction": "right"
+    },
+    {
+      "op": "wait_for",
+      "id": "REPLACE_feed_root",
+      "timeout_ms": 8000
+    },
+    {
+      "op": "wait_for",
+      "id": "REPLACE_commute_card",
+      "timeout_ms": 8000
+    },
+    {
+      "op": "observe",
+      "id": "REPLACE_commute_card",
+      "samples": 3,
+      "interval_ms": 250
+    },
+    {
+      "op": "swipe",
+      "container_id": "REPLACE_feed_root",
+      "direction": "down"
+    },
+    {
+      "op": "wait_for",
+      "id": "REPLACE_commute_card",
+      "timeout_ms": 8000
+    },
+    {
+      "op": "swipe",
+      "container_id": "REPLACE_feed_root",
+      "direction": "down"
+    },
+    {
+      "op": "wait_for",
+      "id": "REPLACE_commute_card",
+      "timeout_ms": 8000
+    },
+    {
+      "op": "swipe",
+      "container_id": "REPLACE_feed_root",
+      "direction": "down"
+    },
+    {
+      "op": "wait_for",
+      "id": "REPLACE_commute_card",
+      "timeout_ms": 8000
+    },
+    {
+      "op": "mark",
+      "label": "核对访问周期与曝光"
+    },
+    {
+      "op": "swipe",
+      "direction": "left"
+    },
+    {
+      "op": "wait_for",
+      "id": "REPLACE_home_root",
+      "timeout_ms": 8000
+    },
+    {
+      "op": "mark",
+      "label": "结束记录"
+    }
+  ]
+}

@@ -18,9 +18,9 @@ test("53 列顺序与中英文原始标识逐字匹配，未把模板字段当�
     "37743d88be4568c5a8525a88c2af5100f0973e426a3bd3abe9c36e3efc08fc40",
   );
   const matrix = sheetRows(caseRows(scene("proof")));
-  assert.equal(matrix.length, 23);
+  assert.equal(matrix.length, 25);
   assert.equal(matrix[2][0], ".");
-  assert.equal(validateDesign(matrix), 17);
+  assert.equal(validateDesign(matrix), 19);
   for (const row of matrix.slice(2)) {
     if (row[3] === "true") continue;
     assert.equal(row[7], "false");
@@ -65,7 +65,7 @@ test("模块可选，各分支独立编号，重排不会改变持久编号", ()
   );
   assert.equal(caseNumber("TC-20"), "DEMO217_API_002");
 });
-test("17 个用例逐一映射四个分支、Story 和云龙目标", () => {
+test("19 个用例逐一映射四个分支、Story 和云龙目标", () => {
   for (const id of Object.keys(scenes)) {
     const s = scene(id),
       doc = testPlan(s),
@@ -73,10 +73,10 @@ test("17 个用例逐一映射四个分支、Story 和云龙目标", () => {
       data = contractExample(s);
     assert.deepEqual(
       p.branches.map((b) => b.count),
-      [2, 3, 7, 5],
+      [2, 3, 9, 5],
     );
     const cases = data.anchors.flatMap((a) => a.cases);
-    assert.equal(new Set(cases.map((c) => c.caseNo)).size, 17);
+    assert.equal(new Set(cases.map((c) => c.caseNo)).size, 19);
     for (const c of cases) assert.equal(doc.split(c.caseNo).length, 2);
     assert.ok(data.anchors.every((a) => a.stories.every((x) => x.path === localPlan)));
     for (const x of data.evidence.targets) {

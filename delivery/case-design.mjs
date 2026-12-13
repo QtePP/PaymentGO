@@ -21,6 +21,8 @@ const mapping = {
   "TC-31": ["ASYNC", 6],
   "TC-32": ["ASYNC", 7],
   "TC-33": ["API", 5],
+  "TC-41": ["ASYNC", 8],
+  "TC-42": ["ASYNC", 9],
 };
 export function formatCaseNumber(feature, branch, seq, module = "") {
   const token = (x) => typeof x === "string" && /^[A-Za-z0-9]+$/.test(x);
@@ -49,6 +51,12 @@ export function templateRow(c) {
   if (c.id === "TC-22") pairs.push(["查看过期卡片上的刷新入口。", "显示刷新提示，旧时长不再出现。"]);
   if (c.id === "TC-26") pairs.push(["检查刷新后的时间标识。", "显示新响应的更新时间。"]);
   if (c.id === "TC-33") pairs.unshift(["清空演练计数并载入唯一事件标识。", "当前标识累计计数为 0。"]);
+  if (c.id === "TC-41")
+    pairs.push(
+      ["将五个服务合并为一次 S003 上报。", "4 次物理上报，展开后 8 个实例。"],
+      ["注入服务 4 漏报和服务 2 重报。", "总数仍为 8，匹配 7，定位两处差异。"],
+    );
+  if (c.id === "TC-42") pairs.push(["核对 H5 打开事件的云端凭证。", "缺少云端凭证时待核对，不判漏报。"]);
   const lines = (i) => pairs.map((p, n) => `${n + 1}. ${p[i]}`).join("\n");
   return {
     caseNo: no,

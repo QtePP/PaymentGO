@@ -28,6 +28,7 @@ import {
 import { caseNumber } from "./case-design.mjs";
 import { testPlan } from "./test-plan.mjs";
 import { routing } from "./sources.mjs";
+import { trackingSummary, trackingMarkdown } from "./tracking.mjs";
 import { evidenceSummary } from "./evidence.mjs";
 import { caseVerdict, cloudMarkdown, slotMarkdown } from "./report.mjs";
 const textOnly = (t) => String(t).replace(/[\\\x60*_[\]<>#|]/g, (c) => "\\" + c);
@@ -119,6 +120,7 @@ ${sides.map((r) => `- ${roleName(r)}　${roles[r][1]}　${a[r]}　${buildStatus(
 
 ${cloudMarkdown(s)}
 ${slotMarkdown(s)}
+${trackingMarkdown(s).replace(/^#/gm, "##")}
 
 ${items
   .map(
@@ -183,6 +185,7 @@ ${s.events.map((e) => `- ${stamp(e.at)}　${roleName(e.role)}　${e.title}　${t
       java: s.java,
       report: s.report,
       evidence: evidenceSummary(s),
+      tracking: trackingSummary(s),
       accepted: false,
     },
     superseded: s.history,
@@ -196,5 +199,6 @@ ${s.events.map((e) => `- ${stamp(e.at)}　${roleName(e.role)}　${e.title}　${t
     "06-云龙推送与内容.md": heading(s, "云龙 APITest") + cloudMarkdown(s, "push"),
     "07-云龙执行结果.md": heading(s, "云龙 APITest") + cloudMarkdown(s, "run"),
     "测试方案.md": testPlan(s),
+    "08-端侧打点核验.md": trackingMarkdown(s),
   };
 }

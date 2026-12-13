@@ -1,11 +1,13 @@
 /** Optional single-memory review fixture on IPv4 loopback. No company services or real identities. */
+import { checkFixture } from "./harmony.mjs";
 import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { fixture } from "./scenes.mjs";
 import { apply, replay } from "./model.mjs";
-export function demo(html, scene = "intro") {
+export function demo(html, scene = "intro", harmony = false) {
+  if (harmony) html = html.toString().replace("<body>", '<body data-engine="harmony">');
   const rows = fixture(scene),
     watchers = new Set();
   let state = replay(rows);
@@ -49,6 +51,10 @@ export function demo(html, scene = "intro") {
         (cmd.note !== undefined && typeof cmd.note !== "string")
       )
         return send(400, { error: "只接受演练字段。" });
+      if (harmony && cmd.kind === "tracking") {
+        apply(state, cmd, Date.now());
+        await checkFixture(cmd.value);
+      }
       const at = Date.now();
       state = apply(state, cmd, at);
       rows.push({ at, cmd });
@@ -62,7 +68,11 @@ export function demo(html, scene = "intro") {
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const html = readFileSync(new URL("./dist/PaymentGo-负一屏.html", import.meta.url));
-  const room = demo(html, process.argv[2]);
+  const room = demo(
+    html,
+    process.argv.slice(2).find((v) => v !== "--harmony"),
+    process.argv.includes("--harmony"),
+  );
   room.listen(0, "127.0.0.1", () => {
     const url = "http://127.0.0.1:" + room.address().port + "/?room&role=";
     console.log("同一台电脑用多个窗口打开。按 Ctrl+C 退出并清空演练。");

@@ -12,6 +12,7 @@ import {
   focus,
   items,
 } from "./model.mjs";
+import { trackCases } from "./harmony-fixtures.mjs";
 import { caseNumber, templateRow } from "./case-design.mjs";
 
 const caseText = {
@@ -41,6 +42,12 @@ const caseText = {
     "保留一次原始生成时间。",
     "再次获取相同缓存，核对到期时间距首次生成时间的间隔。",
   ],
+  "TC-41": [
+    "八宫格与橱窗曝光逐实例核对",
+    "准备六个服务与一张橱窗样例卡。",
+    "记录达标曝光，点击第三项并核对目标页。",
+  ],
+  "TC-42": ["运维与 H5 分链路核验", "准备请求结束与 H5 打开独立事实。", "比对运维请求标识、事务和结果字段。"],
   "TC-31": ["同次进入刷新去重", "开启样例事件计数。", "本次访问内刷新三次，核对有效曝光计数。"],
   "TC-32": ["退出重入重新计数", "保留首次曝光记录。", "退出负一屏后再次进入，检查第二次曝光。"],
   "TC-33": ["云侧对重复上报去重", "样例数据集中无该事件。", "对同一曝光事件重复投递，查询去重后的计数。"],
@@ -58,6 +65,7 @@ export function caseRows(s) {
             : "BASE-" + a.id;
       return {
         id: c.id,
+        tracking: trackCases.includes(c.id),
         caseNo: caseNumber(c.id),
         requirement: ticket,
         ac: a.id,
@@ -69,7 +77,12 @@ export function caseRows(s) {
         expected: c.e,
         suite,
         track: lanes[suite],
-        ref,
+        ref: trackCases.includes(c.id)
+          ? s.tracking
+              .filter((item) => item.traceId === c.id)
+              .map((item) => item.label)
+              .join("、") || null
+          : ref,
       };
     }),
   );

@@ -27,4 +27,4 @@
 - ArkTS　李沐　复用单次访问的事件编号　ARK-1.0　.hyper-sdd/COMMUTE/plan/design.md（AC-03） @ 675dfeab
 - Java　顾川　按事件编号去重入账　SVC-1.0　.hyper-sdd/COMMUTE/plan/design.md（AC-03） @ 9a9d4bdd
 
-完成条件为同一卡片在一次访问中仅计一次曝光。退出后再次进入可重新计数。用例 DEMO217_ASYNC_006、DEMO217_ASYNC_007、DEMO217_API_005 需分别核对。端侧自动化的判据尚未确定。
+完成条件为同一卡片在一次访问中仅计一次曝光。退出后再次进入可重新计数。用例 DEMO217_ASYNC_006、DEMO217_ASYNC_007、DEMO217_API_005、DEMO217_ASYNC_008、DEMO217_ASYNC_009 需分别核对。端侧自动化的判据尚未确定。

@@ -1,0 +1,89 @@
+{
+  "name": "PaymentGo-TC-32",
+  "steps": [
+    {
+      "op": "mark",
+      "label": "开始记录"
+    },
+    {
+      "op": "wait_for",
+      "id": "REPLACE_home_root",
+      "timeout_ms": 8000
+    },
+    {
+      "op": "swipe",
+      "direction": "right"
+    },
+    {
+      "op": "wait_for",
+      "id": "REPLACE_feed_root",
+      "timeout_ms": 8000
+    },
+    {
+      "op": "wait_for",
+      "id": "REPLACE_commute_card",
+      "timeout_ms": 8000
+    },
+    {
+      "op": "observe",
+      "id": "REPLACE_commute_card",
+      "samples": 3,
+      "interval_ms": 250
+    },
+    {
+      "op": "swipe",
+      "direction": "left"
+    },
+    {
+      "op": "wait_for",
+      "id": "REPLACE_home_root",
+      "timeout_ms": 8000
+    },
+    {
+      "op": "mark",
+      "label": "结束记录"
+    },
+    {
+      "op": "mark",
+      "label": "开始记录"
+    },
+    {
+      "op": "wait_for",
+      "id": "REPLACE_home_root",
+      "timeout_ms": 8000
+    },
+    {
+      "op": "swipe",
+      "direction": "right"
+    },
+    {
+      "op": "wait_for",
+      "id": "REPLACE_feed_root",
+      "timeout_ms": 8000
+    },
+    {
+      "op": "wait_for",
+      "id": "REPLACE_commute_card",
+      "timeout_ms": 8000
+    },
+    {
+      "op": "observe",
+      "id": "REPLACE_commute_card",
+      "samples": 3,
+      "interval_ms": 250
+    },
+    {
+      "op": "swipe",
+      "direction": "left"
+    },
+    {
+      "op": "wait_for",
+      "id": "REPLACE_home_root",
+      "timeout_ms": 8000
+    },
+    {
+      "op": "mark",
+      "label": "结束记录"
+    }
+  ]
+}

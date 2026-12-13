@@ -2,9 +2,15 @@
 
 这是供终端云服务团队做产品评审和 PC 适配的独立原型。界面和流程可离线操作。所有单号、成员、时间、构建、回调和设备结果均为样例。代码未读取公司平台、DSH 数据或用户的浏览器资料。未实现企业身份验证、跨机器持久化、实际消息发送、自动化执行及发布。
 
+## 端侧用例与打点
+
+打开 `PaymentGo-端侧核验.html`，或从用例详情点「核对端侧打点」。内置 4 条用例、10 组可复核样例和 4 套动作模板。先看 TC-41 漏重相抵，再切换合并上报。点开宫格的服务 2 可以定位对应的两条物理记录。TC-42 可复核运维缺参与 H5 的云端证据缺口。TC-31、TC-32 复用原有的刷新和重入编号。
+
+本机核验依赖获准安装的 Harmony Device 0.2.0。该仓库只含对接代码和合成输入，独立 HTML 直接展示留存的插件结果。详细用法与限制见 [端侧接入说明](端侧接入.md)。
+
 ## 测试设计
 
-直接打开 `PaymentGo-测试设计.html`。同一套 17 个用例提供测试方案、53 列中英文 Excel 和评审脑图。按 MGMT、SCHD、ASYNC、API 四个业务分支查看检查点及风险，点开具体用例可对照步骤和预期。端侧 UI 不单设缩写。
+直接打开 `PaymentGo-测试设计.html`。同一套 19 个用例提供测试方案、53 列中英文 Excel 和评审脑图。按 MGMT、SCHD、ASYNC、API 四个业务分支查看检查点及风险，点开具体用例可对照步骤和预期。端侧 UI 不单设缩写。
 
 独立入口默认采用 3 分钟时限。Excel 与 XMind 是这个快照的固定样例。切换需求后，测试方案和「当前 53 列数据」跟随快照生成。不要把样例文件用于签收另一版本。
 
@@ -44,9 +50,11 @@ console.log(review.contentOK, review.outcomeOK, review.issue)
 | --- | --- |
 | `columns.mjs`、`case-design.mjs`、`test-plan.mjs` | 固定表头、层级、编号、步骤与预期校验、测试方案 |
 | `sources.mjs` | 五种读取来源、WiseDevOps 基线与独立的 DBOX 归档演练 |
+| `harmony.mjs` 与 `hypium_review.py` | 本机插件与已有 Hypium 录制的结束后核验 |
+| `tracking.mjs` 与 `harmony-fixtures.mjs` | 打点场景、逐实例明细、演练记录与导出 |
 | `model.mjs` | 角色、条件版本、分支依赖、模拟检查、决策前提、事件回放 |
 | `cases.mjs` 和 `export.mjs` | 用例详情、端云独立 Story、文档与导出 |
-| `scenes.mjs` | 通过命令进入 18 个可重现场景 |
+| `scenes.mjs` | 通过命令进入 19 个可重现场景 |
 | `evidence.mjs` 与 `report.mjs` | 目标比对、回读与执行判定、报告导出 |
 | `adapters.mjs` 和 `ports.d.ts` | 交接简报、只读适配样例与接口提案。公司系统字段须另行映射 |
 | `ui/` | 仅依赖模型和图标的页面、弹窗、样式与交互 |
@@ -60,7 +68,7 @@ console.log(review.contentOK, review.outcomeOK, review.issue)
 
 ```sh
 node build.mjs
-node --test tests/design.test.mjs tests/flow.test.mjs tests/evidence.test.mjs validation/receipts.test.mjs
+node --test tests/tracking.test.mjs tests/design.test.mjs tests/flow.test.mjs tests/evidence.test.mjs validation/receipts.test.mjs
 node demo.mjs
 ```
 
@@ -68,4 +76,4 @@ node demo.mjs
 
 可选浏览器回归为 `node tests/browser.cjs`，需要环境中可解析的 Playwright 和 Chromium。可以通过 `PW_BIN` 指定测试浏览器。测试用合成场景覆盖多窗口、手机版式、过期操作、断点恢复与下载。
 
-构建输出在 `dist/`，包含单文件原型、18 组场景 JSON 和一份 53 列结构样例，另有测试方案及端云 Story 明细。交接包中的视频、电子表格与脑图为本轮单独制作的静态样例，不随运行时修改而变化。交接包之外的 PaymentGo 早期演练独立保留，无需迁移历史台账。
+构建输出在 `dist/`，包含单文件原型、19 组场景 JSON 和一份 53 列结构样例，另有测试方案及端云 Story 明细。交接包中的视频、电子表格与脑图为本轮单独制作的静态样例，不随运行时修改而变化。交接包之外的 PaymentGo 早期演练独立保留，无需迁移历史台账。

@@ -1,0 +1,65 @@
+{
+  "traceId": "TC-32",
+  "caseNo": "DEMO217_ASYNC_007",
+  "revision": 2,
+  "arkBuild": "ARK-2.9",
+  "ruleRef": "demo-0.2.0",
+  "runRef": "demo-reenter",
+  "input": {
+    "rules": [
+      {
+        "action": "show",
+        "channel": "OPERATION",
+        "module": "commute",
+        "event": "demo_commute_visible",
+        "min_ratio": 0.5,
+        "min_ms": 500
+      }
+    ],
+    "facts": [
+      {
+        "step": "visit1",
+        "action": "show",
+        "page": "P001",
+        "module": "commute",
+        "object": "commute_card",
+        "slot": "1",
+        "ratio": 0.75,
+        "continuous_ms": 800
+      },
+      {
+        "step": "visit2",
+        "action": "show",
+        "page": "P001",
+        "module": "commute",
+        "object": "commute_card",
+        "slot": "1",
+        "ratio": 0.75,
+        "continuous_ms": 800
+      }
+    ],
+    "reports": [
+      {
+        "step": "visit1",
+        "event": "demo_commute_visible",
+        "channel": "OPERATION",
+        "page": "P001",
+        "module": "commute",
+        "object": "commute_card",
+        "slot": "1"
+      },
+      {
+        "step": "visit2",
+        "event": "demo_commute_visible",
+        "channel": "OPERATION",
+        "page": "P001",
+        "module": "commute",
+        "object": "commute_card",
+        "slot": "1"
+      }
+    ],
+    "sources": {
+      "OPERATION": "fixture"
+    }
+  }
+}

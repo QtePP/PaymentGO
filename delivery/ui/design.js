@@ -202,10 +202,14 @@ function casePanel(id) {
    ["输入场景", c.input],
  ])}
  <div class="pair-list"><div><span>序号</span><span>测试步骤</span><span>预期结果</span></div>${row.pairs.map(([action, result], i) => `<div><span>${i + 1}</span><span>${action}</span><span>${result}</span></div>`).join("")}</div>
- <p class="meta">${hasCloud ? "任务记录" : c.suite === "appTest" ? "行为预演" : "关联记录"}　${c.ref || "尚无"}。文内编号与平台身份分开核对。</p>`,
+ <p class="meta">${c.tracking ? "打点演练" : hasCloud ? "任务记录" : c.suite === "appTest" ? "行为预演" : "关联记录"}　${c.ref || "尚无"}。文内编号与平台身份分开核对。</p>`,
     btn("评审脑图", "mindmap", "outline", "ListTree") +
       btn("返回设计", "open-branch:" + row.branch, "outline") +
-      (hasCloud ? btn("核对云龙凭证", "proof:" + id, "primary") : btn("测试与验收", "page:qa", "primary")),
+      (c.tracking
+        ? btn("核对端侧打点", "trackcase:" + id, "primary")
+        : hasCloud
+          ? btn("核对云龙凭证", "proof:" + id, "primary")
+          : btn("测试与验收", "page:qa", "primary")),
     "wide",
   );
 }

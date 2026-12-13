@@ -1,4 +1,5 @@
 /** PaymentGo 鸿蒙负一屏协作演练。模型只处理样例数据和显式命令。 */
+import { trackingSnapshot, trackLabels } from "./tracking.mjs";
 import { archivePreview, localPlan } from "./sources.mjs";
 import { inspectCloud, emptySlots, slotNames, demoReadback, demoRun } from "./evidence.mjs";
 export const roles = {
@@ -60,6 +61,7 @@ export const needs = {
   apiPush: "qa",
   materials: "qa",
   sdd: "se",
+  tracking: "qa",
 };
 export const roleName = (r) => roles[r][0];
 export const rule = (a, m) =>
@@ -199,7 +201,23 @@ export function failures(s) {
   return bad;
 }
 export function fixedChecks(a) {
-  return scenarios(a, 5).map(([t, e], i) => ({ id: "TC-" + a.id.slice(-1) + (i + 1), t, e, archived: true }));
+  const base = scenarios(a, 5).map(([t, e], i) => ({
+    id: "TC-" + a.id.slice(-1) + (i + 1),
+    t,
+    e,
+    archived: true,
+  }));
+  if (a === items[2])
+    base.push(
+      {
+        id: "TC-41",
+        t: "八宫格 6 个填充、5 个达标，点击第 3 项",
+        e: "8 个应报实例，按资源位匹配",
+        extension: true,
+      },
+      { id: "TC-42", t: "请求结束后进入 H5", e: "运维字段与链路关联正确", extension: true },
+    );
+  return base;
 }
 function simulateApp(s, id) {
   const cases = runCases(s, "appTest").map(({ pass, ...c }) => ({ ...c, deviation: !pass }));
@@ -234,6 +252,7 @@ export function initial() {
     ask: { id: 1, minutes: 3, why: "测试发现，断网 4 分钟后仍显示旧估时，可能误导通勤用户。" },
     events: [],
     history: [],
+    tracking: [],
   };
   s.appTest = simulateApp(s, "DEMO-01");
   s.apiPush = demoReadback(s, "READ-01", "normal");
@@ -266,6 +285,7 @@ export const titleOf = {
   apiTest: "核对执行结果",
   materials: "登记端侧材料",
   sdd: "模拟 DBOX 归档",
+  tracking: "记录打点核验",
 };
 export function pending(s, r) {
   return next(s).filter((a) => needs[a] === r);
@@ -276,6 +296,7 @@ export function token(s, kind) {
   if (kind === "raise") return "new-" + v + "-" + s.events.length;
   if (kind === "sync") return "sync-" + s.plan?.id;
   if (kind === "design") return "design-" + v;
+  if (kind === "tracking") return [kind, v, s.ark?.ref, s.tracking.length].join("|");
   if (kind === "sdd") return [kind, v, s.sdd.variant, s.sdd.attempt || 0].join("|");
   if (kind === "materials") return [kind, v, s.ark?.ref, ...Object.values(s.materials)].join("|");
   if (kind === "apiPush" || kind === "apiTest")
@@ -294,8 +315,8 @@ export function token(s, kind) {
   throw Error("未知演练操作。");
 }
 function archive(s) {
-  const { version, minutes, se, ark, java, report, sdd, materials, appTest, apiPush, apiTest } = s;
-  return { version, minutes, se, ark, java, report, sdd, materials, appTest, apiPush, apiTest };
+  const { version, minutes, se, ark, java, report, sdd, tracking, materials, appTest, apiPush, apiTest } = s;
+  return { version, minutes, se, ark, java, report, sdd, tracking, materials, appTest, apiPush, apiTest };
 }
 const trimNote = (t) =>
   typeof t === "string" && t.trim().length >= 2 && t.trim().length <= 100 && !/[\x00-\x1f\x7f]/.test(t)
@@ -307,7 +328,7 @@ export function apply(before, cmd, at) {
   if (!Object.hasOwn(needs, kind) || role !== needs[kind]) throw Error("该操作需要指定角色处理。");
   if (expected !== token(before, kind)) throw Error("内容已更新。请重新打开当前任务。");
   if (
-    kind === "materials"
+    kind === "materials" || kind === "tracking"
       ? !before.ark || before.ask || before.plan
       : kind !== "raise" && kind !== "sdd" && !next(before).includes(kind)
   )
@@ -366,6 +387,7 @@ export function apply(before, cmd, at) {
       s.appTest = null;
       s.apiPush = null;
       s.materials = emptySlots();
+      s.tracking = [];
       s.sdd = archivePreview(s.version);
       s.apiTest = null;
       s.report = null;
@@ -394,7 +416,10 @@ export function apply(before, cmd, at) {
       s[kind] = build(kind, s.version, serial, value);
       s[suiteFor[kind]] = null;
       if (kind === "java") s.apiPush = null;
-      else s.materials = emptySlots();
+      else {
+        s.materials = emptySlots();
+        s.tracking = [];
+      }
       aggregate(s);
 
       title = "提交 " + s[kind].ref;
@@ -410,6 +435,15 @@ export function apply(before, cmd, at) {
       const bad = failures(s).includes("ark");
       title = bad ? "端侧预演发现差异" : "端侧预演结束";
       detail = s.appTest.id + " · " + s.ark.ref + "。" + (bad ? "请核对临界秒。" : "自动化通过判据尚未确认。");
+      break;
+    }
+    case "tracking": {
+      if (typeof value !== "string" || s.tracking.some((rec) => rec.variant === value))
+        throw Error("该样例已经登记或不存在。");
+      const entry = trackingSnapshot(s, value);
+      s.tracking.push(entry);
+      title = "端侧打点 · " + trackLabels[entry.data.verdict];
+      detail = `${entry.caseNo} · ${entry.label} · ${entry.arkBuild}。仅为离线样例。`;
       break;
     }
     case "materials": {

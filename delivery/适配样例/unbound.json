@@ -434,6 +434,24 @@
             "caseNo": "DEMO217_API_005",
             "suite": "apiTest",
             "externalId": null
+          },
+          {
+            "template": "测试用例.xlsx",
+            "review": "评审脑图.xmind",
+            "plan": "测试方案.md",
+            "traceId": "TC-41",
+            "caseNo": "DEMO217_ASYNC_008",
+            "suite": "appTest",
+            "externalId": null
+          },
+          {
+            "template": "测试用例.xlsx",
+            "review": "评审脑图.xmind",
+            "plan": "测试方案.md",
+            "traceId": "TC-42",
+            "caseNo": "DEMO217_ASYNC_009",
+            "suite": "appTest",
+            "externalId": null
           }
         ]
       }
@@ -654,6 +672,47 @@
           "deviceLogEvidence": null
         },
         "simulationRef": "DEMO-107"
+      },
+      "tracking": {
+        "mode": "fixture",
+        "cases": [
+          {
+            "traceId": "TC-41",
+            "caseNo": "DEMO217_ASYNC_008",
+            "samples": [
+              "equal",
+              "batch",
+              "exposure",
+              "hilog",
+              "extra"
+            ]
+          },
+          {
+            "traceId": "TC-42",
+            "caseNo": "DEMO217_ASYNC_009",
+            "samples": [
+              "h5",
+              "param"
+            ]
+          },
+          {
+            "traceId": "TC-31",
+            "caseNo": "DEMO217_ASYNC_006",
+            "samples": [
+              "refresh",
+              "repeated"
+            ]
+          },
+          {
+            "traceId": "TC-32",
+            "caseNo": "DEMO217_ASYNC_007",
+            "samples": [
+              "reenter"
+            ]
+          }
+        ],
+        "records": [],
+        "automationAccepted": false
       },
       "sampleAccepted": false,
       "productionEvidence": false

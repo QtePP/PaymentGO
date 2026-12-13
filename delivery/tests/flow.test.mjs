@@ -23,7 +23,7 @@ test("每个演练场景均可独立回放并导出", () => {
   for (const k in scenes) {
     const s = get(k);
     assert.equal(contractExample(s).evidence.sampleAccepted, false);
-    assert.equal(new Set(items.flatMap((a) => testsFor(s, a)).map((c) => c.id)).size, 17);
+    assert.equal(new Set(items.flatMap((a) => testsFor(s, a)).map((c) => c.id)).size, 19);
     for (const file of Object.values(pack(s))) assert.doesNotMatch(file, /undefined|NaN|ST-217/);
     const t = contractExample(s);
     assert.equal(t.externalWrites, false);
