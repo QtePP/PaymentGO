@@ -1,0 +1,1198 @@
+{
+  "mode": "prototype",
+  "requirement": "SR-DEMO-217",
+  "prd": 2,
+  "decision": null,
+  "stage": "端侧判据待确认",
+  "se": {
+    "id": "SE-217",
+    "confirmed": 2,
+    "candidate": "C2",
+    "example": {
+      "cardId": "commute-demo",
+      "etaMin": 32,
+      "generatedAtMs": 1807574400000,
+      "ttlSec": 180
+    }
+  },
+  "scope": [
+    {
+      "acceptanceId": "AC-01",
+      "revision": 1,
+      "condition": "有效行程展示预计用时。无可用行程时收起卡片。",
+      "stories": [
+        {
+          "repo": "demo-arkts",
+          "path": "features/commute/story-arkts-display.md",
+          "commit": "ddd5d41a",
+          "revision": 1,
+          "role": "ark",
+          "title": "展示预计用时与空态"
+        },
+        {
+          "repo": "demo-java",
+          "path": "features/commute/story-java-display.md",
+          "commit": "4cd582de",
+          "revision": 1,
+          "role": "java",
+          "title": "返回可用行程与 ETA"
+        }
+      ],
+      "tests": [
+        {
+          "id": "TC-11",
+          "t": "存在有效行程",
+          "e": "展示 32 分钟",
+          "archived": true
+        },
+        {
+          "id": "TC-12",
+          "t": "无可用行程",
+          "e": "收起卡片",
+          "archived": true
+        },
+        {
+          "id": "TC-13",
+          "t": "查询有效行程接口",
+          "e": "返回 ETA",
+          "archived": true
+        }
+      ]
+    },
+    {
+      "acceptanceId": "AC-02",
+      "revision": 2,
+      "condition": "弱网时，缓存不足 3 分钟可展示估时并标明更新时间。达到 3 分钟立即隐藏估时，提示刷新。",
+      "stories": [
+        {
+          "repo": "demo-arkts",
+          "path": "features/commute/story-arkts-cache.md",
+          "commit": "bdb9b9c7",
+          "revision": 2,
+          "role": "ark",
+          "title": "处理弱网缓存和过期态"
+        },
+        {
+          "repo": "demo-java",
+          "path": "features/commute/story-java-cache.md",
+          "commit": "51ab93f6",
+          "revision": 2,
+          "role": "java",
+          "title": "下发路况有效期"
+        }
+      ],
+      "tests": [
+        {
+          "id": "TC-20",
+          "t": "服务响应 ttlSec",
+          "e": "180 秒",
+          "owner": "java",
+          "lane": "apiTest",
+          "got": "180 秒",
+          "pass": true
+        },
+        {
+          "id": "TC-21",
+          "t": "缓存 179 秒",
+          "e": "显示估时",
+          "got": "显示估时",
+          "owner": "ark",
+          "lane": "appTest",
+          "deviation": false
+        },
+        {
+          "id": "TC-22",
+          "t": "缓存 180 秒",
+          "e": "隐藏估时",
+          "got": "隐藏估时",
+          "owner": "ark",
+          "lane": "appTest",
+          "deviation": false
+        },
+        {
+          "id": "TC-23",
+          "t": "缓存 181 秒",
+          "e": "隐藏估时",
+          "got": "隐藏估时",
+          "owner": "ark",
+          "lane": "appTest",
+          "deviation": false
+        },
+        {
+          "id": "TC-24",
+          "t": "缺少生成时间",
+          "e": "隐藏估时",
+          "got": "隐藏估时",
+          "owner": "ark",
+          "lane": "appTest",
+          "deviation": false
+        },
+        {
+          "id": "TC-25",
+          "t": "设备时钟倒退",
+          "e": "隐藏估时",
+          "got": "隐藏估时",
+          "owner": "ark",
+          "lane": "appTest",
+          "deviation": false
+        },
+        {
+          "id": "TC-26",
+          "t": "联网收到新估时",
+          "e": "显示估时",
+          "got": "显示估时",
+          "owner": "ark",
+          "lane": "appTest",
+          "deviation": false
+        },
+        {
+          "id": "TC-27",
+          "t": "生成时间单位",
+          "e": "毫秒",
+          "owner": "java",
+          "lane": "apiTest",
+          "got": "毫秒",
+          "pass": true
+        },
+        {
+          "id": "TC-28",
+          "t": "重读缓存的截止时间",
+          "e": "180 秒",
+          "owner": "java",
+          "lane": "apiTest",
+          "got": "180 秒",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "acceptanceId": "AC-03",
+      "revision": 1,
+      "condition": "同一卡片在一次访问中仅计一次曝光。退出后再次进入可重新计数。",
+      "stories": [
+        {
+          "repo": "demo-arkts",
+          "path": "features/commute/story-arkts-exposure.md",
+          "commit": "675dfeab",
+          "revision": 1,
+          "role": "ark",
+          "title": "复用单次访问的事件编号"
+        },
+        {
+          "repo": "demo-java",
+          "path": "features/commute/story-java-exposure.md",
+          "commit": "9a9d4bdd",
+          "revision": 1,
+          "role": "java",
+          "title": "按事件编号去重入账"
+        }
+      ],
+      "tests": [
+        {
+          "id": "TC-31",
+          "t": "同次进入刷新三次",
+          "e": "1 次",
+          "archived": true
+        },
+        {
+          "id": "TC-32",
+          "t": "退出再进入",
+          "e": "2 次",
+          "archived": true
+        },
+        {
+          "id": "TC-33",
+          "t": "重复投递同一事件",
+          "e": "1 次",
+          "archived": true
+        }
+      ]
+    }
+  ],
+  "changedScope": {
+    "ac": "AC-02",
+    "ark": {
+      "v": 2,
+      "mode": "normal",
+      "ref": "ARK-2.9"
+    },
+    "java": {
+      "v": 2,
+      "mode": "normal",
+      "ref": "SVC-2.4"
+    },
+    "report": {
+      "key": "ARK-2.9 / SVC-2.4",
+      "id": "DEMO-110 / READ-106 / TASK-107",
+      "cases": [
+        {
+          "id": "TC-21",
+          "t": "缓存 179 秒",
+          "e": "显示估时",
+          "got": "显示估时",
+          "owner": "ark",
+          "lane": "appTest",
+          "deviation": false
+        },
+        {
+          "id": "TC-22",
+          "t": "缓存 180 秒",
+          "e": "隐藏估时",
+          "got": "隐藏估时",
+          "owner": "ark",
+          "lane": "appTest",
+          "deviation": false
+        },
+        {
+          "id": "TC-23",
+          "t": "缓存 181 秒",
+          "e": "隐藏估时",
+          "got": "隐藏估时",
+          "owner": "ark",
+          "lane": "appTest",
+          "deviation": false
+        },
+        {
+          "id": "TC-24",
+          "t": "缺少生成时间",
+          "e": "隐藏估时",
+          "got": "隐藏估时",
+          "owner": "ark",
+          "lane": "appTest",
+          "deviation": false
+        },
+        {
+          "id": "TC-25",
+          "t": "设备时钟倒退",
+          "e": "隐藏估时",
+          "got": "隐藏估时",
+          "owner": "ark",
+          "lane": "appTest",
+          "deviation": false
+        },
+        {
+          "id": "TC-26",
+          "t": "联网收到新估时",
+          "e": "显示估时",
+          "got": "显示估时",
+          "owner": "ark",
+          "lane": "appTest",
+          "deviation": false
+        },
+        {
+          "id": "TC-20",
+          "t": "服务响应 ttlSec",
+          "e": "180 秒",
+          "owner": "java",
+          "lane": "apiTest",
+          "got": "180 秒",
+          "pass": true
+        },
+        {
+          "id": "TC-27",
+          "t": "生成时间单位",
+          "e": "毫秒",
+          "owner": "java",
+          "lane": "apiTest",
+          "got": "毫秒",
+          "pass": true
+        },
+        {
+          "id": "TC-28",
+          "t": "重读缓存的截止时间",
+          "e": "180 秒",
+          "owner": "java",
+          "lane": "apiTest",
+          "got": "180 秒",
+          "pass": true
+        }
+      ]
+    },
+    "evidence": {
+      "platform": "云龙 APITest",
+      "revision": 2,
+      "buildRef": "SVC-2.4",
+      "targets": [
+        {
+          "caseNo": "TC-20",
+          "tcId": "YL-2041",
+          "number": "COMMUTE-20",
+          "aw_instance": [
+            {
+              "action": "查询估时",
+              "cardId": "commute-demo"
+            }
+          ],
+          "check_point_list": [
+            {
+              "property": "ttlSec",
+              "comparison": "eq",
+              "value": 180
+            }
+          ]
+        },
+        {
+          "caseNo": "TC-27",
+          "tcId": "YL-2042",
+          "number": "COMMUTE-27",
+          "aw_instance": [
+            {
+              "action": "核对生成时间",
+              "cardId": "commute-demo"
+            }
+          ],
+          "check_point_list": [
+            {
+              "property": "generatedAtMs",
+              "comparison": "digits",
+              "value": 13
+            }
+          ]
+        },
+        {
+          "caseNo": "TC-28",
+          "tcId": "YL-2043",
+          "number": "COMMUTE-28",
+          "aw_instance": [
+            {
+              "action": "重读同一缓存",
+              "cardId": "commute-demo"
+            }
+          ],
+          "check_point_list": [
+            {
+              "property": "expiresAfterSec",
+              "comparison": "eq",
+              "value": 180
+            }
+          ]
+        }
+      ],
+      "pushAndContent": {
+        "id": "READ-106",
+        "buildRef": "SVC-2.4",
+        "revision": 2,
+        "cases": [
+          {
+            "caseNo": "TC-20",
+            "tcId": "YL-2041",
+            "number": "COMMUTE-20",
+            "aw_instance": [
+              {
+                "action": "查询估时",
+                "cardId": "commute-demo"
+              }
+            ],
+            "check_point_list": [
+              {
+                "property": "ttlSec",
+                "comparison": "eq",
+                "value": 180
+              }
+            ]
+          },
+          {
+            "caseNo": "TC-27",
+            "tcId": "YL-2042",
+            "number": "COMMUTE-27",
+            "aw_instance": [
+              {
+                "action": "核对生成时间",
+                "cardId": "commute-demo"
+              }
+            ],
+            "check_point_list": [
+              {
+                "property": "generatedAtMs",
+                "comparison": "digits",
+                "value": 13
+              }
+            ]
+          },
+          {
+            "caseNo": "TC-28",
+            "tcId": "YL-2043",
+            "number": "COMMUTE-28",
+            "aw_instance": [
+              {
+                "action": "重读同一缓存",
+                "cardId": "commute-demo"
+              }
+            ],
+            "check_point_list": [
+              {
+                "property": "expiresAfterSec",
+                "comparison": "eq",
+                "value": 180
+              }
+            ]
+          }
+        ]
+      },
+      "execution": {
+        "taskId": "TASK-107",
+        "buildRef": "SVC-2.4",
+        "revision": 2,
+        "readbackRef": "READ-106",
+        "caseResults": [
+          {
+            "caseNo": "TC-20",
+            "tcId": "YL-2041",
+            "number": "COMMUTE-20",
+            "executed": {
+              "aw_instance": [
+                {
+                  "action": "查询估时",
+                  "cardId": "commute-demo"
+                }
+              ],
+              "check_point_list": [
+                {
+                  "property": "ttlSec",
+                  "comparison": "eq",
+                  "value": 180
+                }
+              ]
+            },
+            "result": 0,
+            "failureCause": "",
+            "logs": [
+              "TASK-107 • COMMUTE-20 • 服务响应 ttlSec • 180 秒"
+            ],
+            "actual": "180 秒"
+          },
+          {
+            "caseNo": "TC-27",
+            "tcId": "YL-2042",
+            "number": "COMMUTE-27",
+            "executed": {
+              "aw_instance": [
+                {
+                  "action": "核对生成时间",
+                  "cardId": "commute-demo"
+                }
+              ],
+              "check_point_list": [
+                {
+                  "property": "generatedAtMs",
+                  "comparison": "digits",
+                  "value": 13
+                }
+              ]
+            },
+            "result": "0",
+            "failureCause": "",
+            "logs": [
+              "TASK-107 • COMMUTE-27 • 生成时间单位 • 毫秒"
+            ],
+            "actual": "毫秒"
+          },
+          {
+            "caseNo": "TC-28",
+            "tcId": "YL-2043",
+            "number": "COMMUTE-28",
+            "executed": {
+              "aw_instance": [
+                {
+                  "action": "重读同一缓存",
+                  "cardId": "commute-demo"
+                }
+              ],
+              "check_point_list": [
+                {
+                  "property": "expiresAfterSec",
+                  "comparison": "eq",
+                  "value": 180
+                }
+              ]
+            },
+            "result": "0",
+            "failureCause": "",
+            "logs": [
+              "TASK-107 • COMMUTE-28 • 重读缓存的截止时间 • 180 秒"
+            ],
+            "actual": "180 秒"
+          }
+        ]
+      },
+      "cloud": {
+        "count": 3,
+        "pushed": 3,
+        "matched": 3,
+        "passed": 3,
+        "contentOK": true,
+        "outcomeOK": true,
+        "failed": false,
+        "pushLabel": "内容一致",
+        "runLabel": "执行通过",
+        "issue": ""
+      },
+      "cases": [
+        {
+          "caseNo": "TC-20",
+          "pushed": true,
+          "readback": "内容一致",
+          "execution": "执行通过",
+          "passed": true
+        },
+        {
+          "caseNo": "TC-27",
+          "pushed": true,
+          "readback": "内容一致",
+          "execution": "执行通过",
+          "passed": true
+        },
+        {
+          "caseNo": "TC-28",
+          "pushed": true,
+          "readback": "内容一致",
+          "execution": "执行通过",
+          "passed": true
+        }
+      ],
+      "app": {
+        "status": "判据待确认",
+        "buildRef": "ARK-2.9",
+        "slots": {
+          "taskReport": "ARK-2.9/taskReport/111",
+          "screenshotEvidence": "ARK-2.9/screenshotEvidence/111",
+          "deviceLogEvidence": "ARK-2.9/deviceLogEvidence/111"
+        },
+        "simulationRef": "DEMO-110"
+      }
+    },
+    "accepted": false
+  },
+  "superseded": [
+    {
+      "version": 1,
+      "minutes": 5,
+      "se": 1,
+      "ark": {
+        "v": 1,
+        "mode": "normal",
+        "ref": "ARK-1.0"
+      },
+      "java": {
+        "v": 1,
+        "mode": "normal",
+        "ref": "SVC-1.0"
+      },
+      "report": {
+        "key": "ARK-1.0 / SVC-1.0",
+        "id": "DEMO-01 / READ-01 / TASK-01",
+        "cases": [
+          {
+            "id": "TC-21",
+            "t": "缓存 299 秒",
+            "e": "显示估时",
+            "got": "显示估时",
+            "owner": "ark",
+            "lane": "appTest",
+            "deviation": false
+          },
+          {
+            "id": "TC-22",
+            "t": "缓存 300 秒",
+            "e": "隐藏估时",
+            "got": "隐藏估时",
+            "owner": "ark",
+            "lane": "appTest",
+            "deviation": false
+          },
+          {
+            "id": "TC-23",
+            "t": "缓存 301 秒",
+            "e": "隐藏估时",
+            "got": "隐藏估时",
+            "owner": "ark",
+            "lane": "appTest",
+            "deviation": false
+          },
+          {
+            "id": "TC-24",
+            "t": "缺少生成时间",
+            "e": "隐藏估时",
+            "got": "隐藏估时",
+            "owner": "ark",
+            "lane": "appTest",
+            "deviation": false
+          },
+          {
+            "id": "TC-25",
+            "t": "设备时钟倒退",
+            "e": "隐藏估时",
+            "got": "隐藏估时",
+            "owner": "ark",
+            "lane": "appTest",
+            "deviation": false
+          },
+          {
+            "id": "TC-26",
+            "t": "联网收到新估时",
+            "e": "显示估时",
+            "got": "显示估时",
+            "owner": "ark",
+            "lane": "appTest",
+            "deviation": false
+          },
+          {
+            "id": "TC-20",
+            "t": "服务响应 ttlSec",
+            "e": "300 秒",
+            "owner": "java",
+            "lane": "apiTest",
+            "got": "300 秒",
+            "pass": true
+          },
+          {
+            "id": "TC-27",
+            "t": "生成时间单位",
+            "e": "毫秒",
+            "owner": "java",
+            "lane": "apiTest",
+            "got": "毫秒",
+            "pass": true
+          },
+          {
+            "id": "TC-28",
+            "t": "重读缓存的截止时间",
+            "e": "300 秒",
+            "owner": "java",
+            "lane": "apiTest",
+            "got": "300 秒",
+            "pass": true
+          }
+        ]
+      },
+      "materials": {
+        "taskReport": null,
+        "screenshotEvidence": null,
+        "deviceLogEvidence": null
+      },
+      "appTest": {
+        "id": "DEMO-01",
+        "key": "ARK-1.0",
+        "cases": [
+          {
+            "id": "TC-21",
+            "t": "缓存 299 秒",
+            "e": "显示估时",
+            "got": "显示估时",
+            "owner": "ark",
+            "lane": "appTest",
+            "deviation": false
+          },
+          {
+            "id": "TC-22",
+            "t": "缓存 300 秒",
+            "e": "隐藏估时",
+            "got": "隐藏估时",
+            "owner": "ark",
+            "lane": "appTest",
+            "deviation": false
+          },
+          {
+            "id": "TC-23",
+            "t": "缓存 301 秒",
+            "e": "隐藏估时",
+            "got": "隐藏估时",
+            "owner": "ark",
+            "lane": "appTest",
+            "deviation": false
+          },
+          {
+            "id": "TC-24",
+            "t": "缺少生成时间",
+            "e": "隐藏估时",
+            "got": "隐藏估时",
+            "owner": "ark",
+            "lane": "appTest",
+            "deviation": false
+          },
+          {
+            "id": "TC-25",
+            "t": "设备时钟倒退",
+            "e": "隐藏估时",
+            "got": "隐藏估时",
+            "owner": "ark",
+            "lane": "appTest",
+            "deviation": false
+          },
+          {
+            "id": "TC-26",
+            "t": "联网收到新估时",
+            "e": "显示估时",
+            "got": "显示估时",
+            "owner": "ark",
+            "lane": "appTest",
+            "deviation": false
+          }
+        ],
+        "mode": "local-preview"
+      },
+      "apiPush": {
+        "id": "READ-01",
+        "buildRef": "SVC-1.0",
+        "revision": 1,
+        "cases": [
+          {
+            "caseNo": "TC-20",
+            "tcId": "YL-1041",
+            "number": "COMMUTE-20",
+            "aw_instance": [
+              {
+                "action": "查询估时",
+                "cardId": "commute-demo"
+              }
+            ],
+            "check_point_list": [
+              {
+                "property": "ttlSec",
+                "comparison": "eq",
+                "value": 300
+              }
+            ]
+          },
+          {
+            "caseNo": "TC-27",
+            "tcId": "YL-1042",
+            "number": "COMMUTE-27",
+            "aw_instance": [
+              {
+                "action": "核对生成时间",
+                "cardId": "commute-demo"
+              }
+            ],
+            "check_point_list": [
+              {
+                "property": "generatedAtMs",
+                "comparison": "digits",
+                "value": 13
+              }
+            ]
+          },
+          {
+            "caseNo": "TC-28",
+            "tcId": "YL-1043",
+            "number": "COMMUTE-28",
+            "aw_instance": [
+              {
+                "action": "重读同一缓存",
+                "cardId": "commute-demo"
+              }
+            ],
+            "check_point_list": [
+              {
+                "property": "expiresAfterSec",
+                "comparison": "eq",
+                "value": 300
+              }
+            ]
+          }
+        ]
+      },
+      "apiTest": {
+        "taskId": "TASK-01",
+        "buildRef": "SVC-1.0",
+        "revision": 1,
+        "readbackRef": "READ-01",
+        "caseResults": [
+          {
+            "caseNo": "TC-20",
+            "tcId": "YL-1041",
+            "number": "COMMUTE-20",
+            "executed": {
+              "aw_instance": [
+                {
+                  "action": "查询估时",
+                  "cardId": "commute-demo"
+                }
+              ],
+              "check_point_list": [
+                {
+                  "property": "ttlSec",
+                  "comparison": "eq",
+                  "value": 300
+                }
+              ]
+            },
+            "result": 0,
+            "failureCause": "",
+            "logs": [
+              "TASK-01 • COMMUTE-20 • 服务响应 ttlSec • 300 秒"
+            ],
+            "actual": "300 秒"
+          },
+          {
+            "caseNo": "TC-27",
+            "tcId": "YL-1042",
+            "number": "COMMUTE-27",
+            "executed": {
+              "aw_instance": [
+                {
+                  "action": "核对生成时间",
+                  "cardId": "commute-demo"
+                }
+              ],
+              "check_point_list": [
+                {
+                  "property": "generatedAtMs",
+                  "comparison": "digits",
+                  "value": 13
+                }
+              ]
+            },
+            "result": "0",
+            "failureCause": "",
+            "logs": [
+              "TASK-01 • COMMUTE-27 • 生成时间单位 • 毫秒"
+            ],
+            "actual": "毫秒"
+          },
+          {
+            "caseNo": "TC-28",
+            "tcId": "YL-1043",
+            "number": "COMMUTE-28",
+            "executed": {
+              "aw_instance": [
+                {
+                  "action": "重读同一缓存",
+                  "cardId": "commute-demo"
+                }
+              ],
+              "check_point_list": [
+                {
+                  "property": "expiresAfterSec",
+                  "comparison": "eq",
+                  "value": 300
+                }
+              ]
+            },
+            "result": "0",
+            "failureCause": "",
+            "logs": [
+              "TASK-01 • COMMUTE-28 • 重读缓存的截止时间 • 300 秒"
+            ],
+            "actual": "300 秒"
+          }
+        ]
+      }
+    },
+    {
+      "version": 2,
+      "minutes": 3,
+      "se": 2,
+      "ark": {
+        "v": 2,
+        "mode": "edge",
+        "ref": "ARK-2.5"
+      },
+      "java": {
+        "v": 2,
+        "mode": "normal",
+        "ref": "SVC-2.4"
+      },
+      "report": {
+        "key": "ARK-2.5 / SVC-2.4",
+        "id": "DEMO-108 / READ-106 / TASK-107",
+        "cases": [
+          {
+            "id": "TC-21",
+            "t": "缓存 179 秒",
+            "e": "显示估时",
+            "got": "显示估时",
+            "owner": "ark",
+            "lane": "appTest",
+            "deviation": false
+          },
+          {
+            "id": "TC-22",
+            "t": "缓存 180 秒",
+            "e": "隐藏估时",
+            "got": "显示估时",
+            "owner": "ark",
+            "lane": "appTest",
+            "deviation": true
+          },
+          {
+            "id": "TC-23",
+            "t": "缓存 181 秒",
+            "e": "隐藏估时",
+            "got": "隐藏估时",
+            "owner": "ark",
+            "lane": "appTest",
+            "deviation": false
+          },
+          {
+            "id": "TC-24",
+            "t": "缺少生成时间",
+            "e": "隐藏估时",
+            "got": "隐藏估时",
+            "owner": "ark",
+            "lane": "appTest",
+            "deviation": false
+          },
+          {
+            "id": "TC-25",
+            "t": "设备时钟倒退",
+            "e": "隐藏估时",
+            "got": "隐藏估时",
+            "owner": "ark",
+            "lane": "appTest",
+            "deviation": false
+          },
+          {
+            "id": "TC-26",
+            "t": "联网收到新估时",
+            "e": "显示估时",
+            "got": "显示估时",
+            "owner": "ark",
+            "lane": "appTest",
+            "deviation": false
+          },
+          {
+            "id": "TC-20",
+            "t": "服务响应 ttlSec",
+            "e": "180 秒",
+            "owner": "java",
+            "lane": "apiTest",
+            "got": "180 秒",
+            "pass": true
+          },
+          {
+            "id": "TC-27",
+            "t": "生成时间单位",
+            "e": "毫秒",
+            "owner": "java",
+            "lane": "apiTest",
+            "got": "毫秒",
+            "pass": true
+          },
+          {
+            "id": "TC-28",
+            "t": "重读缓存的截止时间",
+            "e": "180 秒",
+            "owner": "java",
+            "lane": "apiTest",
+            "got": "180 秒",
+            "pass": true
+          }
+        ]
+      },
+      "materials": {
+        "taskReport": null,
+        "screenshotEvidence": null,
+        "deviceLogEvidence": null
+      },
+      "appTest": {
+        "id": "DEMO-108",
+        "key": "ARK-2.5",
+        "cases": [
+          {
+            "id": "TC-21",
+            "t": "缓存 179 秒",
+            "e": "显示估时",
+            "got": "显示估时",
+            "owner": "ark",
+            "lane": "appTest",
+            "deviation": false
+          },
+          {
+            "id": "TC-22",
+            "t": "缓存 180 秒",
+            "e": "隐藏估时",
+            "got": "显示估时",
+            "owner": "ark",
+            "lane": "appTest",
+            "deviation": true
+          },
+          {
+            "id": "TC-23",
+            "t": "缓存 181 秒",
+            "e": "隐藏估时",
+            "got": "隐藏估时",
+            "owner": "ark",
+            "lane": "appTest",
+            "deviation": false
+          },
+          {
+            "id": "TC-24",
+            "t": "缺少生成时间",
+            "e": "隐藏估时",
+            "got": "隐藏估时",
+            "owner": "ark",
+            "lane": "appTest",
+            "deviation": false
+          },
+          {
+            "id": "TC-25",
+            "t": "设备时钟倒退",
+            "e": "隐藏估时",
+            "got": "隐藏估时",
+            "owner": "ark",
+            "lane": "appTest",
+            "deviation": false
+          },
+          {
+            "id": "TC-26",
+            "t": "联网收到新估时",
+            "e": "显示估时",
+            "got": "显示估时",
+            "owner": "ark",
+            "lane": "appTest",
+            "deviation": false
+          }
+        ],
+        "mode": "local-preview"
+      },
+      "apiPush": {
+        "id": "READ-106",
+        "buildRef": "SVC-2.4",
+        "revision": 2,
+        "cases": [
+          {
+            "caseNo": "TC-20",
+            "tcId": "YL-2041",
+            "number": "COMMUTE-20",
+            "aw_instance": [
+              {
+                "action": "查询估时",
+                "cardId": "commute-demo"
+              }
+            ],
+            "check_point_list": [
+              {
+                "property": "ttlSec",
+                "comparison": "eq",
+                "value": 180
+              }
+            ]
+          },
+          {
+            "caseNo": "TC-27",
+            "tcId": "YL-2042",
+            "number": "COMMUTE-27",
+            "aw_instance": [
+              {
+                "action": "核对生成时间",
+                "cardId": "commute-demo"
+              }
+            ],
+            "check_point_list": [
+              {
+                "property": "generatedAtMs",
+                "comparison": "digits",
+                "value": 13
+              }
+            ]
+          },
+          {
+            "caseNo": "TC-28",
+            "tcId": "YL-2043",
+            "number": "COMMUTE-28",
+            "aw_instance": [
+              {
+                "action": "重读同一缓存",
+                "cardId": "commute-demo"
+              }
+            ],
+            "check_point_list": [
+              {
+                "property": "expiresAfterSec",
+                "comparison": "eq",
+                "value": 180
+              }
+            ]
+          }
+        ]
+      },
+      "apiTest": {
+        "taskId": "TASK-107",
+        "buildRef": "SVC-2.4",
+        "revision": 2,
+        "readbackRef": "READ-106",
+        "caseResults": [
+          {
+            "caseNo": "TC-20",
+            "tcId": "YL-2041",
+            "number": "COMMUTE-20",
+            "executed": {
+              "aw_instance": [
+                {
+                  "action": "查询估时",
+                  "cardId": "commute-demo"
+                }
+              ],
+              "check_point_list": [
+                {
+                  "property": "ttlSec",
+                  "comparison": "eq",
+                  "value": 180
+                }
+              ]
+            },
+            "result": 0,
+            "failureCause": "",
+            "logs": [
+              "TASK-107 • COMMUTE-20 • 服务响应 ttlSec • 180 秒"
+            ],
+            "actual": "180 秒"
+          },
+          {
+            "caseNo": "TC-27",
+            "tcId": "YL-2042",
+            "number": "COMMUTE-27",
+            "executed": {
+              "aw_instance": [
+                {
+                  "action": "核对生成时间",
+                  "cardId": "commute-demo"
+                }
+              ],
+              "check_point_list": [
+                {
+                  "property": "generatedAtMs",
+                  "comparison": "digits",
+                  "value": 13
+                }
+              ]
+            },
+            "result": "0",
+            "failureCause": "",
+            "logs": [
+              "TASK-107 • COMMUTE-27 • 生成时间单位 • 毫秒"
+            ],
+            "actual": "毫秒"
+          },
+          {
+            "caseNo": "TC-28",
+            "tcId": "YL-2043",
+            "number": "COMMUTE-28",
+            "executed": {
+              "aw_instance": [
+                {
+                  "action": "重读同一缓存",
+                  "cardId": "commute-demo"
+                }
+              ],
+              "check_point_list": [
+                {
+                  "property": "expiresAfterSec",
+                  "comparison": "eq",
+                  "value": 180
+                }
+              ]
+            },
+            "result": "0",
+            "failureCause": "",
+            "logs": [
+              "TASK-107 • COMMUTE-28 • 重读缓存的截止时间 • 180 秒"
+            ],
+            "actual": "180 秒"
+          }
+        ]
+      }
+    }
+  ]
+}

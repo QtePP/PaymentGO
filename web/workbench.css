@@ -1,0 +1,2613 @@
+#paymentgo-workbench {
+  --paper: light-dark(#fff, #1b1e25);
+  --ink: light-dark(#1e293b, #edf0f7);
+  --quiet: light-dark(#586579, #aeb9cb);
+  --rule: light-dark(#dce2ec, #353c49);
+  --wash: light-dark(#f6f8fb, #222732);
+  --head: light-dark(#eef2f9, #282e3b);
+  --blue: light-dark(#2258ce, #96b4ff);
+  --mist: light-dark(#eaf1ff, #253b64);
+  --solid: light-dark(#235bd5, #4072e3);
+  --pass: light-dark(#077658, #60dab5);
+  --passbg: light-dark(#e6f6ef, #153d36);
+  --red: light-dark(#b33d38, #ffa49b);
+  --redbg: light-dark(#ffefec, #4c2a2c);
+  --amber: light-dark(#985100, #ffc46e);
+  --violet: light-dark(#7356bb, #bda5ff);
+  --pad: 18px;
+  font:
+    13px/1.52 "Segoe UI",
+    "Microsoft YaHei UI",
+    "PingFang SC",
+    sans-serif;
+  color: var(--ink);
+  container-type: inline-size;
+  isolation: isolate;
+}
+#paymentgo-workbench * {
+  box-sizing: border-box;
+}
+#paymentgo-workbench [hidden] {
+  display: none !important;
+}
+#paymentgo-workbench .fw-frame {
+  position: relative;
+  border: 1px solid var(--rule);
+  border-radius: 13px;
+  overflow: clip;
+  background: var(--paper);
+}
+#paymentgo-workbench :is(h2, h3, h4, p) {
+  font: inherit;
+  margin: 0;
+  color: inherit;
+}
+#paymentgo-workbench :is(button, select) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  line-height: 1.4;
+  border: 1px solid transparent;
+  padding: 6px 9px;
+  border-radius: 7px;
+  min-height: 31px;
+  max-width: 100%;
+  text-align: left;
+  transition: background 0.13s;
+}
+#paymentgo-workbench select {
+  appearance: auto;
+  border-color: var(--rule);
+  background: var(--paper);
+}
+#paymentgo-workbench :is(button, select):enabled {
+  cursor: default;
+}
+#paymentgo-workbench button:enabled:hover {
+  background: var(--head);
+}
+#paymentgo-workbench button:disabled {
+  opacity: 0.48;
+}
+#paymentgo-workbench button.fw-main {
+  background: var(--solid);
+  color: #fff;
+  font-weight: 500;
+  border-color: var(--solid);
+}
+#paymentgo-workbench button.fw-main:enabled:hover {
+  filter: brightness(1.09);
+  background: var(--solid);
+}
+#paymentgo-workbench button.fw-out {
+  border-color: var(--rule);
+  background: var(--paper);
+}
+#paymentgo-workbench button.fw-link {
+  color: var(--blue);
+  font-weight: 500;
+}
+#paymentgo-workbench button.fw-icon {
+  padding: 5px;
+  min-width: 28px;
+}
+#paymentgo-workbench svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  stroke-width: 1.8;
+}
+#paymentgo-workbench .fw-mark svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 2.1;
+}
+#paymentgo-workbench
+  :is(
+    .fw-top,
+    .fw-tools,
+    .fw-brand,
+    .fw-mark,
+    .fw-tabs,
+    .fw-tab,
+    .fw-addr,
+    .fw-url,
+    .fw-row,
+    .fw-bottom,
+    .fw-heading,
+    .fw-windows,
+    .fw-port,
+    .fw-info,
+    .fw-line,
+    .fw-ico
+  ) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#paymentgo-workbench :is(.fw-top, .fw-tools, .fw-tabs, .fw-addr, .fw-row, .fw-bottom, .fw-windows, .fw-info) {
+  flex-wrap: wrap;
+}
+#paymentgo-workbench .fw-top {
+  padding: 11px var(--pad);
+  border-bottom: 1px solid var(--rule);
+  gap: 12px;
+}
+#paymentgo-workbench .fw-brand {
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.45px;
+}
+#paymentgo-workbench .fw-mark {
+  height: 28px;
+  width: 28px;
+  justify-content: center;
+  background: var(--solid);
+  color: #fff;
+  border-radius: 8px;
+}
+#paymentgo-workbench .fw-label {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+#paymentgo-workbench .fw-demo {
+  font-size: 11px;
+  color: var(--quiet);
+  padding: 2px 6px;
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+}
+#paymentgo-workbench .fw-tools {
+  margin-left: auto;
+}
+#paymentgo-workbench .fw-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(262px, 31%, 320px);
+}
+#paymentgo-workbench #fw-web {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+#paymentgo-workbench #fw-flow {
+  min-width: 0;
+  border-left: 1px solid var(--rule);
+  padding: var(--pad);
+  background: var(--wash);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+#paymentgo-workbench .fw-windows {
+  padding: 6px 10px;
+  background: var(--wash);
+  gap: 4px;
+  border-bottom: 1px solid var(--rule);
+}
+#paymentgo-workbench button.fw-sel {
+  background: var(--mist);
+  color: var(--blue);
+}
+#paymentgo-workbench .fw-tabs {
+  padding: 8px 8px 0;
+  gap: 3px;
+  background: var(--head);
+}
+#paymentgo-workbench .fw-tab {
+  gap: 0;
+  border-radius: 8px 8px 0 0;
+  padding: 3px 2px 5px;
+}
+#paymentgo-workbench .fw-tab.chosen {
+  background: var(--paper);
+}
+#paymentgo-workbench .fw-tab button {
+  font-size: 12px;
+  gap: 5px;
+  padding: 4px 5px;
+  min-height: 29px;
+}
+#paymentgo-workbench .fw-tab .fw-x svg {
+  width: 12px;
+  height: 12px;
+  color: var(--quiet);
+}
+#paymentgo-workbench .fw-tab .fw-x:hover {
+  background: var(--rule);
+}
+#paymentgo-workbench .fw-tab .fw-id {
+  font-size: 11px;
+  font-family: Consolas, monospace;
+  color: var(--quiet);
+}
+#paymentgo-workbench .fw-addr {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--rule);
+  gap: 5px;
+}
+#paymentgo-workbench .fw-url {
+  padding: 6px 9px;
+  background: var(--wash);
+  border-radius: 7px;
+  font:
+    12px/1.5 Consolas,
+    monospace;
+  color: var(--quiet);
+  flex: 1;
+  min-width: 115px;
+  overflow-wrap: anywhere;
+}
+#paymentgo-workbench .fw-url svg {
+  width: 14px;
+}
+#paymentgo-workbench .fw-addr button {
+  font-size: 12px;
+  padding: 5px;
+}
+#paymentgo-workbench .fw-body {
+  padding: calc(var(--pad) + 3px) var(--pad) var(--pad);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+}
+#paymentgo-workbench .fw-heading {
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+#paymentgo-workbench .fw-sub {
+  color: var(--quiet);
+  font-size: 12px;
+}
+#paymentgo-workbench .fw-clip {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+#paymentgo-workbench h2 {
+  font-size: 19px;
+  line-height: 1.38;
+  font-weight: 600;
+  letter-spacing: -0.35px;
+  margin: 4px 0;
+}
+#paymentgo-workbench h3 {
+  font-size: 15px;
+  font-weight: 600;
+}
+#paymentgo-workbench h4 {
+  font-size: 13px;
+  font-weight: 550;
+}
+#paymentgo-workbench .fw-ico {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  justify-content: center;
+  background: var(--mist);
+  color: var(--blue);
+  flex: none;
+}
+#paymentgo-workbench .fw-ico svg {
+  height: 18px;
+  width: 18px;
+}
+#paymentgo-workbench .fw-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--quiet);
+}
+#paymentgo-workbench .fw-state:before {
+  content: "";
+  display: block;
+  height: 6px;
+  width: 6px;
+  border-radius: 100%;
+  background: currentColor;
+  flex: none;
+}
+#paymentgo-workbench .ok {
+  color: var(--pass);
+}
+#paymentgo-workbench .warn {
+  color: var(--amber);
+}
+#paymentgo-workbench .bad {
+  color: var(--red);
+}
+#paymentgo-workbench .blue {
+  color: var(--blue);
+}
+#paymentgo-workbench .fw-listing {
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+  overflow: clip;
+}
+#paymentgo-workbench .fw-gridline {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1.28fr 1fr minmax(50px, auto);
+  gap: 10px;
+  padding: 12px;
+  border-top: 1px solid var(--rule);
+  overflow-wrap: anywhere;
+}
+#paymentgo-workbench .fw-gridline:first-child {
+  font-size: 12px;
+  background: var(--wash);
+  color: var(--quiet);
+  border: 0;
+  padding-block: 8px;
+}
+#paymentgo-workbench .fw-gridline > :last-child {
+  text-align: right;
+  justify-self: end;
+}
+#paymentgo-workbench .fw-gridline > :nth-child(2) {
+  color: var(--quiet);
+  font-size: 12px;
+}
+#paymentgo-workbench .fw-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  background: var(--mist);
+  color: var(--blue);
+  padding: 11px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+#paymentgo-workbench .fw-hint svg {
+  margin-top: 2px;
+}
+#paymentgo-workbench .fw-hero {
+  margin: auto;
+  max-width: 380px;
+  padding: 24px 0;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+}
+#paymentgo-workbench .fw-layout .fw-banner {
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 12px;
+  background: var(--paper);
+}
+#paymentgo-workbench .fw-agent {
+  background: var(--mist);
+  border-radius: 12px 12px 3px 12px;
+  padding: 11px 12px;
+  line-height: 1.7;
+}
+#paymentgo-workbench .fw-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 9px;
+  padding-bottom: 16px;
+}
+#paymentgo-workbench .fw-step:last-child {
+  padding-bottom: 0;
+}
+#paymentgo-workbench .fw-step:not(:last-child):after {
+  content: "";
+  position: absolute;
+  top: 25px;
+  left: 10px;
+  bottom: 2px;
+  border-left: 1px solid var(--rule);
+}
+#paymentgo-workbench .fw-number {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  color: var(--quiet);
+  font:
+    12px Consolas,
+    monospace;
+}
+#paymentgo-workbench .fw-number.done {
+  color: var(--pass);
+  background: var(--passbg);
+  border-color: transparent;
+}
+#paymentgo-workbench .fw-number.now {
+  color: var(--blue);
+  background: var(--mist);
+  border-color: var(--blue);
+}
+#paymentgo-workbench .fw-steps {
+  flex: 1;
+}
+#paymentgo-workbench .fw-terminal {
+  background: light-dark(#192638, #10151f);
+  color: #d5e5ff;
+  border-radius: 9px;
+  padding: 11px 12px;
+  overflow-wrap: anywhere;
+}
+#paymentgo-workbench .fw-terminal code {
+  display: block;
+  color: inherit;
+  background: none;
+  font:
+    12px/1.65 Consolas,
+    monospace;
+  padding: 0;
+  margin-top: 6px;
+  white-space: normal;
+}
+#paymentgo-workbench .fw-terminal .fw-row {
+  font:
+    11px "Segoe UI",
+    sans-serif;
+  color: #acbed6;
+  gap: 5px;
+}
+#paymentgo-workbench .fw-terminal b {
+  font-weight: 500;
+  color: #87e4c9;
+}
+#paymentgo-workbench .fw-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#paymentgo-workbench .fw-actions button {
+  flex: auto;
+  min-height: 36px;
+}
+#paymentgo-workbench .fw-bottom {
+  border-top: 1px solid var(--rule);
+  padding: 9px var(--pad);
+  color: var(--quiet);
+  font-size: 12px;
+  gap: 12px;
+}
+#paymentgo-workbench .fw-fill {
+  flex: 1;
+}
+#paymentgo-workbench #fw-mask {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: #111c3347;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 36px 12px 16px;
+}
+#paymentgo-workbench #fw-dialog {
+  width: min(418px, 100%);
+  padding: 20px;
+  border-radius: 14px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  box-shadow: 0 12px 48px #0717332b;
+  display: grid;
+  gap: 14px;
+  overflow-wrap: anywhere;
+}
+#paymentgo-workbench .fw-port {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#paymentgo-workbench .fw-port:last-child {
+  border-bottom: none;
+}
+#paymentgo-workbench .fw-port > div:nth-child(2) {
+  flex: 1;
+  min-width: 92px;
+}
+#paymentgo-workbench .fw-checks {
+  display: grid;
+  gap: 12px;
+  border-radius: 10px;
+  padding: 15px;
+  background: var(--wash);
+}
+#paymentgo-workbench .fw-checks .fw-line svg {
+  color: var(--pass);
+}
+#paymentgo-workbench .fw-sr {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+@container (min-width:701px) and (max-width:884px) {
+  #paymentgo-workbench .fw-frame {
+    --pad: 12px;
+  }
+  #paymentgo-workbench .fw-layout {
+    grid-template-columns: minmax(0, 1fr) 243px;
+  }
+  #paymentgo-workbench .fw-tab button {
+    gap: 3px;
+    padding-inline: 3px;
+  }
+  #paymentgo-workbench .fw-tab button.fw-x {
+    padding-inline: 2px;
+  }
+  #paymentgo-workbench .fw-addr {
+    gap: 3px;
+    padding-inline: 8px;
+  }
+  #paymentgo-workbench .fw-gridline {
+    padding: 10px 8px;
+  }
+  #paymentgo-workbench .fw-addr button {
+    padding-inline: 4px;
+  }
+  #paymentgo-workbench .fw-steps .fw-step {
+    padding-bottom: 12px;
+  }
+}
+@container (max-width:700px) {
+  #paymentgo-workbench .fw-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #paymentgo-workbench #fw-flow {
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  #paymentgo-workbench .fw-steps {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+  }
+  #paymentgo-workbench .fw-actions {
+    align-self: end;
+  }
+}
+@container (max-width:525px) {
+  #paymentgo-workbench .fw-frame {
+    --pad: 12px;
+  }
+  #paymentgo-workbench .fw-tools {
+    margin-left: 0;
+    gap: 4px;
+  }
+  #paymentgo-workbench .fw-top {
+    gap: 7px;
+  }
+  #paymentgo-workbench .fw-gridline {
+    grid-template-columns: 1fr auto;
+    gap: 4px;
+  }
+  #paymentgo-workbench .fw-gridline > :nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  #paymentgo-workbench .fw-gridline:first-child > :nth-child(2) {
+    display: none;
+  }
+  #paymentgo-workbench .fw-gridline > :last-child {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+  }
+  #paymentgo-workbench #fw-flow {
+    display: flex;
+  }
+  #paymentgo-workbench .fw-bottom {
+    gap: 8px;
+  }
+  #paymentgo-workbench #fw-mask {
+    padding-top: 10px;
+  }
+  #paymentgo-workbench #fw-dialog {
+    padding: 14px;
+  }
+  #paymentgo-workbench .fw-url {
+    flex-basis: 100%;
+  }
+  #paymentgo-workbench .fw-tab button {
+    padding-inline: 4px;
+  }
+}
+@media (pointer: coarse) {
+  #paymentgo-workbench :is(button, select, .fw-tab button, .fw-addr button, .fw-actions button) {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #paymentgo-workbench button {
+    transition: none;
+  }
+}
+
+#paymentgo-workbench .fw-trail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+#paymentgo-workbench .fw-trail button {
+  font-size: 12px;
+}
+#paymentgo-workbench .fw-dialogue {
+  display: grid;
+  gap: 7px;
+}
+#paymentgo-workbench .fw-reply {
+  border-left: 2px solid var(--violet);
+  padding: 2px 0 2px 10px;
+  font-size: 13px;
+}
+#paymentgo-workbench .fw-tick {
+  font-family: Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+#paymentgo-workbench .fw-quick {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 5px;
+  margin-top: auto;
+}
+#paymentgo-workbench .fw-quick button {
+  font-size: 12px;
+}
+#paymentgo-workbench .fw-chat {
+  display: grid;
+  gap: 9px;
+  overflow-wrap: anywhere;
+}
+#paymentgo-workbench .fw-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+#paymentgo-workbench .fw-tab button.fw-x {
+  padding: 4px;
+}
+#paymentgo-workbench .fw-space {
+  padding-block: 5px;
+}
+#paymentgo-workbench .fw-thin {
+  font-weight: 400;
+}
+#paymentgo-workbench .fw-tile {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+#paymentgo-workbench .fw-tile > div:nth-child(2) {
+  min-width: 0;
+  flex: 1;
+}
+#paymentgo-workbench .fw-tile .fw-ico {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+#paymentgo-workbench .fw-tile svg {
+  height: 21px;
+  width: 21px;
+}
+#paymentgo-workbench .fw-note {
+  border-top: 1px solid var(--rule);
+  padding-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+#paymentgo-workbench .fw-note .fw-link {
+  margin-left: auto;
+}
+#paymentgo-workbench #fw-web .fw-body .fw-gridline {
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr) auto;
+}
+#paymentgo-workbench .fw-chatline {
+  display: grid;
+  gap: 4px;
+}
+#paymentgo-workbench .fw-chatline + .fw-chatline {
+  margin-top: 10px;
+}
+#paymentgo-workbench .fw-split {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+#paymentgo-workbench :is(button, select):enabled {
+  cursor: default;
+}
+#paymentgo-workbench .fw-command {
+  display: block;
+  color: light-dark(#284a7a, #bfdbfe);
+  background: var(--wash);
+  padding: 8px 10px;
+  border-radius: 6px;
+  font:
+    12px/1.55 Consolas,
+    monospace;
+  overflow-wrap: anywhere;
+}
+#paymentgo-workbench #fw-dialog select {
+  max-width: 100%;
+}
+#paymentgo-workbench .fw-time {
+  font-variant-numeric: tabular-nums;
+}
+#paymentgo-workbench .fw-chat input {
+  min-width: 120px;
+  flex: 1;
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  color: var(--ink);
+  padding: 8px 10px;
+  font: inherit;
+  background: var(--paper);
+}
+#paymentgo-workbench .fw-question {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#paymentgo-workbench button[data-do="install"] {
+  font-size: 12px;
+}
+#paymentgo-workbench .fw-host {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  padding: var(--pad);
+  min-width: 0;
+}
+#paymentgo-workbench .fw-hostbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  background: var(--wash);
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+}
+#paymentgo-workbench .fw-hostbar .fw-state {
+  margin-right: auto;
+}
+#paymentgo-workbench .fw-event {
+  display: grid;
+  grid-template-columns: 43px 26px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+#paymentgo-workbench .fw-event:last-child {
+  border: 0;
+}
+#paymentgo-workbench .fw-event .fw-ico {
+  width: 26px;
+  height: 26px;
+}
+#paymentgo-workbench .fw-event time {
+  font:
+    12px/1.6 Consolas,
+    monospace;
+  color: var(--quiet);
+}
+#paymentgo-workbench .fw-stage {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#paymentgo-workbench .fw-stage select {
+  font-size: 12px;
+}
+#paymentgo-workbench .fw-botmsg {
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  padding: 12px;
+  border-radius: 3px 12px 12px 12px;
+  display: grid;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+#paymentgo-workbench .fw-remote #fw-flow {
+  display: flex;
+  flex-direction: column;
+}
+#paymentgo-workbench .fw-remote .fw-chat:last-child {
+  margin-top: auto;
+}
+#paymentgo-workbench .fw-remote .fw-chat input {
+  width: 100%;
+  min-width: 96px;
+}
+#paymentgo-workbench .fw-samples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#paymentgo-workbench .fw-samples button {
+  font-size: 12px;
+  padding: 5px 9px;
+}
+#paymentgo-workbench .fw-statusline {
+  color: var(--quiet);
+  font-size: 12px;
+}
+#paymentgo-workbench .fw-remote #fw-web {
+  overflow-wrap: anywhere;
+}
+@container (min-width:701px) {
+  #paymentgo-workbench .fw-layout.fw-remote {
+    grid-template-columns: minmax(0, 1.6fr) minmax(265px, 1fr);
+  }
+}
+@container (max-width:525px) {
+  #paymentgo-workbench .fw-event {
+    grid-template-columns: 40px 1fr auto;
+    gap: 6px;
+  }
+  #paymentgo-workbench .fw-event .fw-ico {
+    display: none;
+  }
+  #paymentgo-workbench .fw-event .fw-state {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+@container (max-width:525px) {
+  #paymentgo-workbench #fw-web .fw-body .fw-gridline {
+    grid-template-columns: 1fr auto;
+  }
+  #paymentgo-workbench .fw-windows button {
+    font-size: 12px;
+  }
+  #paymentgo-workbench #fw-dialog {
+    padding: 12px;
+  }
+}
+
+#paymentgo-workbench .pg-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  padding: 7px 9px;
+  background: var(--head);
+}
+#paymentgo-workbench .pg-head button {
+  font-size: 12px;
+  gap: 5px;
+  white-space: nowrap;
+}
+#paymentgo-workbench .pg-head .pg-hot {
+  background: var(--paper);
+  color: var(--blue);
+  box-shadow: 0 1px 3px #1e355419;
+}
+#paymentgo-workbench .pg-head .fw-tab {
+  min-width: 0;
+  max-width: 146px;
+  flex: 1;
+  padding: 1px 0;
+  border-radius: 6px;
+}
+#paymentgo-workbench .pg-head .fw-tab button:first-child {
+  min-width: 0;
+  flex: 1;
+  justify-content: flex-start;
+}
+#paymentgo-workbench .pg-short {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  min-width: 0;
+}
+#paymentgo-workbench .pg-shelf {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: var(--pad);
+  min-width: 0;
+}
+#paymentgo-workbench .pg-search {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 9px;
+  border: 1px solid var(--rule);
+  padding: 0 11px;
+  background: var(--paper);
+  color: var(--quiet);
+  min-height: 40px;
+  min-width: 0;
+}
+#paymentgo-workbench .pg-search:focus-within {
+  box-shadow: 0 0 0 2px var(--mist);
+  border-color: var(--blue);
+}
+#paymentgo-workbench .pg-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 0;
+  color: var(--ink);
+  font: inherit;
+  background: transparent;
+  border: 0;
+}
+#paymentgo-workbench .pg-filters {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-wrap: wrap;
+}
+#paymentgo-workbench .pg-filters button {
+  font-size: 12px;
+  padding: 4px 8px;
+  min-height: 28px;
+}
+#paymentgo-workbench .pg-searchblock {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+#paymentgo-workbench .pg-searchblock .pg-search {
+  flex: 1;
+  min-width: min(211px, 100%);
+}
+#paymentgo-workbench .pg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(196px, 100%), 1fr));
+  gap: 10px;
+}
+#paymentgo-workbench .pg-tile {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border-radius: 10px;
+  border: 1px solid var(--rule);
+  min-width: 0;
+  background: var(--paper);
+  padding: 4px;
+}
+#paymentgo-workbench .pg-tile:hover {
+  border-color: var(--blue);
+  background: var(--wash);
+}
+#paymentgo-workbench .pg-tile button.pg-entry {
+  flex: 1;
+  min-width: 0;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 9px 6px;
+}
+#paymentgo-workbench .pg-tile button.pg-entry:hover {
+  background: transparent;
+}
+#paymentgo-workbench .pg-tile .pg-title {
+  font-size: 13px;
+  font-weight: 550;
+  display: block;
+}
+#paymentgo-workbench .pg-tile .pg-desc {
+  font-size: 11.5px;
+  color: var(--quiet);
+  display: block;
+  margin-top: 3px;
+}
+#paymentgo-workbench .pg-tile .pg-entry .pg-text {
+  min-width: 0;
+  display: block;
+}
+#paymentgo-workbench .pg-tile button.pg-star {
+  padding: 4px;
+  min-width: 24px;
+  color: var(--quiet);
+}
+#paymentgo-workbench .pg-tile button.pg-star[aria-pressed="true"] {
+  color: var(--amber);
+}
+#paymentgo-workbench .pg-star[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+#paymentgo-workbench .pg-footer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+#paymentgo-workbench .pg-footer button {
+  font-size: 12px;
+}
+#paymentgo-workbench .pg-spacer {
+  min-width: 0;
+  flex: 1;
+}
+#paymentgo-workbench .pg-form {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+#paymentgo-workbench .pg-form input {
+  width: 100%;
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  padding: 8px 10px;
+  color: var(--ink);
+  background: var(--paper);
+  font: inherit;
+  min-width: 0;
+}
+#paymentgo-workbench .pg-caption {
+  color: var(--quiet);
+  font-size: 12px;
+}
+#paymentgo-workbench .pg-footer .pg-arrow {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+#paymentgo-workbench .pg-flow {
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+  padding: 13px;
+  display: grid;
+  gap: 12px;
+}
+#paymentgo-workbench .pg-grid.pg-list {
+  grid-template-columns: 1fr;
+  gap: 5px;
+}
+#paymentgo-workbench .pg-list .pg-tile .pg-entry {
+  padding: 5px;
+}
+#paymentgo-workbench .pg-head .pg-counter {
+  color: var(--quiet);
+  gap: 4px;
+}
+#paymentgo-workbench .pg-head .pg-counter.pg-hot {
+  color: var(--blue);
+}
+#paymentgo-workbench .pg-shelf h2 {
+  margin: 0;
+}
+#paymentgo-workbench .pg-error:empty {
+  display: none;
+}
+#paymentgo-workbench #fw-lookup {
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  gap: 13px;
+  grid-template-columns: minmax(0, 1fr);
+}
+#paymentgo-workbench .pg-opened {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+#paymentgo-workbench .pg-grid .pg-entry .fw-ico {
+  color: var(--tint);
+  background: color-mix(in srgb, var(--tint) 10%, var(--paper));
+}
+#paymentgo-workbench .pg-grid .pg-entry .fw-ico svg {
+  width: 18px;
+  height: 18px;
+}
+#paymentgo-workbench button.pg-current {
+  color: var(--blue);
+  background: var(--mist);
+}
+@container (max-width:525px) {
+  #paymentgo-workbench .pg-shelf {
+    gap: 11px;
+  }
+  #paymentgo-workbench .pg-filters button {
+    padding-inline: 6px;
+  }
+  #paymentgo-workbench .pg-searchblock .pg-search {
+    flex-basis: 100%;
+  }
+  #paymentgo-workbench .pg-head .fw-tab {
+    flex: 1 1 76px;
+  }
+  #paymentgo-workbench .pg-head {
+    gap: 2px;
+    padding-inline: 5px;
+  }
+  #paymentgo-workbench .pg-head button {
+    padding-inline: 5px;
+  }
+  #paymentgo-workbench .pg-grid {
+    gap: 6px;
+  }
+  #paymentgo-workbench .pg-grid .pg-tile .pg-entry {
+    padding-block: 6px;
+  }
+  #paymentgo-workbench .pg-head .pg-counter {
+    margin-left: auto;
+  }
+}
+@media (pointer: coarse) {
+  #paymentgo-workbench .pg-tile button.pg-star,
+  #paymentgo-workbench .pg-filters button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  #paymentgo-workbench .pg-search input,
+  #paymentgo-workbench .pg-form input {
+    font-size: 16px;
+  }
+}
+
+#paymentgo-workbench .pg-path {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  padding: 13px var(--pad);
+  border-bottom: 1px solid var(--rule);
+}
+#paymentgo-workbench .pg-path .fw-row {
+  gap: 6px;
+}
+#paymentgo-workbench .pg-path .fw-number {
+  font-size: 11px;
+  width: 20px;
+  height: 20px;
+}
+#paymentgo-workbench .pg-space {
+  display: grid;
+  grid-template-columns: 39% minmax(0, 1fr);
+}
+#paymentgo-workbench .pg-tree {
+  min-width: 0;
+  background: var(--wash);
+  border-right: 1px solid var(--rule);
+  padding: var(--pad);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  --indent: 20px;
+}
+#paymentgo-workbench .pg-tree ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+#paymentgo-workbench .pg-tree ul ul {
+  margin-left: var(--indent);
+}
+#paymentgo-workbench .pg-tree li {
+  position: relative;
+  padding: 3px 0;
+}
+#paymentgo-workbench .pg-tree ul ul > li:before {
+  content: "";
+  position: absolute;
+  left: calc(15px - var(--indent));
+  top: -3px;
+  border-left: 1px solid var(--rule);
+  bottom: 0;
+  pointer-events: none;
+}
+#paymentgo-workbench .pg-tree ul ul > li:last-child:before {
+  height: 25px;
+}
+#paymentgo-workbench .pg-tree ul ul > li:after {
+  content: "";
+  position: absolute;
+  left: calc(15px - var(--indent));
+  width: calc(var(--indent) - 12px);
+  top: 21px;
+  border-top: 1px solid var(--rule);
+  pointer-events: none;
+}
+#paymentgo-workbench .pg-tree .pg-node {
+  width: 100%;
+  min-height: 37px;
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto;
+  gap: 7px;
+  padding: 7px 8px;
+  align-items: center;
+  text-align: left;
+  justify-content: start;
+  overflow-wrap: anywhere;
+}
+#paymentgo-workbench .pg-node[aria-pressed="true"] {
+  background: var(--mist);
+  color: var(--blue);
+  font-weight: 550;
+}
+#paymentgo-workbench .pg-symbol {
+  display: inline-block;
+  inline-size: 12px;
+  block-size: 12px;
+  flex: none;
+  background: var(--paper);
+  border-radius: 50%;
+  border: 2px solid var(--blue);
+  vertical-align: middle;
+}
+#paymentgo-workbench .pg-symbol.pg-block {
+  background: var(--violet);
+  border: 0;
+  border-radius: 3px;
+}
+#paymentgo-workbench .pg-id {
+  font:
+    11.5px/1.3 Consolas,
+    monospace;
+  letter-spacing: -0.15px;
+}
+#paymentgo-workbench .pg-tree .pg-last {
+  margin-top: auto;
+  border-top: 1px solid var(--rule);
+  padding-top: 12px;
+  display: grid;
+  gap: 6px;
+}
+#paymentgo-workbench .pg-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: var(--pad);
+  overflow-wrap: anywhere;
+}
+#paymentgo-workbench .pg-nodeinfo {
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 14px;
+  display: grid;
+  gap: 8px;
+}
+#paymentgo-workbench .pg-route {
+  gap: 4px 7px;
+  color: var(--quiet);
+  font-size: 12px;
+}
+#paymentgo-workbench .pg-route svg {
+  width: 13px;
+  height: 13px;
+}
+#paymentgo-workbench .pg-nodeinfo h2 {
+  font-size: 18px;
+  margin: 0;
+}
+#paymentgo-workbench .pg-note {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  background: var(--wash);
+  border-radius: 9px;
+}
+#paymentgo-workbench .pg-note.pg-voice {
+  background: var(--mist);
+}
+#paymentgo-workbench .pg-do {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: auto;
+  padding-top: 2px;
+}
+#paymentgo-workbench .pg-do button {
+  min-height: 36px;
+}
+#paymentgo-workbench .pg-budget {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+}
+#paymentgo-workbench .pg-budget strong {
+  font:
+    500 18px/1.5 Consolas,
+    monospace;
+  letter-spacing: -0.35px;
+}
+#paymentgo-workbench .pg-inspect {
+  display: grid;
+  gap: 10px;
+}
+#paymentgo-workbench .pg-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+}
+#paymentgo-workbench .pg-check input {
+  flex: none;
+  accent-color: var(--solid);
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+#paymentgo-workbench .pg-rule {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+#paymentgo-workbench .pg-rule svg {
+  margin-top: 3px;
+  color: var(--blue);
+}
+#paymentgo-workbench .pg-rule .fw-sub {
+  margin-bottom: 2px;
+}
+@container (max-width:895px) {
+  #paymentgo-workbench .pg-space {
+    grid-template-columns: 42% minmax(0, 1fr);
+  }
+  #paymentgo-workbench .pg-tree {
+    --indent: 16px;
+    padding: 12px;
+  }
+  #paymentgo-workbench .pg-path {
+    gap: 8px 11px;
+  }
+  #paymentgo-workbench .pg-tree .pg-node {
+    font-size: 12px;
+    padding-inline: 6px;
+    gap: 5px;
+  }
+}
+@container (max-width:705px) {
+  #paymentgo-workbench .pg-space {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #paymentgo-workbench .pg-tree {
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+    gap: 8px;
+    --indent: 22px;
+  }
+  #paymentgo-workbench .pg-tree .pg-last {
+    display: none;
+  }
+  #paymentgo-workbench .pg-tree .pg-node {
+    padding-inline: 8px;
+    font-size: 13px;
+  }
+  #paymentgo-workbench .pg-path {
+    gap: 8px;
+  }
+  #paymentgo-workbench .pg-path .pg-story {
+    flex-basis: 100%;
+  }
+}
+@container (max-width:410px) {
+  #paymentgo-workbench .pg-tree {
+    --indent: 17px;
+  }
+  #paymentgo-workbench .pg-tree .pg-node {
+    font-size: 12px;
+  }
+  #paymentgo-workbench .pg-path .fw-row {
+    gap: 4px;
+  }
+  #paymentgo-workbench .pg-path .fw-number {
+    display: none;
+  }
+  #paymentgo-workbench #fw-view {
+    gap: 2px;
+  }
+  #paymentgo-workbench #fw-view button {
+    font-size: 12px;
+    padding-inline: 5px;
+    gap: 4px;
+  }
+}
+@media (pointer: coarse) {
+  #paymentgo-workbench .pg-tree .pg-node,
+  #paymentgo-workbench .pg-do button,
+  #paymentgo-workbench .pg-check {
+    min-height: 44px;
+  }
+}
+
+#paymentgo-workbench .ps-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px var(--pad);
+  border-bottom: 1px solid var(--rule);
+}
+#paymentgo-workbench .ps-head select {
+  max-width: min(100%, 315px);
+  min-width: 0;
+  font-weight: 500;
+}
+#paymentgo-workbench .ps-head .fw-sub {
+  margin-left: auto;
+}
+#paymentgo-workbench .ps-shell .pg-tree {
+  gap: 12px;
+}
+#paymentgo-workbench .ps-shell .pg-detail {
+  gap: 12px;
+}
+#paymentgo-workbench .ps-shell .pg-nodeinfo {
+  padding-bottom: 10px;
+  gap: 7px;
+}
+#paymentgo-workbench .ps-shell .pg-node {
+  grid-template-columns: 14px minmax(0, 1fr) auto;
+  min-height: 40px;
+}
+#paymentgo-workbench .ps-shell .pg-node span:nth-child(2) {
+  overflow-wrap: anywhere;
+}
+#paymentgo-workbench .ps-shell .pg-tree ul ul > li:after {
+  top: 23px;
+}
+#paymentgo-workbench .ps-shell .pg-tree ul ul > li:last-child:before {
+  height: 27px;
+}
+#paymentgo-workbench .ps-shell .pg-last {
+  display: grid;
+}
+#paymentgo-workbench .ps-evidence {
+  display: grid;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+}
+#paymentgo-workbench .ps-iot {
+  display: grid;
+  gap: 6px;
+}
+#paymentgo-workbench .ps-iot > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+#paymentgo-workbench .ps-iot .fw-number {
+  flex: none;
+  width: 19px;
+  height: 19px;
+  font-size: 11px;
+}
+#paymentgo-workbench .ps-ask {
+  display: grid;
+  gap: 9px;
+  padding: 13px var(--pad);
+  border-top: 1px solid var(--rule);
+}
+#paymentgo-workbench .ps-ask input {
+  min-width: 120px;
+  flex: 1;
+}
+#paymentgo-workbench .ps-ask .fw-out {
+  font-size: 12px;
+}
+#paymentgo-workbench .ps-last {
+  color: var(--quiet);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+#paymentgo-workbench .ps-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  flex-wrap: wrap;
+}
+@container (max-width:545px) {
+  #paymentgo-workbench #fw-parent {
+    flex-basis: 100%;
+  }
+}
+@container (max-width:705px) {
+  #paymentgo-workbench .ps-shell .pg-tree {
+    gap: 8px;
+  }
+  #paymentgo-workbench .ps-shell .pg-last {
+    display: none;
+  }
+  #paymentgo-workbench .ps-head {
+    gap: 7px;
+  }
+  #paymentgo-workbench .ps-head .fw-sub {
+    margin-left: 0;
+  }
+  #paymentgo-workbench .ps-shell .pg-tree {
+    --indent: 16px;
+  }
+}
+@container (max-width:450px) {
+  #paymentgo-workbench .ps-shell .pg-tree {
+    --indent: 15px;
+  }
+  #paymentgo-workbench .ps-head select {
+    max-width: 100%;
+  }
+  #paymentgo-workbench .ps-ask input {
+    font-size: 16px;
+  }
+}
+@media (pointer: coarse) {
+  #paymentgo-workbench .ps-shell .pg-node,
+  #paymentgo-workbench .ps-ask input {
+    min-height: 44px;
+  }
+}
+
+#paymentgo-workbench .pb-banner {
+  display: flex;
+  gap: 10px 20px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 12px var(--pad);
+  border-bottom: 1px solid var(--rule);
+}
+#paymentgo-workbench .pb-banner h2 {
+  margin: 0;
+}
+#paymentgo-workbench .pb-banner .fw-row {
+  gap: 6px;
+}
+#paymentgo-workbench .pb-body {
+  display: grid;
+  grid-template-columns: minmax(322px, 36%) minmax(0, 1fr);
+}
+#paymentgo-workbench .pb-list {
+  background: var(--wash);
+  padding: 14px 12px;
+  border-right: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+#paymentgo-workbench .pb-options {
+  gap: 2px;
+  padding-bottom: 6px;
+}
+#paymentgo-workbench .pb-options button {
+  font-size: 12px;
+  padding: 5px 9px;
+}
+#paymentgo-workbench button.pb-item {
+  display: grid;
+  grid-template-columns: 33px minmax(0, 1fr) auto;
+  gap: 10px;
+  text-align: left;
+  padding: 11px 10px;
+  width: 100%;
+  border-radius: 9px;
+  align-items: center;
+}
+#paymentgo-workbench button.pb-item[aria-pressed="true"] {
+  background: var(--paper);
+  border-color: var(--rule);
+  box-shadow: inset 3px 0 var(--solid);
+}
+#paymentgo-workbench .pb-name {
+  display: grid;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+#paymentgo-workbench .pb-name strong {
+  font-size: 14px;
+  font-weight: 550;
+}
+#paymentgo-workbench .pb-item .fw-ico.pc,
+#paymentgo-workbench .pb-title .fw-ico.pc {
+  background: var(--passbg);
+  color: var(--pass);
+}
+#paymentgo-workbench .pb-info {
+  display: grid;
+  align-content: start;
+  gap: 15px;
+  padding: var(--pad);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#paymentgo-workbench .pb-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+#paymentgo-workbench .pb-title h2 {
+  margin: 0;
+}
+#paymentgo-workbench .pb-title .fw-ico {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+#paymentgo-workbench .pb-title .fw-fill {
+  min-width: 120px;
+}
+#paymentgo-workbench .pb-stats {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr;
+  gap: 12px;
+  background: var(--wash);
+  border-radius: 9px;
+  padding: 13px;
+}
+#paymentgo-workbench .pb-stats div {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+}
+#paymentgo-workbench .pb-record {
+  padding: 12px 0;
+  display: grid;
+  grid-template-columns: 94px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: start;
+  border-bottom: 1px solid var(--rule);
+}
+#paymentgo-workbench .pb-record:last-child {
+  border: 0;
+  padding-bottom: 0;
+}
+#paymentgo-workbench .pb-chat {
+  display: grid;
+  gap: 11px;
+}
+#paymentgo-workbench .pb-chat .fw-agent {
+  justify-self: end;
+  max-width: 90%;
+}
+#paymentgo-workbench .pb-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 8px;
+}
+#paymentgo-workbench .pb-links button {
+  font-size: 12px;
+}
+#paymentgo-workbench .pb-settings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+#paymentgo-workbench .pb-settings label {
+  min-width: 0;
+}
+#paymentgo-workbench .pb-settings select {
+  width: 100%;
+}
+#paymentgo-workbench .pb-scope {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+#paymentgo-workbench .pb-scope svg {
+  width: 13px;
+  height: 13px;
+}
+@container (max-width:800px) {
+  #paymentgo-workbench .pb-body {
+    grid-template-columns: 290px minmax(0, 1fr);
+  }
+  #paymentgo-workbench .pb-list {
+    padding: 12px 7px;
+  }
+  #paymentgo-workbench button.pb-item {
+    padding: 10px 8px;
+    gap: 7px;
+  }
+  #paymentgo-workbench .pb-record {
+    grid-template-columns: 82px minmax(0, 1fr) auto;
+    gap: 7px;
+  }
+}
+@container (max-width:682px) {
+  #paymentgo-workbench .pb-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #paymentgo-workbench .pb-list {
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+    padding: 12px;
+    gap: 3px;
+  }
+  #paymentgo-workbench button.pb-item {
+    padding: 8px;
+  }
+  #paymentgo-workbench .pb-title .fw-fill {
+    min-width: 125px;
+  }
+  #paymentgo-workbench .pb-banner .pb-machines {
+    order: 3;
+    width: 100%;
+  }
+}
+@container (max-width:425px) {
+  #paymentgo-workbench .pb-record {
+    grid-template-columns: 1fr auto;
+  }
+  #paymentgo-workbench .pb-record .pb-line {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  #paymentgo-workbench .pb-stats {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  #paymentgo-workbench .pb-stats div {
+    grid-template-columns: 84px 1fr;
+  }
+  #paymentgo-workbench .pb-settings {
+    grid-template-columns: 1fr;
+  }
+  #paymentgo-workbench .pb-chat input {
+    font-size: 16px;
+  }
+}
+
+#paymentgo-workbench .pi-body {
+  display: grid;
+  grid-template-columns: minmax(286px, 33%) minmax(0, 1fr);
+}
+#paymentgo-workbench .pi-list {
+  background: var(--wash);
+  border-right: 1px solid var(--rule);
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+#paymentgo-workbench .pi-list .fw-heading {
+  margin: 0 5px 6px;
+}
+#paymentgo-workbench button.pi-item {
+  display: grid;
+  grid-template-columns: 1fr;
+  width: 100%;
+  justify-items: stretch;
+  text-align: left;
+  overflow-wrap: anywhere;
+  padding: 10px 12px;
+  gap: 6px;
+  min-width: 0;
+  border-radius: 9px;
+}
+#paymentgo-workbench button.pi-item[aria-pressed="true"] {
+  border-color: var(--rule);
+  background: var(--paper);
+  box-shadow: inset 3px 0 var(--solid);
+}
+#paymentgo-workbench .pi-line {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#paymentgo-workbench .pi-id {
+  font:
+    12px/1.4 Consolas,
+    monospace;
+  color: var(--quiet);
+}
+#paymentgo-workbench .pi-priority {
+  font:
+    500 12px/1.3 Consolas,
+    monospace;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: var(--head);
+}
+#paymentgo-workbench .pi-priority.warn {
+  background: light-dark(#fff0dd, #473622);
+}
+#paymentgo-workbench .pi-title {
+  font-size: 14px;
+  font-weight: 550;
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+#paymentgo-workbench .pi-title svg {
+  color: var(--quiet);
+  margin-top: 1px;
+}
+#paymentgo-workbench .pi-alert {
+  display: flex;
+  gap: 8px 14px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 10px var(--pad);
+  background: var(--mist);
+  border-bottom: 1px solid var(--rule);
+}
+#paymentgo-workbench .pi-alert .fw-fill {
+  min-width: 165px;
+  overflow-wrap: anywhere;
+}
+#paymentgo-workbench .pi-detail {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 14px;
+  padding: var(--pad);
+  overflow-wrap: anywhere;
+}
+#paymentgo-workbench .pi-detail h2 {
+  margin: 0;
+  letter-spacing: 0;
+}
+#paymentgo-workbench .pi-section {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+#paymentgo-workbench .pi-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11px 15px;
+}
+#paymentgo-workbench .pi-fields select,
+#paymentgo-workbench .pi-detail textarea {
+  width: 100%;
+}
+#paymentgo-workbench .pi-detail textarea {
+  box-sizing: border-box;
+  resize: vertical;
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  padding: 8px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--rule);
+}
+#paymentgo-workbench .pi-detail .pg-form {
+  min-width: 0;
+}
+#paymentgo-workbench .pi-fields .pi-wide {
+  grid-column: 1/-1;
+}
+#paymentgo-workbench .pi-detail .pi-row {
+  width: 100%;
+  justify-content: start;
+  border-bottom: 1px solid var(--rule);
+  gap: 8px;
+  padding: 8px 3px;
+  border-radius: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#paymentgo-workbench .pi-row > span:nth-child(2) {
+  min-width: 0;
+}
+#paymentgo-workbench .pi-row .fw-sub {
+  font-size: 12px;
+}
+#paymentgo-workbench .pi-detail .pi-cut {
+  border-top: 1px solid var(--rule);
+  padding-top: 12px;
+}
+#paymentgo-workbench .pi-detail .pi-actions {
+  margin-top: auto;
+}
+#paymentgo-workbench .pi-detail .pi-note {
+  background: var(--wash);
+  padding: 10px 12px;
+  display: grid;
+  gap: 5px;
+  border-radius: 8px;
+  white-space: pre-wrap;
+}
+#paymentgo-workbench .pi-detail .fw-link {
+  padding: 4px 6px;
+  font-size: 12px;
+}
+#paymentgo-workbench .pi-detail .pb-stats > div {
+  display: block;
+  min-width: 0;
+}
+#paymentgo-workbench .pi-detail .pb-stats > div > .fw-sub {
+  display: block;
+  margin-bottom: 3px;
+}
+#paymentgo-workbench .pi-detail .pb-stats .fw-link {
+  padding: 0;
+  min-height: 0;
+  font-size: 13px;
+}
+#paymentgo-workbench .pi-detail .pi-log {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  flex-wrap: wrap;
+  white-space: pre-wrap;
+}
+#paymentgo-workbench .pi-log svg {
+  color: var(--quiet);
+  margin-top: 2px;
+}
+#paymentgo-workbench .pi-detail .pi-content {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#paymentgo-workbench .pi-mobile {
+  display: none;
+}
+@container (max-width:690px) {
+  #paymentgo-workbench .pi-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #paymentgo-workbench .pi-list {
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+    padding: 10px var(--pad);
+  }
+  #paymentgo-workbench .pi-list button.pi-item {
+    display: none;
+  }
+  #paymentgo-workbench .pi-list .fw-heading {
+    margin: 0;
+  }
+  #paymentgo-workbench .pi-mobile {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+  }
+  #paymentgo-workbench .pi-body.pi-writing .pi-list {
+    display: none;
+  }
+}
+@container (max-width:490px) {
+  #paymentgo-workbench .pi-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #paymentgo-workbench .pi-detail .pi-row {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 5px;
+  }
+  #paymentgo-workbench .pi-detail .pi-row .fw-sub {
+    grid-row: 2;
+    grid-column: 2/4;
+  }
+  #paymentgo-workbench .pi-detail .pi-row .fw-state {
+    grid-row: 1;
+    grid-column: 3;
+  }
+  #paymentgo-workbench .pi-detail :is(input, textarea, select) {
+    font-size: 16px;
+  }
+}
+
+#paymentgo-workbench .pk-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+  padding: 12px var(--pad);
+  border-bottom: 1px solid var(--rule);
+}
+#paymentgo-workbench .pk-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+}
+#paymentgo-workbench .pk-tabs button {
+  font-weight: 500;
+  color: var(--quiet);
+  gap: 6px;
+  padding-inline: 11px;
+}
+#paymentgo-workbench .pk-tabs button[aria-pressed="true"] {
+  background: var(--head);
+  color: var(--ink);
+}
+#paymentgo-workbench .pk-bar .pk-create {
+  margin-left: auto;
+}
+#paymentgo-workbench .pk-count {
+  font-size: 12px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: var(--quiet);
+}
+#paymentgo-workbench .pk-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  padding: 16px;
+  gap: 13px;
+}
+#paymentgo-workbench .pk-rail {
+  min-width: 0;
+  border-radius: 12px;
+  background: var(--wash);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+#paymentgo-workbench .pk-railhead {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 550;
+  margin: 1px 1px 4px;
+}
+#paymentgo-workbench .pk-railhead h3 {
+  font-weight: 550;
+  font-size: 14px;
+}
+#paymentgo-workbench .pk-railhead svg {
+  color: var(--quiet);
+  width: 16px;
+  height: 16px;
+}
+#paymentgo-workbench .pk-rail.me .pk-railhead svg {
+  color: var(--blue);
+}
+#paymentgo-workbench .pk-fold {
+  display: none;
+}
+#paymentgo-workbench .pk-stack {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+}
+#paymentgo-workbench .pk-card {
+  width: 100%;
+  min-width: 0;
+  align-items: stretch;
+  justify-content: start;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 13px;
+  line-height: 1.5;
+  text-align: left;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  box-shadow: 0 1px 2px light-dark(#17213308, #0609131a);
+  overflow-wrap: anywhere;
+}
+#paymentgo-workbench button.pk-card:enabled:hover {
+  background: var(--paper);
+  border-color: color-mix(in srgb, var(--quiet) 55%, var(--rule));
+}
+#paymentgo-workbench .pk-card.is-next {
+  border-color: color-mix(in srgb, var(--blue) 62%, var(--rule));
+}
+#paymentgo-workbench .pk-card.is-next:enabled:hover {
+  border-color: var(--blue);
+}
+#paymentgo-workbench .pk-top,
+#paymentgo-workbench .pk-bottom {
+  display: flex;
+  gap: 6px 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--quiet);
+}
+#paymentgo-workbench .pk-top {
+  justify-content: space-between;
+  gap: 4px;
+}
+#paymentgo-workbench .pk-task {
+  font-size: 14px;
+  font-weight: 550;
+  letter-spacing: 0.02px;
+}
+#paymentgo-workbench .pk-bottom {
+  margin-top: auto;
+}
+#paymentgo-workbench .pk-bottom svg {
+  width: 14px;
+  height: 14px;
+}
+#paymentgo-workbench .pk-by {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  min-width: 0;
+}
+#paymentgo-workbench .pk-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  color: var(--quiet);
+  font-weight: 500;
+}
+#paymentgo-workbench .is-next .pk-next {
+  background: var(--solid);
+  color: light-dark(#fff, #fff);
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+#paymentgo-workbench .pk-blank {
+  padding: 16px 4px;
+  color: var(--quiet);
+  text-align: center;
+  font-size: 12px;
+}
+#paymentgo-workbench .pk-bottomrow {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--pad) 12px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#paymentgo-workbench .pk-bottomrow button {
+  color: var(--quiet);
+  font-size: 12px;
+}
+#paymentgo-workbench .pk-done {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 0 var(--pad) var(--pad);
+}
+#paymentgo-workbench .pk-only {
+  margin-inline: auto;
+  max-width: 725px;
+  padding: 24px max(20px, var(--pad));
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#paymentgo-workbench .pk-only .pi-detail {
+  padding: 0;
+}
+#paymentgo-workbench .pk-only .pi-content {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#paymentgo-workbench .pk-only h2 {
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+#paymentgo-workbench .pk-reading {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+#paymentgo-workbench .pk-reading .pi-content {
+  font-size: 14px;
+  line-height: 1.7;
+}
+#paymentgo-workbench .pk-answer {
+  border-radius: 9px;
+  background: var(--wash);
+  padding: 15px;
+}
+#paymentgo-workbench .pk-actions {
+  border-top: 1px solid var(--rule);
+  padding-top: 15px;
+  gap: 8px;
+}
+#paymentgo-workbench .pk-actions button {
+  min-height: 35px;
+}
+#paymentgo-workbench .pk-actions .pk-more {
+  margin-left: auto;
+  color: var(--quiet);
+}
+#paymentgo-workbench .pk-only .pi-alert {
+  padding: 14px;
+  border-radius: 9px;
+  border: 0;
+}
+#paymentgo-workbench .pk-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#paymentgo-workbench .pk-reveal {
+  font-size: 12px;
+  color: var(--quiet);
+  width: 100%;
+}
+#paymentgo-workbench .pk-rail .pk-card:not(.is-next):hover .pk-next {
+  color: var(--blue);
+}
+#paymentgo-workbench .pk-bar .pk-mini {
+  display: none;
+}
+@container (max-width:870px) {
+  #paymentgo-workbench .pk-board {
+    padding: 10px;
+    gap: 8px;
+  }
+  #paymentgo-workbench .pk-rail {
+    padding: 9px;
+    gap: 8px;
+  }
+  #paymentgo-workbench .pk-card {
+    padding: 11px;
+    gap: 9px;
+  }
+  #paymentgo-workbench .pk-bottom {
+    gap: 6px;
+  }
+}
+@container (max-width:640px) {
+  #paymentgo-workbench .pk-board,
+  #paymentgo-workbench .pk-done {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #paymentgo-workbench .pk-board {
+    padding: 12px;
+  }
+  #paymentgo-workbench .pk-railhead {
+    margin-bottom: 1px;
+  }
+  #paymentgo-workbench .pk-rail:not(.me) .pk-railhead {
+    display: none;
+  }
+  #paymentgo-workbench button.pk-fold {
+    display: flex;
+    width: 100%;
+    justify-content: start;
+    padding: 4px;
+    gap: 7px;
+    font-weight: 500;
+  }
+  #paymentgo-workbench .pk-fold svg {
+    color: var(--quiet);
+  }
+  #paymentgo-workbench .pk-fold[aria-expanded="false"] + .pk-stack {
+    display: none;
+  }
+  #paymentgo-workbench .pk-fold[aria-expanded="true"] .pk-chevron {
+    transform: rotate(90deg);
+  }
+  #paymentgo-workbench .pk-card {
+    gap: 7px;
+  }
+  #paymentgo-workbench .pk-only {
+    padding: 17px 14px;
+    gap: 13px;
+  }
+  #paymentgo-workbench .pk-bar {
+    gap: 8px;
+    padding: 10px 12px;
+  }
+  #paymentgo-workbench .pk-tabs button {
+    font-size: 12px;
+    padding: 6px 8px;
+  }
+  #paymentgo-workbench .pk-bar .pk-create {
+    padding: 6px 9px;
+  }
+}
+@container (max-width:416px) {
+  #paymentgo-workbench .pk-tabs button svg,
+  #paymentgo-workbench .pk-bar .pk-large {
+    display: none;
+  }
+  #paymentgo-workbench .pk-bar .pk-mini {
+    display: inline;
+  }
+  #paymentgo-workbench .pk-actions .pk-more {
+    margin-left: 0;
+  }
+}
+@media (pointer: coarse) {
+  #paymentgo-workbench #fw-issues button {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #paymentgo-workbench #fw-issues button {
+    transition: none;
+  }
+}
+
+#paymentgo-workbench .pr-top,
+#paymentgo-workbench .pr-title,
+#paymentgo-workbench .pr-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#paymentgo-workbench .pr-top {
+  padding: 10px var(--pad);
+  border-bottom: 1px solid var(--rule);
+}
+#paymentgo-workbench .pr-top select {
+  max-width: 100%;
+  min-width: 0;
+}
+#paymentgo-workbench .pr-title {
+  padding: 17px var(--pad);
+  gap: 10px 16px;
+}
+#paymentgo-workbench .pr-title h2 {
+  font-size: 18px;
+  letter-spacing: 0;
+}
+#paymentgo-workbench .pr-title .fw-fill {
+  min-width: 200px;
+}
+#paymentgo-workbench .pr-title .fw-sub {
+  margin-top: 3px;
+}
+#paymentgo-workbench .pr-actions button {
+  min-height: 34px;
+}
+#paymentgo-workbench .pr-actions .pr-stop {
+  color: var(--red);
+}
+#paymentgo-workbench .pr-grid {
+  display: grid;
+  grid-template-columns: minmax(290px, 37%) minmax(0, 1fr);
+  border-top: 1px solid var(--rule);
+}
+#paymentgo-workbench .pr-rail {
+  background: var(--wash);
+  border-right: 1px solid var(--rule);
+  padding: 14px 11px;
+}
+#paymentgo-workbench .pr-rail h3 {
+  padding: 2px 10px 10px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+#paymentgo-workbench button.pr-step {
+  display: grid;
+  grid-template-columns: 23px minmax(0, 1fr) auto;
+  text-align: left;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 10px;
+  position: relative;
+  overflow-wrap: anywhere;
+  border-radius: 8px;
+}
+#paymentgo-workbench button.pr-step[aria-pressed="true"] {
+  background: var(--paper);
+  border-color: var(--rule);
+  box-shadow: 0 2px 4px light-dark(#0e234707, #0000000a);
+}
+#paymentgo-workbench .pr-step:disabled {
+  opacity: 1;
+  color: var(--quiet);
+}
+#paymentgo-workbench .pr-step .pr-label {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 550;
+}
+#paymentgo-workbench .pr-step .fw-sub {
+  font-weight: 400;
+}
+#paymentgo-workbench .pr-step .pr-dot {
+  color: var(--quiet);
+  display: inline-flex;
+  justify-content: center;
+  align-self: start;
+  margin-top: 1px;
+}
+#paymentgo-workbench .pr-step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  width: 1px;
+  left: 21px;
+  top: 34px;
+  bottom: -12px;
+  background: var(--rule);
+}
+#paymentgo-workbench .pr-dot svg {
+  height: 18px;
+  width: 18px;
+  stroke-width: 2;
+}
+#paymentgo-workbench .pr-step.passed .pr-dot {
+  color: var(--pass);
+}
+#paymentgo-workbench .pr-step.current .pr-dot,
+#paymentgo-workbench .pr-step.current .pr-label {
+  color: var(--blue);
+}
+#paymentgo-workbench .pr-info {
+  padding: 16px var(--pad);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+#paymentgo-workbench .pr-info h3 {
+  font-size: 16px;
+  letter-spacing: 0;
+}
+#paymentgo-workbench .pr-panel {
+  display: grid;
+  gap: 11px;
+  min-width: 0;
+}
+#paymentgo-workbench .pr-proof {
+  display: grid;
+  gap: 7px;
+  background: var(--wash);
+  padding: 12px 14px;
+  border-radius: 9px;
+  overflow-wrap: anywhere;
+}
+#paymentgo-workbench .pr-proof strong {
+  font-size: 14px;
+  font-weight: 550;
+}
+#paymentgo-workbench .pr-log {
+  display: grid;
+  grid-template-columns: 66px minmax(0, 1fr);
+  gap: 11px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--rule);
+  font-variant-numeric: tabular-nums;
+}
+#paymentgo-workbench .pr-bottom {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+}
+#paymentgo-workbench .pr-editor textarea {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--rule);
+  font: inherit;
+  padding: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  resize: vertical;
+}
+#paymentgo-workbench .pr-editor label {
+  display: grid;
+  gap: 6px;
+}
+#paymentgo-workbench .pr-editor .pr-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#paymentgo-workbench .pr-alert {
+  margin: 0 var(--pad) 14px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  color: var(--amber);
+  overflow-wrap: anywhere;
+}
+#paymentgo-workbench .pr-alert .fw-fill {
+  min-width: 170px;
+}
+#paymentgo-workbench .pr-muted {
+  color: var(--quiet);
+}
+#paymentgo-workbench .pr-caption {
+  font-size: 12px;
+  color: var(--quiet);
+  line-height: 1.55;
+}
+#paymentgo-workbench .pr-connection {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--pass);
+  font-size: 12px;
+}
+@container (max-width:780px) {
+  #paymentgo-workbench .pr-grid {
+    grid-template-columns: minmax(242px, 36%) minmax(0, 1fr);
+  }
+  #paymentgo-workbench .pr-rail {
+    padding: 11px 5px;
+  }
+  #paymentgo-workbench .pr-step .pr-label {
+    font-size: 13px;
+  }
+  #paymentgo-workbench button.pr-step {
+    gap: 5px;
+  }
+}
+@container (max-width:635px) {
+  #paymentgo-workbench .pr-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #paymentgo-workbench .pr-rail {
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+    padding: 10px;
+  }
+  #paymentgo-workbench button.pr-step {
+    padding-block: 6px;
+  }
+  #paymentgo-workbench .pr-step .pr-label {
+    display: flex;
+    gap: 6px 10px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  #paymentgo-workbench .pr-step:not(:last-child)::after {
+    top: 28px;
+    bottom: -6px;
+  }
+  #paymentgo-workbench .pr-top select {
+    flex-basis: 100%;
+    order: 3;
+  }
+  #paymentgo-workbench .pr-title {
+    padding-block: 12px;
+  }
+  #paymentgo-workbench .pr-editor textarea {
+    font-size: 16px;
+  }
+}
+@media (pointer: coarse) {
+  #paymentgo-workbench :is(.pr-grid, .pr-title, .pr-top) :is(button, select) {
+    min-height: 44px;
+  }
+}
+
+@container (min-width:701px) {
+  #paymentgo-workbench[data-side="left"] .fw-layout {
+    grid-template-columns: clamp(262px, 31%, 320px) minmax(0, 1fr);
+  }
+  #paymentgo-workbench[data-side="left"] #fw-flow {
+    grid-column: 1;
+    grid-row: 1;
+    border-right: 1px solid var(--rule);
+    border-left: none;
+  }
+  #paymentgo-workbench[data-side="left"] #fw-web {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+#paymentgo-workbench[data-density="dense"] .fw-gridline {
+  padding-block: 7px;
+}

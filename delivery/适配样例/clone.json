@@ -1,0 +1,636 @@
+{
+  "current": {
+    "schema": "paymentgo.review/2",
+    "mode": "simulation",
+    "source": "fixture",
+    "scope": {
+      "workspace": "demo-harmony",
+      "requirement": "SR-DEMO-217",
+      "acceptance": "AC-02",
+      "revision": 2
+    },
+    "anchors": [
+      {
+        "acceptanceId": "AC-01",
+        "revision": 1,
+        "prd": {
+          "source": "WiseDevOps",
+          "rr": "RR-DEMO-24",
+          "sr": "SR-DEMO-217",
+          "anchor": "AC-01",
+          "localSnapshot": "v2",
+          "remoteVersion": null,
+          "write": false
+        },
+        "se": {
+          "source": "WiseDevOps",
+          "ar": "AR-DEMO-38",
+          "slot": "需求设计说明书",
+          "anchor": "AC-01",
+          "baselineTitle": "v1.0",
+          "dbox": "unverified"
+        },
+        "stories": [
+          {
+            "repo": "demo-arkts",
+            "path": "features/commute/story-arkts-display.md",
+            "commit": "ddd5d41a",
+            "revision": 1
+          },
+          {
+            "repo": "demo-java",
+            "path": "features/commute/story-java-display.md",
+            "commit": "4cd582de",
+            "revision": 1
+          }
+        ],
+        "cases": [
+          {
+            "template": "测试用例.xlsx",
+            "review": "评审脑图.xmind",
+            "caseNo": "TC-11",
+            "suite": "appTest",
+            "externalId": null
+          },
+          {
+            "template": "测试用例.xlsx",
+            "review": "评审脑图.xmind",
+            "caseNo": "TC-12",
+            "suite": "appTest",
+            "externalId": null
+          },
+          {
+            "template": "测试用例.xlsx",
+            "review": "评审脑图.xmind",
+            "caseNo": "TC-13",
+            "suite": "apiTest",
+            "externalId": null
+          }
+        ]
+      },
+      {
+        "acceptanceId": "AC-02",
+        "revision": 2,
+        "prd": {
+          "source": "WiseDevOps",
+          "rr": "RR-DEMO-24",
+          "sr": "SR-DEMO-217",
+          "anchor": "AC-02",
+          "localSnapshot": "v2",
+          "remoteVersion": null,
+          "write": false
+        },
+        "se": {
+          "source": "WiseDevOps",
+          "ar": "AR-DEMO-38",
+          "slot": "需求设计说明书",
+          "anchor": "AC-02",
+          "baselineTitle": "v2.0",
+          "dbox": "unverified"
+        },
+        "stories": [
+          {
+            "repo": "demo-arkts",
+            "path": "features/commute/story-arkts-cache.md",
+            "commit": "04533d23",
+            "revision": 2
+          },
+          {
+            "repo": "demo-java",
+            "path": "features/commute/story-java-cache.md",
+            "commit": "51ab93f6",
+            "revision": 2
+          }
+        ],
+        "cases": [
+          {
+            "template": "测试用例.xlsx",
+            "review": "评审脑图.xmind",
+            "caseNo": "TC-20",
+            "suite": "apiTest",
+            "externalId": "YL-2041"
+          },
+          {
+            "template": "测试用例.xlsx",
+            "review": "评审脑图.xmind",
+            "caseNo": "TC-21",
+            "suite": "appTest",
+            "externalId": null
+          },
+          {
+            "template": "测试用例.xlsx",
+            "review": "评审脑图.xmind",
+            "caseNo": "TC-22",
+            "suite": "appTest",
+            "externalId": null
+          },
+          {
+            "template": "测试用例.xlsx",
+            "review": "评审脑图.xmind",
+            "caseNo": "TC-23",
+            "suite": "appTest",
+            "externalId": null
+          },
+          {
+            "template": "测试用例.xlsx",
+            "review": "评审脑图.xmind",
+            "caseNo": "TC-24",
+            "suite": "appTest",
+            "externalId": null
+          },
+          {
+            "template": "测试用例.xlsx",
+            "review": "评审脑图.xmind",
+            "caseNo": "TC-25",
+            "suite": "appTest",
+            "externalId": null
+          },
+          {
+            "template": "测试用例.xlsx",
+            "review": "评审脑图.xmind",
+            "caseNo": "TC-26",
+            "suite": "appTest",
+            "externalId": null
+          },
+          {
+            "template": "测试用例.xlsx",
+            "review": "评审脑图.xmind",
+            "caseNo": "TC-27",
+            "suite": "apiTest",
+            "externalId": "YL-2042"
+          },
+          {
+            "template": "测试用例.xlsx",
+            "review": "评审脑图.xmind",
+            "caseNo": "TC-28",
+            "suite": "apiTest",
+            "externalId": "YL-2043"
+          }
+        ]
+      },
+      {
+        "acceptanceId": "AC-03",
+        "revision": 1,
+        "prd": {
+          "source": "WiseDevOps",
+          "rr": "RR-DEMO-24",
+          "sr": "SR-DEMO-217",
+          "anchor": "AC-03",
+          "localSnapshot": "v2",
+          "remoteVersion": null,
+          "write": false
+        },
+        "se": {
+          "source": "WiseDevOps",
+          "ar": "AR-DEMO-38",
+          "slot": "需求设计说明书",
+          "anchor": "AC-03",
+          "baselineTitle": "v1.0",
+          "dbox": "unverified"
+        },
+        "stories": [
+          {
+            "repo": "demo-arkts",
+            "path": "features/commute/story-arkts-exposure.md",
+            "commit": "675dfeab",
+            "revision": 1
+          },
+          {
+            "repo": "demo-java",
+            "path": "features/commute/story-java-exposure.md",
+            "commit": "9a9d4bdd",
+            "revision": 1
+          }
+        ],
+        "cases": [
+          {
+            "template": "测试用例.xlsx",
+            "review": "评审脑图.xmind",
+            "caseNo": "TC-31",
+            "suite": "appTest",
+            "externalId": null
+          },
+          {
+            "template": "测试用例.xlsx",
+            "review": "评审脑图.xmind",
+            "caseNo": "TC-32",
+            "suite": "appTest",
+            "externalId": null
+          },
+          {
+            "template": "测试用例.xlsx",
+            "review": "评审脑图.xmind",
+            "caseNo": "TC-33",
+            "suite": "apiTest",
+            "externalId": null
+          }
+        ]
+      }
+    ],
+    "expectedMinutes": null,
+    "proposedServiceResponse": {
+      "cardId": "commute-demo",
+      "etaMin": 32,
+      "generatedAtMs": 1807574400000,
+      "ttlSec": 180
+    },
+    "work": [
+      {
+        "action": "apiTest",
+        "assignedTo": "demo-qa",
+        "stage": "执行待核对"
+      }
+    ],
+    "employeeAssistant": null,
+    "evidence": {
+      "contract": "C2",
+      "arkBuild": "ARK-2.5",
+      "javaBuild": "SVC-2.4",
+      "platform": "云龙 APITest",
+      "revision": 2,
+      "buildRef": "SVC-2.4",
+      "targets": [
+        {
+          "caseNo": "TC-20",
+          "tcId": "YL-2041",
+          "number": "COMMUTE-20",
+          "aw_instance": [
+            {
+              "action": "查询估时",
+              "cardId": "commute-demo"
+            }
+          ],
+          "check_point_list": [
+            {
+              "property": "ttlSec",
+              "comparison": "eq",
+              "value": 180
+            }
+          ]
+        },
+        {
+          "caseNo": "TC-27",
+          "tcId": "YL-2042",
+          "number": "COMMUTE-27",
+          "aw_instance": [
+            {
+              "action": "核对生成时间",
+              "cardId": "commute-demo"
+            }
+          ],
+          "check_point_list": [
+            {
+              "property": "generatedAtMs",
+              "comparison": "digits",
+              "value": 13
+            }
+          ]
+        },
+        {
+          "caseNo": "TC-28",
+          "tcId": "YL-2043",
+          "number": "COMMUTE-28",
+          "aw_instance": [
+            {
+              "action": "重读同一缓存",
+              "cardId": "commute-demo"
+            }
+          ],
+          "check_point_list": [
+            {
+              "property": "expiresAfterSec",
+              "comparison": "eq",
+              "value": 180
+            }
+          ]
+        }
+      ],
+      "pushAndContent": {
+        "id": "READ-106",
+        "buildRef": "SVC-2.4",
+        "revision": 2,
+        "cases": [
+          {
+            "caseNo": "TC-20",
+            "tcId": "YL-2041",
+            "number": "COMMUTE-20",
+            "aw_instance": [
+              {
+                "action": "查询估时",
+                "cardId": "commute-demo"
+              }
+            ],
+            "check_point_list": [
+              {
+                "property": "ttlSec",
+                "comparison": "eq",
+                "value": 180
+              }
+            ]
+          },
+          {
+            "caseNo": "TC-27",
+            "tcId": "YL-2042",
+            "number": "COMMUTE-27",
+            "aw_instance": [
+              {
+                "action": "核对生成时间",
+                "cardId": "commute-demo"
+              }
+            ],
+            "check_point_list": [
+              {
+                "property": "generatedAtMs",
+                "comparison": "digits",
+                "value": 13
+              }
+            ]
+          },
+          {
+            "caseNo": "TC-28",
+            "tcId": "YL-2043",
+            "number": "COMMUTE-28",
+            "aw_instance": [
+              {
+                "action": "重读同一缓存",
+                "cardId": "commute-demo"
+              }
+            ],
+            "check_point_list": [
+              {
+                "property": "expiresAfterSec",
+                "comparison": "eq",
+                "value": 180
+              }
+            ]
+          }
+        ]
+      },
+      "execution": {
+        "taskId": "TASK-107",
+        "buildRef": "SVC-2.4",
+        "revision": 2,
+        "readbackRef": "READ-106",
+        "caseResults": [
+          {
+            "caseNo": "TC-20",
+            "tcId": "YL-REF-01",
+            "number": "REF-20",
+            "executed": {
+              "aw_instance": [
+                {
+                  "action": "查询估时",
+                  "cardId": "reference-demo"
+                }
+              ],
+              "check_point_list": [
+                {
+                  "property": "ttlSec",
+                  "comparison": "eq",
+                  "value": 180
+                }
+              ]
+            },
+            "result": 0,
+            "failureCause": "",
+            "logs": [
+              "TASK-107 • REF-20 • 参考用例"
+            ],
+            "actual": "180 秒"
+          },
+          {
+            "caseNo": "TC-27",
+            "tcId": "YL-2042",
+            "number": "COMMUTE-27",
+            "executed": {
+              "aw_instance": [
+                {
+                  "action": "核对生成时间",
+                  "cardId": "commute-demo"
+                }
+              ],
+              "check_point_list": [
+                {
+                  "property": "generatedAtMs",
+                  "comparison": "digits",
+                  "value": 13
+                }
+              ]
+            },
+            "result": "0",
+            "failureCause": "",
+            "logs": [
+              "TASK-107 • COMMUTE-27 • 生成时间单位 • 毫秒"
+            ],
+            "actual": "毫秒"
+          },
+          {
+            "caseNo": "TC-28",
+            "tcId": "YL-2043",
+            "number": "COMMUTE-28",
+            "executed": {
+              "aw_instance": [
+                {
+                  "action": "重读同一缓存",
+                  "cardId": "commute-demo"
+                }
+              ],
+              "check_point_list": [
+                {
+                  "property": "expiresAfterSec",
+                  "comparison": "eq",
+                  "value": 180
+                }
+              ]
+            },
+            "result": "0",
+            "failureCause": "",
+            "logs": [
+              "TASK-107 • COMMUTE-28 • 重读缓存的截止时间 • 180 秒"
+            ],
+            "actual": "180 秒"
+          }
+        ]
+      },
+      "cloud": {
+        "count": 3,
+        "pushed": 3,
+        "matched": 3,
+        "passed": 2,
+        "contentOK": true,
+        "outcomeOK": false,
+        "failed": false,
+        "pushLabel": "内容一致",
+        "runLabel": "证据不足",
+        "issue": "执行用例身份不符"
+      },
+      "cases": [
+        {
+          "caseNo": "TC-20",
+          "pushed": true,
+          "readback": "内容一致",
+          "execution": "执行用例身份不符",
+          "passed": false
+        },
+        {
+          "caseNo": "TC-27",
+          "pushed": true,
+          "readback": "内容一致",
+          "execution": "执行通过",
+          "passed": true
+        },
+        {
+          "caseNo": "TC-28",
+          "pushed": true,
+          "readback": "内容一致",
+          "execution": "执行通过",
+          "passed": true
+        }
+      ],
+      "app": {
+        "status": "判据待确认",
+        "buildRef": "ARK-2.5",
+        "slots": {
+          "taskReport": null,
+          "screenshotEvidence": null,
+          "deviceLogEvidence": null
+        },
+        "simulationRef": "DEMO-108"
+      },
+      "sampleAccepted": false,
+      "productionEvidence": false
+    },
+    "history": [
+      {
+        "serial": 1,
+        "version": 1,
+        "kind": "resolve",
+        "actorRole": "pm",
+        "timeMs": 1797210000000
+      },
+      {
+        "serial": 2,
+        "version": 2,
+        "kind": "sync",
+        "actorRole": "se",
+        "timeMs": 1797210240000
+      },
+      {
+        "serial": 3,
+        "version": 2,
+        "kind": "design",
+        "actorRole": "se",
+        "timeMs": 1797210480000
+      },
+      {
+        "serial": 4,
+        "version": 2,
+        "kind": "java",
+        "actorRole": "java",
+        "timeMs": 1797210720000
+      },
+      {
+        "serial": 5,
+        "version": 2,
+        "kind": "ark",
+        "actorRole": "ark",
+        "timeMs": 1797210960000
+      },
+      {
+        "serial": 6,
+        "version": 2,
+        "kind": "apiPush",
+        "actorRole": "qa",
+        "timeMs": 1797211200000
+      },
+      {
+        "serial": 7,
+        "version": 2,
+        "kind": "apiTest",
+        "actorRole": "qa",
+        "timeMs": 1797211440000
+      },
+      {
+        "serial": 8,
+        "version": 2,
+        "kind": "appTest",
+        "actorRole": "qa",
+        "timeMs": 1797211680000
+      }
+    ],
+    "externalWrites": false
+  },
+  "demoReplay": [
+    {
+      "cmd": {
+        "role": "pm",
+        "kind": "resolve",
+        "expected": "proposal-1",
+        "value": "accept",
+        "note": "缩短旧路况的可见时间，保留刷新入口。"
+      },
+      "at": 1797210000000
+    },
+    {
+      "cmd": {
+        "role": "se",
+        "kind": "sync",
+        "expected": "sync-1",
+        "value": "updated"
+      },
+      "at": 1797210240000
+    },
+    {
+      "cmd": {
+        "role": "se",
+        "kind": "design",
+        "expected": "design-2"
+      },
+      "at": 1797210480000
+    },
+    {
+      "cmd": {
+        "role": "java",
+        "kind": "java",
+        "expected": "java-2-open-",
+        "value": "normal"
+      },
+      "at": 1797210720000
+    },
+    {
+      "cmd": {
+        "role": "ark",
+        "kind": "ark",
+        "expected": "ark-2-open-",
+        "value": "normal"
+      },
+      "at": 1797210960000
+    },
+    {
+      "cmd": {
+        "role": "qa",
+        "kind": "apiPush",
+        "expected": "apiPush|2|SVC-2.4||",
+        "value": "normal"
+      },
+      "at": 1797211200000
+    },
+    {
+      "cmd": {
+        "role": "qa",
+        "kind": "apiTest",
+        "expected": "apiTest|2|SVC-2.4|READ-106|",
+        "value": "clone"
+      },
+      "at": 1797211440000
+    },
+    {
+      "cmd": {
+        "role": "qa",
+        "kind": "appTest",
+        "expected": "appTest|2|ARK-2.5|"
+      },
+      "at": 1797211680000
+    }
+  ]
+}

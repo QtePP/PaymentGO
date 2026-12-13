@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>PaymentGo · 交付工作台</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="workbench.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<template id="brand-symbol"><svg width="29" height="29" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#174bb9"/><path d="M7 25V7h11a7 7 0 0 1 0 14h-3v-5h3a2 2 0 1 0 0-4h-6v13Z" fill="white"/><path d="M15 23h8l-3 3h-5z" fill="#8ddcdf"/></svg></template>
+<section id="choose-person" aria-label="登录 PaymentGo"></section>
+<dialog id="identity-panel" aria-label="我的账号与团队成员"></dialog>
+<div id="shell" hidden>
+<aside id="sidebar" aria-label="主导航"></aside>
+<div id="backdrop" hidden></div>
+<main id="content">
+<header id="toolbar"></header>
+<section id="extra" hidden></section>
+<div id="paymentgo-workbench" lang="zh-CN" aria-label="PaymentGo 企业工作台交互原型">
+  <div class="fw-frame">
+    <header class="fw-top">
+      <div class="fw-brand"><span class="fw-mark"><i data-lucide="layers-3"></i></span>PaymentGo <span class="fw-label">工作台</span></div>
+      <span class="fw-demo">交互演示</span>
+      <nav class="fw-row" id="fw-view" aria-label="执行环境"></nav>
+      <div class="fw-tools">
+        <button data-do="install"><i data-lucide="package"></i>安装体验</button>
+        <select id="fw-role" aria-label="切换岗位演示"><option value="qa">测试工作区</option><option value="ops">运营工作区</option></select>
+      </div>
+    </header>
+    <div class="fw-layout">
+      <section id="fw-web" aria-label="平台浏览器"></section>
+      <aside id="fw-flow" aria-label="DSH 任务"></aside>
+    </div>
+    <section id="fw-experts" aria-label="递归调研与团队案例" hidden></section>
+    <section id="fw-bots" aria-label="Bot 平台" hidden></section>
+    <section id="fw-issues" aria-label="Issue 任务中心" hidden></section>
+    <footer class="fw-bottom" id="fw-foot"></footer>
+    <div id="fw-mask" hidden><section id="fw-dialog" role="dialog" aria-modal="true" aria-labelledby="fw-title"></section></div>
+    <div id="fw-live" class="fw-sr" aria-live="polite"></div>
+  </div>
+</div>
+
+</main></div>
+<dialog id="bu-picker" aria-label="切换支付 BU 业务"></dialog>
+<dialog id="browser-data" aria-labelledby="move-title"></dialog>
+<dialog id="browser-import" aria-labelledby="imp-title"></dialog>
+<dialog id="palette" aria-label="搜索与跳转"></dialog>
+<dialog id="question" aria-label="操作确认"></dialog>
+<div id="message" role="status" hidden></div>
+<script src="vendor/lucide.js"></script>
+<script src="business.js"></script>
+<script src="profile-import.js"></script>
+<script src="browser.js"></script>
+<script src="workbench.js"></script>
+<script src="decisions.js"></script>
+<script src="brain.js"></script>
+<script src="app.js"></script>
+<script src="identity.js"></script>
+</body></html>

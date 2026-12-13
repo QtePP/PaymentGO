@@ -1,0 +1,35 @@
+# Local workspaces and build output
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+__pycache__/
+*.pyc
+/paymentgo
+/PaymentGo.html
+*.exe
+*.msi
+*.zip
+*.log
+*.tmp
+
+# Runtime data and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+*.key
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+local-review*.json
+*.local.json
+PaymentGoReview/
