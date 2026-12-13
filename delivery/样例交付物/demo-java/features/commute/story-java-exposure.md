@@ -2,7 +2,7 @@
 
 > PaymentGo 演练样例，以下编号与提交均为模拟。
 
-SR-DEMO-217　AC-03 r1　Java　demo-java/features/commute/story-java-exposure.md　9a9d4bdd
+SR-DEMO-217　AC-03 r1　Java　demo-java/.hyper-sdd/COMMUTE/plan/design.md　AC-03　9a9d4bdd
 
 ## 用户目标
 
@@ -16,6 +16,8 @@ SR-DEMO-217　AC-03 r1　Java　demo-java/features/commute/story-java-exposure.m
 
 ## 交付与复验
 
-- TC-33　云侧对重复上报去重。对同一曝光事件重复投递，查询去重后的计数。预期为1 次。
+- DEMO217_API_005（TC-33）　云侧对重复上报去重
+  1. 清空演练计数并载入唯一事件标识。预期为当前标识累计计数为 0。
+  2. 对同一曝光事件重复投递，查询去重后的计数。预期为1 次
 
 云龙 APITest 先核对平台身份、步骤和断言，再核对实跑目标、结果、失败原因和日志。

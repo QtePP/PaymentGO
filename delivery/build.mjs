@@ -1,13 +1,16 @@
 /** Build a portable, self-contained offline prototype. No bundler or network access. */
 import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { join, dirname } from "node:path";
+import { join, dirname, resolve } from "node:path";
 import { createRequire } from "node:module";
 import { storyDocument } from "./cases.mjs";
 import { items, storyRef, sides } from "./model.mjs";
 import { replay } from "./model.mjs";
 import { fixture, scenes } from "./scenes.mjs";
 import { contractExample } from "./adapters.mjs";
+import { sheetRows } from "./case-design.mjs";
+import { caseRows } from "./cases.mjs";
+import { localPlan } from "./sources.mjs";
 import { pack } from "./export.mjs";
 const root = dirname(fileURLToPath(import.meta.url));
 const dest = process.argv[2] || join(root, "dist");
@@ -33,7 +36,17 @@ for (const n of names) {
     )
     .join("");
 }
+const samples = Object.fromEntries(
+  ["测试用例.xlsx", "评审脑图.xmind"].map((name) => [
+    name,
+    readFileSync(join(root, "样例交付物", name)).toString("base64"),
+  ]),
+);
 const scripts = [
+  "columns.mjs",
+  "case-design.mjs",
+  "sources.mjs",
+  "test-plan.mjs",
   "evidence.mjs",
   "model.mjs",
   "report.mjs",
@@ -44,6 +57,7 @@ const scripts = [
   "ui/shell.js",
   "ui/extras.js",
   "ui/qa.js",
+  "ui/design.js",
   "ui/views.js",
   "ui/actions.js",
 ]
@@ -54,16 +68,28 @@ const scripts = [
   )
   .join("\n");
 const html = read("ui/base.html")
-  .replace("/*STYLE*/", () => read("ui/style.css"))
+  .replace("/*STYLE*/", () => read("ui/style.css") + "\n" + read("ui/design.css"))
   .replace(
     "/*SCRIPT*/",
-    () => "/* " + read("vendor/LICENSE") + " */\nconst glyphs=" + JSON.stringify(paths) + ";\n" + scripts,
+    () =>
+      "/* " +
+      read("vendor/LICENSE") +
+      " */\nconst glyphs=" +
+      JSON.stringify(paths) +
+      ";\nconst samples=" +
+      JSON.stringify(samples) +
+      ";\n" +
+      scripts,
   );
 mkdirSync(dest, { recursive: true });
 writeFileSync(join(dest, "PaymentGo-负一屏.html"), html);
 writeFileSync(
   join(dest, "PaymentGo-云龙APITest.html"),
   html.replace('<html lang="zh-CN">', '<html lang="zh-CN" data-scene="clone">'),
+);
+writeFileSync(
+  join(dest, "PaymentGo-测试设计.html"),
+  html.replace('<html lang="zh-CN">', '<html lang="zh-CN" data-scene="cases">'),
 );
 const s = replay(fixture("closed"));
 mkdirSync(join(dest, "适配样例"), { recursive: true });
@@ -81,8 +107,26 @@ for (const [name, body] of Object.entries(pack(s))) {
 for (const a of items)
   for (const k of sides) {
     const ref = storyRef(s, a, k);
-    const target = join(dest, "样例交付物", ref.repo, ref.path);
+    const target = join(dest, "样例交付物", ref.repo, ref.detailPath);
     mkdirSync(dirname(target), { recursive: true });
     writeFileSync(target, storyDocument(s, a, k));
   }
+for (const [name, b64] of Object.entries(samples)) {
+  const output = join(dest, "样例交付物", name);
+  if (resolve(output) !== resolve(join(root, "样例交付物", name)))
+    writeFileSync(output, Buffer.from(b64, "base64"));
+}
+for (const side of sides) {
+  const refs = items.map((a) => storyRef(s, a, side));
+  const output = join(dest, "样例交付物", refs[0].repo, localPlan);
+  mkdirSync(dirname(output), { recursive: true });
+  writeFileSync(
+    output,
+    `# COMMUTE　${side === "ark" ? "ArkTS 端侧" : "Java 云侧"} Story\n\n本地 Git 设计计划样例。使用仓库、特性目录和章节关联需求，不依赖平台工单号。\n\n${items.map((a, i) => `## ${a.id}\n\n[${a[side]}](../../../${refs[i].detailPath})　演练提交 ${refs[i].commit}\n\n${a.design}`).join("\n\n")}\n`,
+  );
+}
+writeFileSync(
+  join(dest, "适配样例", "用例设计-53列.schema.json"),
+  JSON.stringify({ name: "通勤卡片用例", rows: sheetRows(caseRows(s)) }, null, 2) + "\n",
+);
 console.log("Built", dest, Buffer.byteLength(html), "bytes");

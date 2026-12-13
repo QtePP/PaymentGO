@@ -25,6 +25,7 @@ const nav = {
   prd: ["PRD 需求", "FileText"],
   se: ["SE 方案", "Layers"],
   stories: ["Story 看板", "PanelsTopLeft"],
+  cases: ["用例设计", "NotebookText"],
   qa: ["测试与验收", "ListChecks"],
   sources: ["来源与适配", "GitBranch"],
 };
@@ -34,7 +35,7 @@ const live = location.protocol === "http:" && params.has("room");
 const requestedScene = Object.hasOwn(scenes, params.get("scene"))
   ? params.get("scene")
   : document.documentElement.dataset.scene || "intro";
-const cacheKey = "pg-harmony-desk-5-" + requestedScene;
+const cacheKey = "pg-harmony-desk-6-" + requestedScene;
 let s = initial(),
   who = Object.hasOwn(roles, params.get("role")) ? params.get("role") : scenes[requestedScene][2],
   page = scenes[requestedScene][3],
@@ -108,7 +109,7 @@ function render() {
  <div class="headline"><div><div class="idline">WiseDevOps<span></span>${ticket}</div>
  <h1>通勤路况卡片 ${flag()}</h1></div>
  <div class="toolbar">${btn("导出交付物", "export", "outline", "Download")}${btn("WeLink 预览", "card", "outline", "MessageCircle")}</div></div>
- ${{ home: homeView, mine: mineView, prd: prdView, se: seView, helper: helperView, stories: storyView, qa: qaView, log: logView, sources: sourceView }[page]()}
+ ${{ home: homeView, mine: mineView, prd: prdView, se: seView, helper: helperView, stories: storyView, qa: qaView, cases: designView, log: logView, sources: sourceView }[page]()}
  <footer>演练数据 · 不连接公司平台或设备${storageOK || live ? "" : " · 当前页无法存储，刷新会丢失本次演练"}</footer>
  </main></div>`;
   document.title = `${nav[page][0]} · ${roleName(who)} · PaymentGo`;

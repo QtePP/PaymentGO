@@ -1,6 +1,139 @@
 {
   "current": {
-    "schema": "paymentgo.review/2",
+    "schema": "paymentgo.review/3",
+    "routing": {
+      "inputs": [
+        "DTS",
+        "WiseDevOps",
+        "Wiki",
+        "DBOX",
+        "3ms"
+      ],
+      "entry": "hysdd-req-get",
+      "simulation": true,
+      "prd": {
+        "source": "WiseDevOps",
+        "routes": [
+          {
+            "type": "SR",
+            "lang": "zh-CN",
+            "flags": [
+              "--lang",
+              "zh-CN"
+            ],
+            "writable": false
+          },
+          {
+            "type": "RR",
+            "lang": "zh-CN",
+            "flags": [
+              "--type",
+              "RR",
+              "--lang",
+              "zh-CN"
+            ],
+            "writable": false
+          }
+        ],
+        "languages": [
+          "zh-CN",
+          "en-US"
+        ],
+        "write": false
+      },
+      "se": {
+        "reference": {
+          "source": "WiseDevOps",
+          "tickets": [
+            "SR",
+            "AR"
+          ],
+          "read": [
+            "list",
+            "template",
+            "constraints"
+          ],
+          "operations": [
+            "archive",
+            "batch-archive",
+            "baseline",
+            "unbaseline"
+          ],
+          "formalSlot": "design",
+          "remoteVersion": null,
+          "confirmedRevision": 1
+        },
+        "localArchive": {
+          "source": "DBOX",
+          "entry": "hysdd-spec-upload",
+          "revision": 1,
+          "variant": "idle",
+          "label": "尚未归档",
+          "steps": [
+            {
+              "label": "检查登录状态",
+              "state": "未开始"
+            },
+            {
+              "label": "定位服务目录",
+              "state": "未开始"
+            },
+            {
+              "label": "查重",
+              "state": "未开始"
+            },
+            {
+              "label": "核对可选值",
+              "state": "未开始"
+            },
+            {
+              "label": "批量上传",
+              "state": "未开始"
+            },
+            {
+              "label": "回读校验",
+              "state": "未开始"
+            }
+          ],
+          "files": [
+            {
+              "kind": "proposal",
+              "observed": false
+            },
+            {
+              "kind": "design",
+              "observed": false
+            },
+            {
+              "kind": "api",
+              "observed": false
+            },
+            {
+              "kind": "spec",
+              "observed": false
+            }
+          ],
+          "verified": false,
+          "externalWrites": false
+        }
+      },
+      "story": {
+        "source": "Git",
+        "feature": "COMMUTE",
+        "path": ".hyper-sdd/COMMUTE/plan/design.md",
+        "platformId": null
+      },
+      "testDesign": {
+        "source": "Git",
+        "files": [
+          "测试方案.md",
+          "测试用例.xlsx",
+          "评审脑图.xmind"
+        ],
+        "platformId": null
+      },
+      "externalWrites": false
+    },
     "mode": "simulation",
     "source": "fixture",
     "scope": {
@@ -28,18 +161,28 @@
           "slot": "需求设计说明书",
           "anchor": "AC-01",
           "baselineTitle": "v1.0",
-          "dbox": "unverified"
+          "localSdd": {
+            "source": "DBOX",
+            "snapshot": 1,
+            "verified": false
+          }
         },
         "stories": [
           {
             "repo": "demo-arkts",
-            "path": "features/commute/story-arkts-display.md",
+            "path": ".hyper-sdd/COMMUTE/plan/design.md",
+            "feature": "COMMUTE",
+            "anchor": "AC-01",
+            "detailPath": "features/commute/story-arkts-display.md",
             "commit": "ddd5d41a",
             "revision": 1
           },
           {
             "repo": "demo-java",
-            "path": "features/commute/story-java-display.md",
+            "path": ".hyper-sdd/COMMUTE/plan/design.md",
+            "feature": "COMMUTE",
+            "anchor": "AC-01",
+            "detailPath": "features/commute/story-java-display.md",
             "commit": "4cd582de",
             "revision": 1
           }
@@ -48,21 +191,27 @@
           {
             "template": "测试用例.xlsx",
             "review": "评审脑图.xmind",
-            "caseNo": "TC-11",
+            "plan": "测试方案.md",
+            "traceId": "TC-11",
+            "caseNo": "DEMO217_ASYNC_001",
             "suite": "appTest",
             "externalId": null
           },
           {
             "template": "测试用例.xlsx",
             "review": "评审脑图.xmind",
-            "caseNo": "TC-12",
+            "plan": "测试方案.md",
+            "traceId": "TC-12",
+            "caseNo": "DEMO217_ASYNC_002",
             "suite": "appTest",
             "externalId": null
           },
           {
             "template": "测试用例.xlsx",
             "review": "评审脑图.xmind",
-            "caseNo": "TC-13",
+            "plan": "测试方案.md",
+            "traceId": "TC-13",
+            "caseNo": "DEMO217_API_001",
             "suite": "apiTest",
             "externalId": null
           }
@@ -86,18 +235,28 @@
           "slot": "需求设计说明书",
           "anchor": "AC-02",
           "baselineTitle": "v1.0",
-          "dbox": "unverified"
+          "localSdd": {
+            "source": "DBOX",
+            "snapshot": 1,
+            "verified": false
+          }
         },
         "stories": [
           {
             "repo": "demo-arkts",
-            "path": "features/commute/story-arkts-cache.md",
+            "path": ".hyper-sdd/COMMUTE/plan/design.md",
+            "feature": "COMMUTE",
+            "anchor": "AC-02",
+            "detailPath": "features/commute/story-arkts-cache.md",
             "commit": "dd2e1d7d",
             "revision": 1
           },
           {
             "repo": "demo-java",
-            "path": "features/commute/story-java-cache.md",
+            "path": ".hyper-sdd/COMMUTE/plan/design.md",
+            "feature": "COMMUTE",
+            "anchor": "AC-02",
+            "detailPath": "features/commute/story-java-cache.md",
             "commit": "c6aca565",
             "revision": 1
           }
@@ -106,65 +265,101 @@
           {
             "template": "测试用例.xlsx",
             "review": "评审脑图.xmind",
-            "caseNo": "TC-20",
+            "plan": "测试方案.md",
+            "traceId": "TC-20",
+            "caseNo": "DEMO217_API_002",
             "suite": "apiTest",
             "externalId": "YL-1041"
           },
           {
             "template": "测试用例.xlsx",
             "review": "评审脑图.xmind",
-            "caseNo": "TC-21",
+            "plan": "测试方案.md",
+            "traceId": "TC-21",
+            "caseNo": "DEMO217_SCHD_001",
             "suite": "appTest",
             "externalId": null
           },
           {
             "template": "测试用例.xlsx",
             "review": "评审脑图.xmind",
-            "caseNo": "TC-22",
+            "plan": "测试方案.md",
+            "traceId": "TC-22",
+            "caseNo": "DEMO217_SCHD_002",
             "suite": "appTest",
             "externalId": null
           },
           {
             "template": "测试用例.xlsx",
             "review": "评审脑图.xmind",
-            "caseNo": "TC-23",
+            "plan": "测试方案.md",
+            "traceId": "TC-23",
+            "caseNo": "DEMO217_SCHD_003",
             "suite": "appTest",
             "externalId": null
           },
           {
             "template": "测试用例.xlsx",
             "review": "评审脑图.xmind",
-            "caseNo": "TC-24",
+            "plan": "测试方案.md",
+            "traceId": "TC-24",
+            "caseNo": "DEMO217_ASYNC_003",
             "suite": "appTest",
             "externalId": null
           },
           {
             "template": "测试用例.xlsx",
             "review": "评审脑图.xmind",
-            "caseNo": "TC-25",
+            "plan": "测试方案.md",
+            "traceId": "TC-25",
+            "caseNo": "DEMO217_ASYNC_004",
             "suite": "appTest",
             "externalId": null
           },
           {
             "template": "测试用例.xlsx",
             "review": "评审脑图.xmind",
-            "caseNo": "TC-26",
+            "plan": "测试方案.md",
+            "traceId": "TC-26",
+            "caseNo": "DEMO217_ASYNC_005",
             "suite": "appTest",
             "externalId": null
           },
           {
             "template": "测试用例.xlsx",
             "review": "评审脑图.xmind",
-            "caseNo": "TC-27",
+            "plan": "测试方案.md",
+            "traceId": "TC-27",
+            "caseNo": "DEMO217_API_003",
             "suite": "apiTest",
             "externalId": "YL-1042"
           },
           {
             "template": "测试用例.xlsx",
             "review": "评审脑图.xmind",
-            "caseNo": "TC-28",
+            "plan": "测试方案.md",
+            "traceId": "TC-28",
+            "caseNo": "DEMO217_API_004",
             "suite": "apiTest",
             "externalId": "YL-1043"
+          },
+          {
+            "template": "测试用例.xlsx",
+            "review": "评审脑图.xmind",
+            "plan": "测试方案.md",
+            "traceId": "TC-29",
+            "caseNo": "DEMO217_MGMT_001",
+            "suite": "mgmt",
+            "externalId": null
+          },
+          {
+            "template": "测试用例.xlsx",
+            "review": "评审脑图.xmind",
+            "plan": "测试方案.md",
+            "traceId": "TC-30",
+            "caseNo": "DEMO217_MGMT_002",
+            "suite": "mgmt",
+            "externalId": null
           }
         ]
       },
@@ -186,18 +381,28 @@
           "slot": "需求设计说明书",
           "anchor": "AC-03",
           "baselineTitle": "v1.0",
-          "dbox": "unverified"
+          "localSdd": {
+            "source": "DBOX",
+            "snapshot": 1,
+            "verified": false
+          }
         },
         "stories": [
           {
             "repo": "demo-arkts",
-            "path": "features/commute/story-arkts-exposure.md",
+            "path": ".hyper-sdd/COMMUTE/plan/design.md",
+            "feature": "COMMUTE",
+            "anchor": "AC-03",
+            "detailPath": "features/commute/story-arkts-exposure.md",
             "commit": "675dfeab",
             "revision": 1
           },
           {
             "repo": "demo-java",
-            "path": "features/commute/story-java-exposure.md",
+            "path": ".hyper-sdd/COMMUTE/plan/design.md",
+            "feature": "COMMUTE",
+            "anchor": "AC-03",
+            "detailPath": "features/commute/story-java-exposure.md",
             "commit": "9a9d4bdd",
             "revision": 1
           }
@@ -206,21 +411,27 @@
           {
             "template": "测试用例.xlsx",
             "review": "评审脑图.xmind",
-            "caseNo": "TC-31",
+            "plan": "测试方案.md",
+            "traceId": "TC-31",
+            "caseNo": "DEMO217_ASYNC_006",
             "suite": "appTest",
             "externalId": null
           },
           {
             "template": "测试用例.xlsx",
             "review": "评审脑图.xmind",
-            "caseNo": "TC-32",
+            "plan": "测试方案.md",
+            "traceId": "TC-32",
+            "caseNo": "DEMO217_ASYNC_007",
             "suite": "appTest",
             "externalId": null
           },
           {
             "template": "测试用例.xlsx",
             "review": "评审脑图.xmind",
-            "caseNo": "TC-33",
+            "plan": "测试方案.md",
+            "traceId": "TC-33",
+            "caseNo": "DEMO217_API_005",
             "suite": "apiTest",
             "externalId": null
           }
@@ -251,7 +462,8 @@
       "buildRef": "SVC-1.0",
       "targets": [
         {
-          "caseNo": "TC-20",
+          "traceId": "TC-20",
+          "caseNo": "DEMO217_API_002",
           "tcId": "YL-1041",
           "number": "COMMUTE-20",
           "aw_instance": [
@@ -269,7 +481,8 @@
           ]
         },
         {
-          "caseNo": "TC-27",
+          "traceId": "TC-27",
+          "caseNo": "DEMO217_API_003",
           "tcId": "YL-1042",
           "number": "COMMUTE-27",
           "aw_instance": [
@@ -287,7 +500,8 @@
           ]
         },
         {
-          "caseNo": "TC-28",
+          "traceId": "TC-28",
+          "caseNo": "DEMO217_API_004",
           "tcId": "YL-1043",
           "number": "COMMUTE-28",
           "aw_instance": [
@@ -307,11 +521,14 @@
       ],
       "pushAndContent": {
         "id": "READ-01",
+        "identitySource": "v3",
+        "definitionSource": "v1",
         "buildRef": "SVC-1.0",
         "revision": 1,
         "cases": [
           {
-            "caseNo": "TC-20",
+            "traceId": "TC-20",
+            "caseNo": "DEMO217_API_002",
             "tcId": "YL-1041",
             "number": "COMMUTE-20",
             "aw_instance": [
@@ -326,10 +543,12 @@
                 "comparison": "eq",
                 "value": 300
               }
-            ]
+            ],
+            "nodes": 1
           },
           {
-            "caseNo": "TC-27",
+            "traceId": "TC-27",
+            "caseNo": "DEMO217_API_003",
             "tcId": "YL-1042",
             "number": "COMMUTE-27",
             "aw_instance": [
@@ -344,10 +563,12 @@
                 "comparison": "digits",
                 "value": 13
               }
-            ]
+            ],
+            "nodes": 1
           },
           {
-            "caseNo": "TC-28",
+            "traceId": "TC-28",
+            "caseNo": "DEMO217_API_004",
             "tcId": "YL-1043",
             "number": "COMMUTE-28",
             "aw_instance": [
@@ -362,18 +583,20 @@
                 "comparison": "eq",
                 "value": 300
               }
-            ]
+            ],
+            "nodes": 1
           }
         ]
       },
       "execution": {
         "taskId": "TASK-01",
+        "taskStatus": "completed",
         "buildRef": "SVC-1.0",
         "revision": 1,
         "readbackRef": "READ-01",
         "caseResults": [
           {
-            "caseNo": "TC-20",
+            "caseNo": "DEMO217_API_002",
             "tcId": "YL-1041",
             "number": "COMMUTE-20",
             "executed": {
@@ -399,7 +622,7 @@
             "actual": "300 秒"
           },
           {
-            "caseNo": "TC-27",
+            "caseNo": "DEMO217_API_003",
             "tcId": "YL-1042",
             "number": "COMMUTE-27",
             "executed": {
@@ -418,14 +641,14 @@
               ]
             },
             "result": "0",
-            "failureCause": "",
+            "failureCause": [],
             "logs": [
               "TASK-01 • COMMUTE-27 • 生成时间单位 • 毫秒"
             ],
             "actual": "毫秒"
           },
           {
-            "caseNo": "TC-28",
+            "caseNo": "DEMO217_API_004",
             "tcId": "YL-1043",
             "number": "COMMUTE-28",
             "executed": {
@@ -466,21 +689,24 @@
       },
       "cases": [
         {
-          "caseNo": "TC-20",
+          "caseNo": "DEMO217_API_002",
+          "traceId": "TC-20",
           "pushed": true,
           "readback": "内容一致",
           "execution": "执行通过",
           "passed": true
         },
         {
-          "caseNo": "TC-27",
+          "caseNo": "DEMO217_API_003",
+          "traceId": "TC-27",
           "pushed": true,
           "readback": "内容一致",
           "execution": "执行通过",
           "passed": true
         },
         {
-          "caseNo": "TC-28",
+          "caseNo": "DEMO217_API_004",
+          "traceId": "TC-28",
           "pushed": true,
           "readback": "内容一致",
           "execution": "执行通过",

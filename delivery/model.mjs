@@ -1,4 +1,5 @@
 /** PaymentGo 鸿蒙负一屏协作演练。模型只处理样例数据和显式命令。 */
+import { archivePreview, localPlan } from "./sources.mjs";
 import { inspectCloud, emptySlots, slotNames, demoReadback, demoRun } from "./evidence.mjs";
 export const roles = {
   pm: ["产品", "林芮", "需求与体验"],
@@ -58,6 +59,7 @@ export const needs = {
   apiTest: "qa",
   apiPush: "qa",
   materials: "qa",
+  sdd: "se",
 };
 export const roleName = (r) => roles[r][0];
 export const rule = (a, m) =>
@@ -70,7 +72,7 @@ export const topic = (a, side) =>
   side === "qa" ? "测试用例.xlsx" : `story-${side === "ark" ? "arkts" : "java"}-${a.file}.md`;
 export const suiteFor = { ark: "appTest", java: "apiTest" };
 export const testSide = { appTest: "ark", apiPush: "java", apiTest: "java" };
-export const lanes = { appTest: "端侧自动化", apiTest: "云龙 APITest" };
+export const lanes = { appTest: "端侧自动化", apiTest: "云龙 APITest", mgmt: "运营台复核" };
 export const ticket = "SR-DEMO-217";
 export function storyRef(s, a, k) {
   const salt = (a === focus ? s[k]?.ref || "none" : "base") + a.file + k;
@@ -80,7 +82,10 @@ export function storyRef(s, a, k) {
     .padStart(8, "0");
   return {
     repo: k === "ark" ? "demo-arkts" : "demo-java",
-    path: "features/commute/" + topic(a, k),
+    path: localPlan,
+    feature: "COMMUTE",
+    anchor: a.id,
+    detailPath: "features/commute/" + topic(a, k),
     commit: a === focus && !s[k] ? null : hash,
     revision: revision(s, a),
   };
@@ -169,6 +174,24 @@ export function runCases(s, lane) {
     return record("TC-2" + (i + 1), t, e, actual, "ark");
   });
 }
+/** Current design cases stay independent of passing execution data. */
+export function designCases(s, a) {
+  if (a !== focus) return fixedChecks(a);
+  const cases = [
+    ["服务响应 ttlSec", s.minutes * 60 + " 秒"],
+    ...scenarios(a, s.minutes),
+    ["生成时间单位", "毫秒"],
+    ["重读缓存的截止时间", s.minutes * 60 + " 秒"],
+  ].map(([t, e], i) => {
+    const id = "TC-2" + i;
+    return s.report?.cases.find((c) => c.id === id) || { id, t, e };
+  });
+  return [
+    ...cases,
+    { id: "TC-29", lane: "mgmt", t: "演练组时限调整", e: `仅目标组更新为 ${s.minutes} 分钟` },
+    { id: "TC-30", lane: "mgmt", t: "有效期为空", e: "拒绝保存并提示必填" },
+  ];
+}
 export function failures(s) {
   const bad = [];
   if (s.appTest?.cases.some((c) => c.deviation)) bad.push("ark");
@@ -186,7 +209,7 @@ function aggregate(s) {
   const observed = s.appTest?.cases || [];
   const cloud = s.apiTest
     ? inspectCloud(s).rows.map((x) => {
-        const c = runCases(s, "apiTest").find((t) => t.id === x.target.caseNo);
+        const c = runCases(s, "apiTest").find((t) => t.id === x.target.traceId);
         const { pass, got, ...base } = c;
         return {
           ...base,
@@ -207,6 +230,7 @@ export function initial() {
     ark: build("ark", 1, 0),
     java: build("java", 1, 0),
     materials: emptySlots(),
+    sdd: archivePreview(1),
     ask: { id: 1, minutes: 3, why: "测试发现，断网 4 分钟后仍显示旧估时，可能误导通勤用户。" },
     events: [],
     history: [],
@@ -241,6 +265,7 @@ export const titleOf = {
   apiPush: "校验推送与内容",
   apiTest: "核对执行结果",
   materials: "登记端侧材料",
+  sdd: "模拟 DBOX 归档",
 };
 export function pending(s, r) {
   return next(s).filter((a) => needs[a] === r);
@@ -251,6 +276,7 @@ export function token(s, kind) {
   if (kind === "raise") return "new-" + v + "-" + s.events.length;
   if (kind === "sync") return "sync-" + s.plan?.id;
   if (kind === "design") return "design-" + v;
+  if (kind === "sdd") return [kind, v, s.sdd.variant, s.sdd.attempt || 0].join("|");
   if (kind === "materials") return [kind, v, s.ark?.ref, ...Object.values(s.materials)].join("|");
   if (kind === "apiPush" || kind === "apiTest")
     return [kind, v, s.java?.ref, s.apiPush?.id, s.apiTest?.taskId].join("|");
@@ -268,8 +294,8 @@ export function token(s, kind) {
   throw Error("未知演练操作。");
 }
 function archive(s) {
-  const { version, minutes, se, ark, java, report, materials, appTest, apiPush, apiTest } = s;
-  return { version, minutes, se, ark, java, report, materials, appTest, apiPush, apiTest };
+  const { version, minutes, se, ark, java, report, sdd, materials, appTest, apiPush, apiTest } = s;
+  return { version, minutes, se, ark, java, report, sdd, materials, appTest, apiPush, apiTest };
 }
 const trimNote = (t) =>
   typeof t === "string" && t.trim().length >= 2 && t.trim().length <= 100 && !/[\x00-\x1f\x7f]/.test(t)
@@ -283,7 +309,7 @@ export function apply(before, cmd, at) {
   if (
     kind === "materials"
       ? !before.ark || before.ask || before.plan
-      : kind !== "raise" && !next(before).includes(kind)
+      : kind !== "raise" && kind !== "sdd" && !next(before).includes(kind)
   )
     throw Error("步骤已处理或前置证据不足。");
   if (!Number.isSafeInteger(at) || at < 1) throw Error("记录时间无效。");
@@ -340,11 +366,19 @@ export function apply(before, cmd, at) {
       s.appTest = null;
       s.apiPush = null;
       s.materials = emptySlots();
+      s.sdd = archivePreview(s.version);
       s.apiTest = null;
       s.report = null;
 
       title = `核对 PRD 本地快照 ${number(s)}`;
       detail = `模拟读取 ${ticket}。AC-02 改为 ${s.minutes} 分钟，未回写平台。`;
+      break;
+    }
+    case "sdd": {
+      if (value === "idle") throw Error("请选择归档演练结果。");
+      s.sdd = { ...archivePreview(s.version, value), attempt: serial };
+      title = "DBOX 归档演练 · " + s.sdd.label;
+      detail = "本地 SDD v" + s.version + "，不改变 WiseDevOps 基线或验收结论。";
       break;
     }
     case "design":

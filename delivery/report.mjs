@@ -23,12 +23,13 @@ export function cloudMarkdown(s, only) {
 
 ${cloud.rows
   .map(
-    ({ target: t, read: r, readIssue }) => `### ${t.caseNo}　${readIssue || "内容一致"}
+    ({ target: t, read: r, readIssue }) => `### ${t.caseNo}（${t.traceId}）　${readIssue || "内容一致"}
 
 - 目标 tcId / number　${t.tcId} / ${t.number}
-- 回读 tcId / number　${r?.tcId || "缺失"} / ${r?.number || "缺失"}
+- v3 回读 tcId / number　${r?.tcId || "缺失"} / ${r?.number || "缺失"}
 - 目标 aw_instance　${literal(t.aw_instance)}
-- 回读 aw_instance　${literal(r?.aw_instance)}
+- v1 回读节点数　${r?.nodes ?? "未提供"}
+- v1 回读 aw_instance　${literal(r?.aw_instance)}
 - 目标 check_point_list　${literal(t.check_point_list)}
 - 回读 check_point_list　${literal(r?.check_point_list)}`,
   )
@@ -37,11 +38,11 @@ ${cloud.rows
 此报告只证明写入与回读，不证明执行通过。\n`;
   const execution = `## 执行结果报告 · ${cloud.runLabel}
 
-构建 ${s.java?.ref || "未提交"}　taskId ${s.apiTest?.taskId || "未提供"}　对应回读 ${s.apiTest?.readbackRef || "未提供"}　可确认通过 ${cloud.passed}/${cloud.count}
+构建 ${s.java?.ref || "未提交"}　taskId ${s.apiTest?.taskId || "未提供"}　任务状态 ${s.apiTest?.taskStatus || "未提供"}　对应回读 ${s.apiTest?.readbackRef || "未提供"}　可确认通过 ${cloud.passed}/${cloud.count}
 
 ${cloud.rows
   .map(
-    ({ target: t, result: r, reason }) => `### ${t.caseNo}　${reason || "执行通过"}
+    ({ target: t, result: r, reason }) => `### ${t.caseNo}（${t.traceId}）　${reason || "执行通过"}
 
 - 目标 tcId / number　${t.tcId} / ${t.number}
 - 实跑 tcId / number　${r?.tcId || "缺失"} / ${r?.number || "缺失"}

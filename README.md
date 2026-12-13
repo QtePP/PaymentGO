@@ -7,6 +7,7 @@
 | 入口 | 内容 |
 | --- | --- |
 | [负一屏工作台](delivery/PaymentGo-负一屏.html) | 从产品决定到端云并行开发和测试复核 |
+| [测试设计](delivery/PaymentGo-测试设计.html) | [测试方案](delivery/样例交付物/测试方案.md)、[53 列用例表](delivery/样例交付物/测试用例.xlsx) 与 [评审脑图](delivery/样例交付物/评审脑图.xmind) 使用同一组用例编号 |
 | [云龙 APITest 专项](delivery/PaymentGo-云龙APITest.html) | 对比目标定义、平台回读与实跑用例，排除参考用例误判 |
 | [部门协作演示](delivery/PaymentGo-部门协作演示.mp4) | 带中文字幕的操作演示 |
 | [PC 适配与协作方案](delivery/PC适配与协作方案.md) | 角色分工、资料来源、变更范围与证据判据 |

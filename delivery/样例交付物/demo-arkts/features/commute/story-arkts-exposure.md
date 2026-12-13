@@ -2,7 +2,7 @@
 
 > PaymentGo 演练样例，以下编号与提交均为模拟。
 
-SR-DEMO-217　AC-03 r1　ArkTS　demo-arkts/features/commute/story-arkts-exposure.md　675dfeab
+SR-DEMO-217　AC-03 r1　ArkTS　demo-arkts/.hyper-sdd/COMMUTE/plan/design.md　AC-03　675dfeab
 
 ## 用户目标
 
@@ -16,7 +16,9 @@ SR-DEMO-217　AC-03 r1　ArkTS　demo-arkts/features/commute/story-arkts-exposur
 
 ## 交付与复验
 
-- TC-31　同次进入刷新去重。本次访问内刷新三次，核对有效曝光计数。预期为1 次。
-- TC-32　退出重入重新计数。退出负一屏后再次进入，检查第二次曝光。预期为2 次。
+- DEMO217_ASYNC_006（TC-31）　同次进入刷新去重
+  1. 本次访问内刷新三次，核对有效曝光计数。预期为1 次
+- DEMO217_ASYNC_007（TC-32）　退出重入重新计数
+  1. 退出负一屏后再次进入，检查第二次曝光。预期为2 次
 
 端侧行为预演仅供定位。自动化证据的通过判据待确认。

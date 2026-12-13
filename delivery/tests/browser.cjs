@@ -138,7 +138,54 @@ const act = async (p, k, value = "") => {
       assert.ok(fs.readFileSync(await f.path(), "utf8").includes(expected));
       await click(special, "close");
     }
+    await special.goto(pathToFileURL(path.resolve(path.dirname(html), "PaymentGo-测试设计.html")).href);
+    for (const [action, name] of [
+      ["file:7", "测试方案.md"],
+      ["material:sheet", "测试用例.xlsx"],
+      ["material:mind", "评审脑图.xmind"],
+    ]) {
+      const prom = special.waitForEvent("download");
+      await click(special, action);
+      const dl = await prom;
+      assert.equal(dl.suggestedFilename(), name);
+      assert.deepEqual(
+        fs.readFileSync(await dl.path()),
+        fs.readFileSync(path.resolve(path.dirname(html), "样例交付物", name)),
+      );
+    }
+    await click(special, "schema");
+    await special.fill("#column-search", "Testcase_LastResult");
+    assert.equal(await special.locator("#column-list>div:visible").count(), 1);
+    assert.match(await special.locator("#column-list>div:visible").innerText(), /最新结果/);
+    await click(special, "close");
+    await click(special, "branch:API");
+    await click(special, "testcase:TC-20");
+    assert.match(await special.locator("dialog").innerText(), /DEMO217_API_002/);
+    await click(special, "proof:TC-20");
+    assert.match(await special.locator("dialog").innerText(), /COMMUTE-20/);
+    await special.keyboard.press("Escape");
+    await special.goto(url + "?scene=archive");
+    await text(special, "回读缺项");
+    await click(special, "act:sdd");
+    await special.locator("input[value=duplicate]").check();
+    await click(special, "submit");
+    await text(special, "发现重名，暂停");
+    await act(special, "sdd");
+    await text(special, "回读一致");
+    await click(special, "route:reference");
+    await text(special, "设计基线 v2.0");
+    await click(special, "route:prd");
+    await click(special, "ticket-type:RR");
+    await click(special, "locale:en-US");
+    await text(special, "--type RR --lang en-US");
+    await special.fill("#doc-reference", "DTS0001");
+    await click(special, "recognize");
+    assert.match(await special.locator("#recognized").innerText(), /DTS/);
+    assert.equal(await special.locator("#doc-reference").inputValue(), "");
     await special.close();
+    console.log(
+      "Three downloads match the handoff, bilingual columns, case trace, source and archive routing passed",
+    );
     console.log("Yunlong identity mismatch, missing tcId, copied steps, refresh and two downloads passed");
     for (const width of [1440, 390, 320]) {
       const pg = await tab(width, width === 1440 ? 940 : 800);
@@ -147,7 +194,7 @@ const act = async (p, k, value = "") => {
         await checkPage(pg, scene);
         if (width !== 320) await shot(pg, "inspect-" + width + "-" + scene);
       }
-      for (const to of ["home", "mine", "log", "helper", "prd", "se", "stories", "qa", "sources"]) {
+      for (const to of ["home", "mine", "log", "helper", "prd", "se", "stories", "cases", "qa", "sources"]) {
         if (width < 1121) await click(pg, "nav");
         await click(pg, "page:" + to);
         await checkPage(pg, width + "-" + to);
@@ -155,6 +202,9 @@ const act = async (p, k, value = "") => {
       }
       await pg.goto(url + "?scene=joint");
       for (const a of [
+        "schema",
+        "testcase:TC-22",
+        "mindmap",
         "trace:1",
         "proof:TC-20",
         "stage:push",

@@ -2,7 +2,7 @@
 
 > PaymentGo 演练样例，以下编号与提交均为模拟。
 
-SR-DEMO-217　AC-01 r1　Java　demo-java/features/commute/story-java-display.md　4cd582de
+SR-DEMO-217　AC-01 r1　Java　demo-java/.hyper-sdd/COMMUTE/plan/design.md　AC-01　4cd582de
 
 ## 用户目标
 
@@ -16,6 +16,7 @@ SR-DEMO-217　AC-01 r1　Java　demo-java/features/commute/story-java-display.md
 
 ## 交付与复验
 
-- TC-13　通勤查询返回预计用时。请求通勤服务，检查响应中行程与预计分钟数。预期为返回 ETA。
+- DEMO217_API_001（TC-13）　通勤查询返回预计用时
+  1. 请求通勤服务，检查响应中行程与预计分钟数。预期为返回 ETA
 
 云龙 APITest 先核对平台身份、步骤和断言，再核对实跑目标、结果、失败原因和日志。

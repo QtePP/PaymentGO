@@ -2,6 +2,14 @@
 
 这是供终端云服务团队做产品评审和 PC 适配的独立原型。界面和流程可离线操作。所有单号、成员、时间、构建、回调和设备结果均为样例。代码未读取公司平台、DSH 数据或用户的浏览器资料。未实现企业身份验证、跨机器持久化、实际消息发送、自动化执行及发布。
 
+## 测试设计
+
+直接打开 `PaymentGo-测试设计.html`。同一套 17 个用例提供测试方案、53 列中英文 Excel 和评审脑图。按 MGMT、SCHD、ASYNC、API 四个业务分支查看检查点及风险，点开具体用例可对照步骤和预期。端侧 UI 不单设缩写。
+
+独立入口默认采用 3 分钟时限。Excel 与 XMind 是这个快照的固定样例。切换需求后，测试方案和「当前 53 列数据」跟随快照生成。不要把样例文件用于签收另一版本。
+
+在「来源与适配」切换 PRD、平台参考、本地 SDD 归档、Story 和测试设计。五个取数平台与两条文档归档路径分开显示。Git 管理每个仓库的 `.hyper-sdd/{FEATURE_NAME}/plan/design.md` 和测试三件套，无需上传企业数据。
+
 ## 云龙 APITest 专项评审
 
 直接打开交接包的 `PaymentGo-云龙APITest.html`。默认反例中，推送与回读吻合，执行任务却跑了参考用例。进入「切换样例」可试验只有执行结果、缺 tcId、复制参考步骤和断言被替换。演练数据与内网无关。两段报告可独立导出。端侧保留三个材料槽位，尚未约定通过规则。
@@ -34,9 +42,11 @@ console.log(review.contentOK, review.outcomeOK, review.issue)
 
 | 文件 | 用途 |
 | --- | --- |
+| `columns.mjs`、`case-design.mjs`、`test-plan.mjs` | 固定表头、层级、编号、步骤与预期校验、测试方案 |
+| `sources.mjs` | 五种读取来源、WiseDevOps 基线与独立的 DBOX 归档演练 |
 | `model.mjs` | 角色、条件版本、分支依赖、模拟检查、决策前提、事件回放 |
 | `cases.mjs` 和 `export.mjs` | 用例详情、端云独立 Story、文档与导出 |
-| `scenes.mjs` | 通过命令进入 16 个可重现场景 |
+| `scenes.mjs` | 通过命令进入 18 个可重现场景 |
 | `evidence.mjs` 与 `report.mjs` | 目标比对、回读与执行判定、报告导出 |
 | `adapters.mjs` 和 `ports.d.ts` | 交接简报、只读适配样例与接口提案。公司系统字段须另行映射 |
 | `ui/` | 仅依赖模型和图标的页面、弹窗、样式与交互 |
@@ -50,7 +60,7 @@ console.log(review.contentOK, review.outcomeOK, review.issue)
 
 ```sh
 node build.mjs
-node --test tests/flow.test.mjs tests/evidence.test.mjs validation/receipts.test.mjs
+node --test tests/design.test.mjs tests/flow.test.mjs tests/evidence.test.mjs validation/receipts.test.mjs
 node demo.mjs
 ```
 
@@ -58,4 +68,4 @@ node demo.mjs
 
 可选浏览器回归为 `node tests/browser.cjs`，需要环境中可解析的 Playwright 和 Chromium。可以通过 `PW_BIN` 指定测试浏览器。测试用合成场景覆盖多窗口、手机版式、过期操作、断点恢复与下载。
 
-构建输出在 `dist/`，包含单文件原型、16 组 JSON 测试数据及 Markdown 样例。交接包中的视频、电子表格与脑图为本轮单独制作的静态样例，不随运行时修改而变化。交接包之外的 PaymentGo 早期演练独立保留，无需迁移历史台账。
+构建输出在 `dist/`，包含单文件原型、18 组场景 JSON 和一份 53 列结构样例，另有测试方案及端云 Story 明细。交接包中的视频、电子表格与脑图为本轮单独制作的静态样例，不随运行时修改而变化。交接包之外的 PaymentGo 早期演练独立保留，无需迁移历史台账。

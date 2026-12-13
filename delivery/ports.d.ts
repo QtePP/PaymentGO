@@ -10,8 +10,11 @@ export type Source =
       baselineTitle: string;
       snapshot: Snapshot;
     }
+  | { type: "dts"; ticket: string; snapshot: Snapshot }
+  | { type: "wiki" | "3ms"; documentRef: string; snapshot: Snapshot }
   | { type: "dbox"; folderOid: string; docOid: string; pathLabel?: string; snapshot: Snapshot }
-  | { type: "git.story"; repo: string; path: string; commit: string; anchor?: string }
+  | { type: "git.story"; feature: string; repo: string; path: string; commit: string; anchor?: string }
+  | { type: "test.plan"; path: string; commit: string }
   | { type: "cases.xlsx"; snapshot: Snapshot; worksheet: string; requirementNo: string; caseNo: string }
   | { type: "review.xmind"; snapshot: Snapshot; topicPath: string[] };
 export type ReadResult<T> =
@@ -40,7 +43,7 @@ export type Story = {
 export type CaseRef = {
   caseDigest: string;
   source: Extract<Source, { type: "cases.xlsx" }>;
-  suite: "appTest" | "apiTest";
+  suite: "appTest" | "apiTest" | "mgmt";
   scope: Scope;
 };
 /** 公司侧做归一化。自定义关联字段不代表云龙原始响应结构。 */
@@ -54,10 +57,13 @@ export type ReadbackReport = {
   id: string;
   buildRef: string;
   revision: number;
-  cases: readonly ({ caseNo: string } & Partial<TargetCase>)[];
+  identitySource: "v3";
+  definitionSource: "v1";
+  cases: readonly ({ caseNo: string; nodes: number } & Partial<TargetCase>)[];
 };
 export type RunReport = {
   taskId?: string;
+  taskStatus?: "running" | "completed" | "unknown";
   buildRef: string;
   revision: number;
   readbackRef?: string;
@@ -66,7 +72,7 @@ export type RunReport = {
     tcId?: string;
     number?: string;
     result?: number | string;
-    failureCause?: string | null;
+    failureCause?: string | readonly string[] | null;
     logs?: readonly string[] | string;
     executed?: Partial<Definition>;
     actual?: string;

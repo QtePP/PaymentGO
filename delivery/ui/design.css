@@ -1,0 +1,359 @@
+.test-design,
+.source-desk {
+  max-width: 1120px;
+}
+.test-design .sectitle,
+.route-content .sectitle,
+.source-desk .sectitle {
+  flex-wrap: wrap;
+}
+.test-design .sub {
+  font-weight: 400;
+  margin-left: 7px;
+}
+.deliverables {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+.download-tile {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+  border-radius: 10px;
+  border: 1px solid #d9e1ec;
+  padding: 17px 18px;
+}
+.download-tile:hover {
+  background: var(--wash);
+  border-color: #93b1df;
+}
+.download-tile .inline {
+  font-size: 15px;
+  gap: 8px;
+}
+.download-tile .ic {
+  color: var(--blue);
+}
+.download-tile .ic:last-child {
+  margin-left: auto;
+}
+.download-tile > span {
+  display: block;
+  font-size: 12px;
+  margin-top: 8px;
+  color: var(--sub);
+}
+.file-version,
+.branch-brief,
+.line-note,
+.lookup,
+.filterpair,
+.sdd-parts,
+.sdd-parts span {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.file-version {
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--dim);
+  margin: 7px 0 18px;
+}
+.design-summary {
+  border-left: 3px solid #84acd8;
+  padding: 4px 17px;
+  margin: 20px 0 27px;
+}
+.design-summary h3 {
+  font-size: 14px;
+}
+.design-summary p,
+.branch-brief p,
+.source-desk p {
+  font-size: 13px;
+  margin: 4px 0;
+}
+.design-summary summary {
+  font-size: 12px;
+  color: var(--blue);
+  margin-top: 7px;
+}
+.segmented {
+  display: flex;
+  gap: 12px 25px;
+  flex-wrap: wrap;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+.segmented button {
+  font-size: 14px;
+  padding: 8px 1px;
+  gap: 9px;
+  border-radius: 0;
+  color: var(--sub);
+  border-bottom: 2px solid transparent;
+}
+.segmented .picked {
+  color: var(--blue);
+  border-bottom-color: var(--blue);
+  font-weight: 600;
+}
+.segmented .picked small {
+  color: inherit;
+}
+.branch-brief {
+  margin: 13px 0 20px;
+  gap: 10px;
+}
+.branch-brief p {
+  min-width: 180px;
+  flex: 1;
+}
+.branch-brief b {
+  padding: 3px 8px;
+  background: var(--wash);
+  font-size: 12px;
+  color: var(--blue);
+  border-radius: 5px;
+}
+.point {
+  margin: 15px 0 20px;
+}
+.point h4 {
+  font-size: 13px;
+  border-bottom: 1px solid var(--line);
+  background: #f6f8fb;
+  padding: 9px 13px;
+}
+.design-case {
+  display: grid;
+  grid-template-columns: 1.15fr 1.5fr 1.55fr 55px 18px;
+  text-align: left;
+  align-items: center;
+  width: 100%;
+  min-height: 54px;
+  padding: 9px 13px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+.design-case .case-number,
+.full-case-number {
+  display: block;
+  font-size: 12px;
+  color: var(--blue);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.design-case > span:nth-child(3) {
+  color: var(--sub);
+}
+.design-case .ic {
+  color: #8191a7;
+}
+.route-content {
+  margin-top: 18px;
+  padding: 22px 25px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+.route-content > p,
+.origin > p {
+  margin: 7px 0 12px;
+}
+.route-content .caseLine {
+  grid-template-columns: 116px minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+.route-content > .link {
+  margin-top: 12px;
+}
+.filterpair {
+  margin: 17px 0;
+  gap: 17px;
+}
+.sdd-parts {
+  margin: 16px 0;
+}
+.sdd-parts > span {
+  font-size: 13px;
+  padding: 6px 10px;
+  background: #f5f8fb;
+  border-radius: 5px;
+  gap: 6px;
+}
+.sdd-parts .ic {
+  color: var(--teal);
+}
+.sdd-flow {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 26px;
+}
+.sdd-flow li {
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 1px;
+  font-size: 13px;
+}
+.sdd-flow small {
+  margin-left: auto;
+}
+.sdd-flow li span {
+  color: var(--dim);
+}
+.line-note {
+  font-size: 12px;
+  color: var(--dim);
+  padding: 15px 0;
+  border-top: 1px solid var(--line);
+}
+.line-note span {
+  flex: 1;
+}
+.line-note .link {
+  margin-left: auto;
+}
+.lookup input,
+#column-search {
+  background: white;
+  border: 1px solid #c8d4e5;
+  border-radius: 7px;
+  min-width: 0;
+  flex: 1;
+  padding: 9px 13px;
+}
+.origin .segmented {
+  margin-top: 17px;
+}
+#recognized:empty {
+  display: none;
+}
+#recognized {
+  font-weight: 550;
+  color: var(--blue);
+}
+#column-search {
+  width: 100%;
+  margin: 13px 0;
+}
+#column-list > div:not([hidden]),
+.pair-list > div {
+  display: grid;
+  grid-template-columns: 40px 1fr 1.3fr;
+  gap: 12px;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding: 8px 4px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+#column-list > div > span:last-child {
+  color: var(--sub);
+  font-size: 12px;
+}
+.pair-list {
+  margin: 19px 0;
+}
+.pair-list > div {
+  grid-template-columns: 38px 1.4fr 1fr;
+}
+.pair-list > div:first-child {
+  background: #f5f8fb;
+  color: var(--dim);
+}
+@media (max-width: 980px) {
+  .download-tile {
+    padding: 13px;
+  }
+  .download-tile .inline {
+    font-size: 14px;
+  }
+  .segmented {
+    gap: 4px 14px;
+  }
+}
+@media (max-width: 735px) {
+  .deliverables,
+  .sdd-flow {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .download-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    padding: 12px;
+  }
+  .download-tile > span {
+    margin-top: 2px;
+  }
+  .file-version {
+    gap: 3px;
+    margin-top: 11px;
+  }
+  .design-case {
+    grid-template-columns: 1fr 62px 14px;
+    padding: 10px;
+  }
+  .design-case > span:nth-child(3) {
+    grid-column: 1/4;
+    font-size: 12px;
+  }
+  .design-case > b {
+    grid-column: 1/4;
+  }
+  .design-case > small {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: right;
+  }
+  .design-case > .ic {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .design-summary {
+    margin-block: 16px;
+  }
+  .route-content {
+    padding: 15px;
+  }
+  .route-content .caseLine {
+    grid-template-columns: 82px minmax(0, 1fr);
+    gap: 9px;
+  }
+  .sdd-parts {
+    gap: 5px;
+  }
+  .sdd-parts span {
+    font-size: 12px;
+  }
+  .line-note span {
+    min-width: 170px;
+  }
+  .line-note {
+    gap: 6px;
+  }
+  #column-list > div:not([hidden]) {
+    grid-template-columns: 23px 1fr 1.4fr;
+    gap: 5px;
+    font-size: 12px;
+  }
+  .segmented button {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .full-case-number {
+    margin-top: 2px;
+  }
+}

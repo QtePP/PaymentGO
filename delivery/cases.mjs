@@ -1,5 +1,6 @@
 /** Illustrative cases. Neither the steps nor the IDs come from a corporate platform. */
 import {
+  designCases,
   caseLane,
   lanes,
   roleName,
@@ -11,8 +12,15 @@ import {
   focus,
   items,
 } from "./model.mjs";
-import { testsFor } from "./export.mjs";
+import { caseNumber, templateRow } from "./case-design.mjs";
+
 const caseText = {
+  "TC-29": [
+    "时限调整仅作用于目标分组",
+    "准备两个测试分组，记下各自原值。",
+    "对目标演练组保存方案时限并重新读取。",
+  ],
+  "TC-30": ["拒绝空时限并保留原配置", "存在一份已生效的演练配置。", "清空有效期后尝试保存。"],
   "TC-11": ["有效行程的通勤卡片", "配置一个有效行程和近期估时。", "进入负一屏，观察去公司卡片的预计用时。"],
   "TC-12": ["无行程不占位", "准备无行程用户。", "进入负一屏，检查邻近卡片的位置。"],
   "TC-13": ["通勤查询返回预计用时", "准备有效行程查询样例。", "请求通勤服务，检查响应中行程与预计分钟数。"],
@@ -39,13 +47,18 @@ const caseText = {
 };
 export function caseRows(s) {
   return items.flatMap((a) =>
-    testsFor(s, a).map((c) => {
+    designCases(s, a).map((c) => {
       const [title, pre, step] = caseText[c.id];
       const suite = caseLane(c);
       const ref =
-        a === focus ? (suite === "apiTest" ? s.apiTest?.taskId : s.appTest?.id) || null : "BASE-" + a.id;
+        suite === "mgmt"
+          ? null
+          : a === focus
+            ? (suite === "apiTest" ? s.apiTest?.taskId : s.appTest?.id) || null
+            : "BASE-" + a.id;
       return {
         id: c.id,
+        caseNo: caseNumber(c.id),
         requirement: ticket,
         ac: a.id,
         acTitle: a.title,
@@ -63,12 +76,14 @@ export function caseRows(s) {
 }
 export function storyDocument(s, a, k) {
   const ref = storyRef(s, a, k);
-  const tests = caseRows(s).filter((c) => c.ac === a.id && c.suite === suiteFor[k]);
+  const tests = caseRows(s).filter(
+    (c) => c.ac === a.id && (c.suite === suiteFor[k] || (k === "java" && c.suite === "mgmt")),
+  );
   return `# ${a[k]}
 
 > PaymentGo 演练样例，以下编号与提交均为模拟。
 
-${ticket}　${a.id} r${revision(s, a)}　${roleName(k)}　${ref.repo}/${ref.path}　${ref.commit || "等待提交"}
+${ticket}　${a.id} r${revision(s, a)}　${roleName(k)}　${ref.repo}/${ref.path}　${ref.anchor}　${ref.commit || "等待提交"}
 
 ## 用户目标
 
@@ -82,7 +97,14 @@ ${rule(a, s.minutes)}
 
 ## 交付与复验
 
-${tests.map((c) => `- ${c.id}　${c.title}。${c.step}预期为${c.expected}。`).join("\n")}
+${tests
+  .map(
+    (c) =>
+      `- ${c.caseNo}（${c.id}）　${c.title}\n${templateRow(c)
+        .pairs.map(([action, result], i) => `  ${i + 1}. ${action}预期为${result}`)
+        .join("\n")}`,
+  )
+  .join("\n")}
 
 ${k === "java" ? "云龙 APITest 先核对平台身份、步骤和断言，再核对实跑目标、结果、失败原因和日志。" : "端侧行为预演仅供定位。自动化证据的通过判据待确认。"}
 `;

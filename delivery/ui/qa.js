@@ -1,6 +1,6 @@
 function proofIssue(c) {
   const x = c.rows.find((r) => r.readIssue || r.reason);
-  return x ? x.target.caseNo + " · " + (x.readIssue || x.reason) : c.issue;
+  return x ? x.target.traceId + " · " + (x.readIssue || x.reason) : c.issue;
 }
 function proofCard(c, run) {
   const counted = run ? c.passed : c.matched;
@@ -19,7 +19,7 @@ function proofCard(c, run) {
   const action = run ? "apiTest" : "apiPush";
   return `<section class="proof-card">
  <div class="proof-title"><span>${icon(run ? "Play" : "FileCheck2", 17)}${title}</span>${tag(run ? c.runLabel : c.pushLabel, tone)}</div>
- <div class="proof-count"><strong>${counted}</strong> / ${c.count}　${run ? "可确认通过" : "内容一致"}<small>${run ? "taskId" : "回读批次"}　${code || "—"}</small></div>
+ <div class="proof-count"><strong>${counted}</strong> / ${c.count}　${run ? "可确认通过" : "内容一致"}<small>${run ? "taskId" : "回读批次"}　${code || "—"}${run && s.apiTest ? " · " + (s.apiTest.taskStatus === "completed" ? "已结束" : "未结束") : ""}</small></div>
  <div class="proof-bars">${c.rows.map((x) => `<i class="${run ? (x.pass ? "ok" : x.failed ? "error" : active ? "gap" : "") : !x.readIssue ? "ok" : active ? "gap" : ""}"></i>`).join("")}</div>
  <div class="proof-foot"><small>${run && !c.contentOK ? "尚未核实目标内容" : run && !active ? "等待任务与日志" : extra}</small>
  ${next(s).includes(action) ? jump(action, "primary") : btn("查看报告", "stage:" + (run ? "run" : "push"), "link")}</div></section>`;
@@ -39,22 +39,22 @@ function proofReason(c) {
   else if (!c.contentOK) extra = "补齐身份、步骤和断言回读后再核对任务。";
   else if (!s.apiTest) extra = "已回读目标内容，尚无执行记录。";
   else extra = "请查看任务中的实际步骤、断言和日志。";
-  return `<div class="cloud-note ${c.failed ? "red" : s.apiTest || !c.contentOK ? "caution" : ""}">${icon("CircleAlert", 16)}<div><b>${safe(proofIssue(c))}</b>　${safe(extra)}</div>${x ? btn("比对明细", "proof:" + x.target.caseNo, "link") : ""}</div>`;
+  return `<div class="cloud-note ${c.failed ? "red" : s.apiTest || !c.contentOK ? "caution" : ""}">${icon("CircleAlert", 16)}<div><b>${safe(proofIssue(c))}</b>　${safe(extra)}</div>${x ? btn("比对明细", "proof:" + x.target.traceId, "link") : ""}</div>`;
 }
 function targetTable(c) {
   return `<div class="proof-table">
  <div><span>目标用例</span><span>回读身份</span><span>回读步骤与断言</span><span>result</span><span>执行结论</span><span></span></div>
  ${c.rows
    .map((x) => {
-     const title = caseRows(s).find((row) => row.id === x.target.caseNo).title;
+     const title = caseRows(s).find((row) => row.id === x.target.traceId).title;
      const result = x.result?.result;
      return btn(
-       `<span><b>${x.target.caseNo}</b>　${title}</span>
+       `<span><b>${x.target.traceId}</b>　${title}<small class="full-case-number">${x.target.caseNo}</small></span>
  <span class="idpair">${x.read?.tcId || "—"}<small>${x.read?.number || "—"}</small></span>
- <span class="${x.readIssue && s.apiPush ? "warn" : ""}">${!s.apiPush ? "待回读" : !x.pushed ? "身份待核" : !x.content.steps ? "步骤不符" : !x.content.assertions ? "断言不符" : "一致"}</span>
+ <span class="${x.readIssue && s.apiPush ? "warn" : ""}">${!s.apiPush ? "待回读" : !x.pushed ? "身份待核" : s.apiPush.definitionSource !== "v1" ? "来源待核" : !x.read?.nodes ? "节点缺失" : !x.content.steps ? "步骤不符" : !x.content.assertions ? "断言不符" : "一致"}</span>
  <span class="result-code">${result === undefined ? "—" : safe(JSON.stringify(result))}</span>
  <span>${x.pass ? tag("通过", "green") : x.failed ? tag("失败", "red") : s.apiTest ? tag("证据不足", "amber") : tag("未执行")}</span>${icon("ChevronRight", 14)}`,
-       "proof:" + x.target.caseNo,
+       "proof:" + x.target.traceId,
        "proof-row",
      );
    })
@@ -88,6 +88,7 @@ function qaView() {
  ${proofReason(cloud)}${targetTable(cloud)}
  <div class="proof-links">${btn("推送与内容报告", "stage:push", "link", "FileText")}${btn("执行结果报告", "stage:run", "link", "FileText")}<span class="spacer"></span>${btn("导出验收记录", "file:3", "link", "Download")}</div>
  ${appPanel()}
+ <details class="app-observations archive-lines"><summary>运营管理台 · 两条待复核</summary><p>管理台用例独立留档，不纳入云龙执行计数。</p>${results(testsFor(s, focus).filter((c) => caseLane(c) === "mgmt"))}</details>
  <details class="app-observations archive-lines"><summary>其他验收条件 · 6 条基线用例</summary><p>只保留原始用例，不计为本次已执行。</p>${items
    .filter((a) => a !== focus)
    .map((a) => section(a.id + " · " + a.title, "", results(fixedChecks(a))))
@@ -95,7 +96,7 @@ function qaView() {
 }
 const fieldValue = (x) => (x === undefined ? "未提供" : safe(JSON.stringify(x)));
 function proofDetail(id) {
-  const x = inspectCloud(s).rows.find((r) => r.target.caseNo === id);
+  const x = inspectCloud(s).rows.find((r) => r.target.traceId === id);
   const rows = [
     ["目标定义", x.target, x.target],
     ["平台回读", x.read, x.read],
@@ -107,13 +108,13 @@ function proofDetail(id) {
     `<span class="${exact(value, target) ? "" : "different"}">${fieldValue(value)}</span>`;
   openPanel(
     id + " · 三方比对",
-    `<p class="meta">目标来自本轮 SE 约定与用例映射。以下为演练数据。</p>
+    `<p class="meta">${x.target.caseNo} · v3 核对身份，v1 核对步骤，回读节点数 ${x.read?.nodes ?? "—"}。</p>
  <div class="compareGrid"><div><b>字段</b>${rows.map(([name]) => `<b>${name}</b>`).join("")}</div>
  ${["tcId", "number"].map((k) => `<div><small>${k}</small>${rows.map(([, o]) => cell(o?.[k], x.target[k])).join("")}</div>`).join("")}
  <div><small>aw_instance</small>${rows.map(([, , o]) => cell(o?.aw_instance, x.target.aw_instance)).join("")}</div>
  ${["property", "comparison", "value"].map((k) => `<div><small>${k}</small>${rows.map(([, , o]) => cell(prop(o, k), point[k])).join("")}</div>`).join("")}</div>
  <p class="meta">最后三行对应 check_point_list。核对所有步骤与断言，缺项或被替换时不采信结果。</p>
- <h4>任务记录　${s.apiTest?.taskId || "未提供"}</h4>
+ <h4>任务记录　${s.apiTest?.taskId || "未提供"}　${s.apiTest?.taskStatus || ""}</h4>
  ${["result", "failureCause", "logs"].map((k) => `<div class="caseLine"><small>${k}</small><span>${fieldValue(x.result?.[k])}</span></div>`).join("")}
  <div class="notice">${x.readIssue || "推送内容一致"}　·　${x.reason || "执行通过"}</div>`,
     btn("查看用例", "testcase:" + id, "outline") + btn("关闭", "close", "primary"),
@@ -127,8 +128,8 @@ function stageReport(k) {
   openPanel(
     run ? "执行结果报告" : "推送与内容校验报告",
     `<div class="meta">云龙 APITest · ${s.java?.ref || "未提交"} · ${run ? cloud.runLabel : cloud.pushLabel}</div>
- <p>${run ? "结果须为数字 0 或字符串 “0”，失败原因需为空。任务、日志、实际用例、步骤与断言均需核对。" : "逐条检查 tcId、number、aw_instance 与 check_point_list。内容一致只说明写入与回读符合目标。"}</p>
- ${cloud.rows.map((x) => btn(`<b>${x.target.caseNo}</b><span>${run ? x.reason || "执行通过" : x.readIssue || "内容一致"}</span><span class="spacer"></span>${icon("ChevronRight", 14)}`, "proof:" + x.target.caseNo, "linebtn")).join("")}
+ <p>${run ? "核对任务终态，结果须为数字 0 或字符串 “0”，失败原因需为空。任务、日志、实际用例、步骤与断言均需核对。" : "v3 取 tcId 和 number，v1 核对非空节点、aw_instance 和 check_point_list。v4 更新需先读取，不能充当步骤回读。"}</p>
+ ${cloud.rows.map((x) => btn(`<b>${x.target.traceId}</b><span>${run ? x.reason || "执行通过" : x.readIssue || "内容一致"}</span><span class="spacer"></span>${icon("ChevronRight", 14)}`, "proof:" + x.target.traceId, "linebtn")).join("")}
  <details class="app-observations"><summary>查看标准化样例 JSON</summary><pre>${safe(JSON.stringify(data || null, null, 2))}</pre></details>`,
     btn("下载本报告", "file:" + (run ? "6" : "5"), "primary", "Download"),
     "wide",

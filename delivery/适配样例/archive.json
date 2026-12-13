@@ -1,0 +1,651 @@
+{
+  "current": {
+    "schema": "paymentgo.review/3",
+    "routing": {
+      "inputs": [
+        "DTS",
+        "WiseDevOps",
+        "Wiki",
+        "DBOX",
+        "3ms"
+      ],
+      "entry": "hysdd-req-get",
+      "simulation": true,
+      "prd": {
+        "source": "WiseDevOps",
+        "routes": [
+          {
+            "type": "SR",
+            "lang": "zh-CN",
+            "flags": [
+              "--lang",
+              "zh-CN"
+            ],
+            "writable": false
+          },
+          {
+            "type": "RR",
+            "lang": "zh-CN",
+            "flags": [
+              "--type",
+              "RR",
+              "--lang",
+              "zh-CN"
+            ],
+            "writable": false
+          }
+        ],
+        "languages": [
+          "zh-CN",
+          "en-US"
+        ],
+        "write": false
+      },
+      "se": {
+        "reference": {
+          "source": "WiseDevOps",
+          "tickets": [
+            "SR",
+            "AR"
+          ],
+          "read": [
+            "list",
+            "template",
+            "constraints"
+          ],
+          "operations": [
+            "archive",
+            "batch-archive",
+            "baseline",
+            "unbaseline"
+          ],
+          "formalSlot": "design",
+          "remoteVersion": null,
+          "confirmedRevision": 2
+        },
+        "localArchive": {
+          "source": "DBOX",
+          "entry": "hysdd-spec-upload",
+          "revision": 2,
+          "variant": "missing",
+          "label": "回读缺项",
+          "steps": [
+            {
+              "label": "检查登录状态",
+              "state": "完成"
+            },
+            {
+              "label": "定位服务目录",
+              "state": "完成"
+            },
+            {
+              "label": "查重",
+              "state": "完成"
+            },
+            {
+              "label": "核对可选值",
+              "state": "完成"
+            },
+            {
+              "label": "批量上传",
+              "state": "完成"
+            },
+            {
+              "label": "回读校验",
+              "state": "不一致"
+            }
+          ],
+          "files": [
+            {
+              "kind": "proposal",
+              "observed": true
+            },
+            {
+              "kind": "design",
+              "observed": true
+            },
+            {
+              "kind": "api",
+              "observed": true
+            },
+            {
+              "kind": "spec",
+              "observed": false
+            }
+          ],
+          "verified": false,
+          "externalWrites": false,
+          "attempt": 4
+        }
+      },
+      "story": {
+        "source": "Git",
+        "feature": "COMMUTE",
+        "path": ".hyper-sdd/COMMUTE/plan/design.md",
+        "platformId": null
+      },
+      "testDesign": {
+        "source": "Git",
+        "files": [
+          "测试方案.md",
+          "测试用例.xlsx",
+          "评审脑图.xmind"
+        ],
+        "platformId": null
+      },
+      "externalWrites": false
+    },
+    "mode": "simulation",
+    "source": "fixture",
+    "scope": {
+      "workspace": "demo-harmony",
+      "requirement": "SR-DEMO-217",
+      "acceptance": "AC-02",
+      "revision": 2
+    },
+    "anchors": [
+      {
+        "acceptanceId": "AC-01",
+        "revision": 1,
+        "prd": {
+          "source": "WiseDevOps",
+          "rr": "RR-DEMO-24",
+          "sr": "SR-DEMO-217",
+          "anchor": "AC-01",
+          "localSnapshot": "v2",
+          "remoteVersion": null,
+          "write": false
+        },
+        "se": {
+          "source": "WiseDevOps",
+          "ar": "AR-DEMO-38",
+          "slot": "需求设计说明书",
+          "anchor": "AC-01",
+          "baselineTitle": "v1.0",
+          "localSdd": {
+            "source": "DBOX",
+            "snapshot": 2,
+            "verified": false
+          }
+        },
+        "stories": [
+          {
+            "repo": "demo-arkts",
+            "path": ".hyper-sdd/COMMUTE/plan/design.md",
+            "feature": "COMMUTE",
+            "anchor": "AC-01",
+            "detailPath": "features/commute/story-arkts-display.md",
+            "commit": "ddd5d41a",
+            "revision": 1
+          },
+          {
+            "repo": "demo-java",
+            "path": ".hyper-sdd/COMMUTE/plan/design.md",
+            "feature": "COMMUTE",
+            "anchor": "AC-01",
+            "detailPath": "features/commute/story-java-display.md",
+            "commit": "4cd582de",
+            "revision": 1
+          }
+        ],
+        "cases": [
+          {
+            "template": "测试用例.xlsx",
+            "review": "评审脑图.xmind",
+            "plan": "测试方案.md",
+            "traceId": "TC-11",
+            "caseNo": "DEMO217_ASYNC_001",
+            "suite": "appTest",
+            "externalId": null
+          },
+          {
+            "template": "测试用例.xlsx",
+            "review": "评审脑图.xmind",
+            "plan": "测试方案.md",
+            "traceId": "TC-12",
+            "caseNo": "DEMO217_ASYNC_002",
+            "suite": "appTest",
+            "externalId": null
+          },
+          {
+            "template": "测试用例.xlsx",
+            "review": "评审脑图.xmind",
+            "plan": "测试方案.md",
+            "traceId": "TC-13",
+            "caseNo": "DEMO217_API_001",
+            "suite": "apiTest",
+            "externalId": null
+          }
+        ]
+      },
+      {
+        "acceptanceId": "AC-02",
+        "revision": 2,
+        "prd": {
+          "source": "WiseDevOps",
+          "rr": "RR-DEMO-24",
+          "sr": "SR-DEMO-217",
+          "anchor": "AC-02",
+          "localSnapshot": "v2",
+          "remoteVersion": null,
+          "write": false
+        },
+        "se": {
+          "source": "WiseDevOps",
+          "ar": "AR-DEMO-38",
+          "slot": "需求设计说明书",
+          "anchor": "AC-02",
+          "baselineTitle": "v2.0",
+          "localSdd": {
+            "source": "DBOX",
+            "snapshot": 2,
+            "verified": false
+          }
+        },
+        "stories": [
+          {
+            "repo": "demo-arkts",
+            "path": ".hyper-sdd/COMMUTE/plan/design.md",
+            "feature": "COMMUTE",
+            "anchor": "AC-02",
+            "detailPath": "features/commute/story-arkts-cache.md",
+            "commit": null,
+            "revision": 2
+          },
+          {
+            "repo": "demo-java",
+            "path": ".hyper-sdd/COMMUTE/plan/design.md",
+            "feature": "COMMUTE",
+            "anchor": "AC-02",
+            "detailPath": "features/commute/story-java-cache.md",
+            "commit": null,
+            "revision": 2
+          }
+        ],
+        "cases": [
+          {
+            "template": "测试用例.xlsx",
+            "review": "评审脑图.xmind",
+            "plan": "测试方案.md",
+            "traceId": "TC-20",
+            "caseNo": "DEMO217_API_002",
+            "suite": "apiTest",
+            "externalId": null
+          },
+          {
+            "template": "测试用例.xlsx",
+            "review": "评审脑图.xmind",
+            "plan": "测试方案.md",
+            "traceId": "TC-21",
+            "caseNo": "DEMO217_SCHD_001",
+            "suite": "appTest",
+            "externalId": null
+          },
+          {
+            "template": "测试用例.xlsx",
+            "review": "评审脑图.xmind",
+            "plan": "测试方案.md",
+            "traceId": "TC-22",
+            "caseNo": "DEMO217_SCHD_002",
+            "suite": "appTest",
+            "externalId": null
+          },
+          {
+            "template": "测试用例.xlsx",
+            "review": "评审脑图.xmind",
+            "plan": "测试方案.md",
+            "traceId": "TC-23",
+            "caseNo": "DEMO217_SCHD_003",
+            "suite": "appTest",
+            "externalId": null
+          },
+          {
+            "template": "测试用例.xlsx",
+            "review": "评审脑图.xmind",
+            "plan": "测试方案.md",
+            "traceId": "TC-24",
+            "caseNo": "DEMO217_ASYNC_003",
+            "suite": "appTest",
+            "externalId": null
+          },
+          {
+            "template": "测试用例.xlsx",
+            "review": "评审脑图.xmind",
+            "plan": "测试方案.md",
+            "traceId": "TC-25",
+            "caseNo": "DEMO217_ASYNC_004",
+            "suite": "appTest",
+            "externalId": null
+          },
+          {
+            "template": "测试用例.xlsx",
+            "review": "评审脑图.xmind",
+            "plan": "测试方案.md",
+            "traceId": "TC-26",
+            "caseNo": "DEMO217_ASYNC_005",
+            "suite": "appTest",
+            "externalId": null
+          },
+          {
+            "template": "测试用例.xlsx",
+            "review": "评审脑图.xmind",
+            "plan": "测试方案.md",
+            "traceId": "TC-27",
+            "caseNo": "DEMO217_API_003",
+            "suite": "apiTest",
+            "externalId": null
+          },
+          {
+            "template": "测试用例.xlsx",
+            "review": "评审脑图.xmind",
+            "plan": "测试方案.md",
+            "traceId": "TC-28",
+            "caseNo": "DEMO217_API_004",
+            "suite": "apiTest",
+            "externalId": null
+          },
+          {
+            "template": "测试用例.xlsx",
+            "review": "评审脑图.xmind",
+            "plan": "测试方案.md",
+            "traceId": "TC-29",
+            "caseNo": "DEMO217_MGMT_001",
+            "suite": "mgmt",
+            "externalId": null
+          },
+          {
+            "template": "测试用例.xlsx",
+            "review": "评审脑图.xmind",
+            "plan": "测试方案.md",
+            "traceId": "TC-30",
+            "caseNo": "DEMO217_MGMT_002",
+            "suite": "mgmt",
+            "externalId": null
+          }
+        ]
+      },
+      {
+        "acceptanceId": "AC-03",
+        "revision": 1,
+        "prd": {
+          "source": "WiseDevOps",
+          "rr": "RR-DEMO-24",
+          "sr": "SR-DEMO-217",
+          "anchor": "AC-03",
+          "localSnapshot": "v2",
+          "remoteVersion": null,
+          "write": false
+        },
+        "se": {
+          "source": "WiseDevOps",
+          "ar": "AR-DEMO-38",
+          "slot": "需求设计说明书",
+          "anchor": "AC-03",
+          "baselineTitle": "v1.0",
+          "localSdd": {
+            "source": "DBOX",
+            "snapshot": 2,
+            "verified": false
+          }
+        },
+        "stories": [
+          {
+            "repo": "demo-arkts",
+            "path": ".hyper-sdd/COMMUTE/plan/design.md",
+            "feature": "COMMUTE",
+            "anchor": "AC-03",
+            "detailPath": "features/commute/story-arkts-exposure.md",
+            "commit": "675dfeab",
+            "revision": 1
+          },
+          {
+            "repo": "demo-java",
+            "path": ".hyper-sdd/COMMUTE/plan/design.md",
+            "feature": "COMMUTE",
+            "anchor": "AC-03",
+            "detailPath": "features/commute/story-java-exposure.md",
+            "commit": "9a9d4bdd",
+            "revision": 1
+          }
+        ],
+        "cases": [
+          {
+            "template": "测试用例.xlsx",
+            "review": "评审脑图.xmind",
+            "plan": "测试方案.md",
+            "traceId": "TC-31",
+            "caseNo": "DEMO217_ASYNC_006",
+            "suite": "appTest",
+            "externalId": null
+          },
+          {
+            "template": "测试用例.xlsx",
+            "review": "评审脑图.xmind",
+            "plan": "测试方案.md",
+            "traceId": "TC-32",
+            "caseNo": "DEMO217_ASYNC_007",
+            "suite": "appTest",
+            "externalId": null
+          },
+          {
+            "template": "测试用例.xlsx",
+            "review": "评审脑图.xmind",
+            "plan": "测试方案.md",
+            "traceId": "TC-33",
+            "caseNo": "DEMO217_API_005",
+            "suite": "apiTest",
+            "externalId": null
+          }
+        ]
+      }
+    ],
+    "expectedMinutes": null,
+    "proposedServiceResponse": {
+      "cardId": "commute-demo",
+      "etaMin": 32,
+      "generatedAtMs": 1807574400000,
+      "ttlSec": 180
+    },
+    "work": [
+      {
+        "action": "ark",
+        "assignedTo": "demo-ark",
+        "stage": "端云开发中"
+      },
+      {
+        "action": "java",
+        "assignedTo": "demo-java",
+        "stage": "端云开发中"
+      }
+    ],
+    "employeeAssistant": null,
+    "evidence": {
+      "contract": "C2",
+      "arkBuild": null,
+      "javaBuild": null,
+      "platform": "云龙 APITest",
+      "revision": 2,
+      "buildRef": null,
+      "targets": [
+        {
+          "traceId": "TC-20",
+          "caseNo": "DEMO217_API_002",
+          "tcId": "YL-2041",
+          "number": "COMMUTE-20",
+          "aw_instance": [
+            {
+              "action": "查询估时",
+              "cardId": "commute-demo"
+            }
+          ],
+          "check_point_list": [
+            {
+              "property": "ttlSec",
+              "comparison": "eq",
+              "value": 180
+            }
+          ]
+        },
+        {
+          "traceId": "TC-27",
+          "caseNo": "DEMO217_API_003",
+          "tcId": "YL-2042",
+          "number": "COMMUTE-27",
+          "aw_instance": [
+            {
+              "action": "核对生成时间",
+              "cardId": "commute-demo"
+            }
+          ],
+          "check_point_list": [
+            {
+              "property": "generatedAtMs",
+              "comparison": "digits",
+              "value": 13
+            }
+          ]
+        },
+        {
+          "traceId": "TC-28",
+          "caseNo": "DEMO217_API_004",
+          "tcId": "YL-2043",
+          "number": "COMMUTE-28",
+          "aw_instance": [
+            {
+              "action": "重读同一缓存",
+              "cardId": "commute-demo"
+            }
+          ],
+          "check_point_list": [
+            {
+              "property": "expiresAfterSec",
+              "comparison": "eq",
+              "value": 180
+            }
+          ]
+        }
+      ],
+      "pushAndContent": null,
+      "execution": null,
+      "cloud": {
+        "count": 3,
+        "pushed": 0,
+        "matched": 0,
+        "passed": 0,
+        "contentOK": false,
+        "outcomeOK": false,
+        "failed": false,
+        "pushLabel": "待回读",
+        "runLabel": "未执行",
+        "issue": "尚无推送回读"
+      },
+      "cases": [
+        {
+          "caseNo": "DEMO217_API_002",
+          "traceId": "TC-20",
+          "pushed": false,
+          "readback": "尚无推送回读",
+          "execution": "尚无执行报告",
+          "passed": false
+        },
+        {
+          "caseNo": "DEMO217_API_003",
+          "traceId": "TC-27",
+          "pushed": false,
+          "readback": "尚无推送回读",
+          "execution": "尚无执行报告",
+          "passed": false
+        },
+        {
+          "caseNo": "DEMO217_API_004",
+          "traceId": "TC-28",
+          "pushed": false,
+          "readback": "尚无推送回读",
+          "execution": "尚无执行报告",
+          "passed": false
+        }
+      ],
+      "app": {
+        "status": "判据待确认",
+        "buildRef": null,
+        "slots": {
+          "taskReport": null,
+          "screenshotEvidence": null,
+          "deviceLogEvidence": null
+        },
+        "simulationRef": null
+      },
+      "sampleAccepted": false,
+      "productionEvidence": false
+    },
+    "history": [
+      {
+        "serial": 1,
+        "version": 1,
+        "kind": "resolve",
+        "actorRole": "pm",
+        "timeMs": 1797210000000
+      },
+      {
+        "serial": 2,
+        "version": 2,
+        "kind": "sync",
+        "actorRole": "se",
+        "timeMs": 1797210240000
+      },
+      {
+        "serial": 3,
+        "version": 2,
+        "kind": "design",
+        "actorRole": "se",
+        "timeMs": 1797210480000
+      },
+      {
+        "serial": 4,
+        "version": 2,
+        "kind": "sdd",
+        "actorRole": "se",
+        "timeMs": 1797210720000
+      }
+    ],
+    "externalWrites": false
+  },
+  "demoReplay": [
+    {
+      "cmd": {
+        "role": "pm",
+        "kind": "resolve",
+        "expected": "proposal-1",
+        "value": "accept",
+        "note": "缩短旧路况的可见时间，保留刷新入口。"
+      },
+      "at": 1797210000000
+    },
+    {
+      "cmd": {
+        "role": "se",
+        "kind": "sync",
+        "expected": "sync-1",
+        "value": "updated"
+      },
+      "at": 1797210240000
+    },
+    {
+      "cmd": {
+        "role": "se",
+        "kind": "design",
+        "expected": "design-2"
+      },
+      "at": 1797210480000
+    },
+    {
+      "cmd": {
+        "role": "se",
+        "kind": "sdd",
+        "expected": "sdd|2|idle|0",
+        "value": "missing"
+      },
+      "at": 1797210720000
+    }
+  ]
+}

@@ -12,7 +12,7 @@ function closePanel() {
 const back = () => btn("取消", "close", "outline");
 function impact() {
   return `<div class="impact">
- <div>${icon("FileDiff")}<div><b>需要更新</b><p>AC-02、SE 有效期、两份独立 Story。重新核对 6 项端侧预演、3 项云龙 APITest。端侧判据待确认。</p></div></div>
+ <div>${icon("FileDiff")}<div><b>需要更新</b><p>AC-02、SE 有效期、两份独立 Story。重新核对 2 项管理台、6 项端侧预演、3 项云龙 APITest。端侧判据待确认。</p></div></div>
  <div>${icon("ShieldCheck")}<div><b>保留现有结论</b><p>AC-01 在线展示和 AC-03 曝光去重共 6 项基线用例。既有构建和报告可在记录里查看。</p></div></div></div>`;
 }
 function trace(i) {
@@ -53,7 +53,7 @@ function workPanel(k, card = false) {
   const r = needs[k];
   if (
     !r ||
-    (k === "materials" ? !s.ark || s.ask || s.plan : k !== "raise" && !next(s).includes(k)) ||
+    (k === "materials" ? !s.ark || s.ask || s.plan : k !== "raise" && k !== "sdd" && !next(s).includes(k)) ||
     (k === "raise" && (s.ask || s.plan))
   )
     throw Error("任务已经更新，请查看当前待办。");
@@ -96,6 +96,9 @@ function workPanel(k, card = false) {
   <label class="option"><input type="radio" name="build" value="normal" checked><span><b>符合当前方案</b><small>${ark ? `ageSec &gt;= ${s.minutes * 60} 时隐藏` : `ttlSec = ${s.minutes * 60}`}</small></span></label>
   <label class="option"><input type="radio" name="build" value="${ark ? "edge" : "old"}"><span><b>模拟缺陷 · ${ark ? "晚一秒隐藏" : "旧配置未更新"}</b><small>${ark ? `ageSec &gt; ${s.minutes * 60} 时才隐藏` : `ttlSec = ${s.previous * 60}`}</small></span></label>
   <p class="meta">构建号由演练自动生成，提交只改变本次演练。</p>`;
+  } else if (k === "sdd") {
+    body = archiveForm();
+    actions = back() + btn("运行归档演练", "submit", "primary");
   } else if (k === "apiPush" || k === "apiTest") {
     body = sampleOptions(k);
     actions = back() + btn("载入并核对", "submit", "primary");
@@ -161,7 +164,8 @@ function exportPanel() {
   openPanel(
     "导出交付物",
     `<p>由当前 PRD ${number(s)} 和关联证据生成。仅供 PC 适配和评审。</p>${names.map((n, i) => btn(`<span>${n}</span><span class="spacer"></span>${icon("Download", 16)}`, "file:" + i, "linebtn", i === 4 ? "Braces" : "FileText")).join("")}`,
-    btn("合并下载 Markdown", "file:all", "primary", "FileDown"),
+    btn("测试三件套", "page:cases", "outline", "NotebookText") +
+      btn("合并下载 Markdown", "file:all", "primary", "FileDown"),
   );
 }
 function download(which) {
@@ -171,7 +175,7 @@ function download(which) {
       ? [
           "PaymentGo-SR-DEMO-217-" + number(s) + ".md",
           files
-            .slice(0, 4)
+            .filter(([name]) => name.endsWith(".md") && !/^(06|07)-/.test(name))
             .map(([, txt]) => txt)
             .join("\n---\n\n"),
         ]
@@ -180,7 +184,15 @@ function download(which) {
 }
 function saveAs(name, body) {
   const objectURL = URL.createObjectURL(
-    new Blob([body], { type: name.endsWith("json") ? "application/json" : "text/markdown;charset=utf-8" }),
+    new Blob([body], {
+      type: name.endsWith(".xlsx")
+        ? "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        : name.endsWith(".xmind")
+          ? "application/octet-stream"
+          : name.endsWith("json")
+            ? "application/json"
+            : "text/markdown;charset=utf-8",
+    }),
   );
   const a = document.createElement("a");
   a.href = objectURL;
@@ -228,7 +240,8 @@ async function submit(answer) {
   const { kind, role, expected } = dialogCtx;
   let value, note;
   if (kind === "sync") value = answer;
-  if (kind === "apiPush" || kind === "apiTest") value = $("input[name=variant]:checked").value;
+  if (kind === "sdd" || kind === "apiPush" || kind === "apiTest")
+    value = $("input[name=variant]:checked").value;
   if (kind === "materials")
     value = Array.from(dialog.querySelectorAll("input[name=slot]:checked")).reduce(
       (v, i) => v + Number(i.value),
@@ -267,8 +280,14 @@ async function submit(answer) {
     }
     closePanel();
     proposal = false;
+    go(
+      kind === "sdd"
+        ? "sources"
+        : ["appTest", "apiPush", "apiTest", "materials"].includes(kind)
+          ? "qa"
+          : "home",
+    );
     save();
-    go(["appTest", "apiPush", "apiTest", "materials"].includes(kind) ? "qa" : "home");
     toast(s.events.at(-1).title + " · " + status(s));
   } finally {
     submitting = false;
@@ -279,6 +298,7 @@ document.addEventListener("click", async (e) => {
   if (!b || submitting) return;
   const [act, arg] = b.dataset.do.split(":");
   try {
+    if (designAction(act, arg)) return;
     switch (act) {
       case "nav":
         mobileNav = !mobileNav;

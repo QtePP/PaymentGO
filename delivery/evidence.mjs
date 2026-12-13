@@ -1,10 +1,12 @@
 /** 云龙演练适配层。caseNo、buildRef、readbackRef 和 executed 是本地对照字段。 */
+import { caseNumber } from "./case-design.mjs";
 export const slotNames = ["taskReport", "screenshotEvidence", "deviceLogEvidence"];
 export const emptySlots = () => Object.fromEntries(slotNames.map((k) => [k, null]));
 export const pushSamples = {
   normal: "完整回读",
   noId: "缺少 tcId",
   noNumber: "缺少 number",
+  emptyNodes: "回读节点数为 0",
   noSteps: "未回读步骤",
   wrongSteps: "回读到参考步骤",
   wrongPoint: "断言值不符",
@@ -15,6 +17,7 @@ export const executionSamples = {
   copied: "编号一致，实跑参考步骤",
   changed: "编号一致，执行断言不同",
   cause: "结果为 0，含失败原因",
+  running: "任务尚未结束",
   noLogs: "任务缺少日志",
 };
 const filled = (x) => typeof x === "string" && x.trim().length > 0;
@@ -22,7 +25,7 @@ const goodId = (x) => filled(x) || (Number.isSafeInteger(x) && x > 0);
 const list = (x) => (Array.isArray(x) ? x : []);
 const sole = (xs) => (xs.length === 1 ? xs[0] : null);
 const zero = (x) => x === 0 || x === "0";
-const emptyCause = (x) => x === "" || x === null;
+const emptyCause = (x) => x === "" || x === null || (Array.isArray(x) && x.length === 0);
 const hasLogs = (x) => filled(x) || list(x).some(filled);
 const exact = (x, y) => {
   if (Object.is(x, y)) return true;
@@ -40,10 +43,11 @@ export function targets(s) {
     ["TC-20", "查询估时", "ttlSec", "eq", ttl],
     ["TC-27", "核对生成时间", "generatedAtMs", "digits", 13],
     ["TC-28", "重读同一缓存", "expiresAfterSec", "eq", ttl],
-  ].map(([caseNo, action, property, comparison, value], i) => ({
-    caseNo,
+  ].map(([traceId, action, property, comparison, value], i) => ({
+    traceId,
+    caseNo: caseNumber(traceId),
     tcId: "YL-" + s.version + "0" + (41 + i),
-    number: "COMMUTE-" + caseNo.slice(-2),
+    number: "COMMUTE-" + traceId.slice(-2),
     aw_instance: [{ action, cardId: "commute-demo" }],
     check_point_list: [{ property, comparison, value }],
   }));
@@ -107,7 +111,7 @@ export function assessCloud({
       x.tcId === target.tcId &&
       x.number === target.number &&
       set.filter((y) => y?.tcId === target.tcId || y?.number === target.number).length === 1;
-    const pushed = pushBound && matches(read, submitted);
+    const pushed = pushBound && push.identitySource === "v3" && matches(read, submitted);
     const content = compareDefinition(read, target),
       executed = compareDefinition(result?.executed, target);
     const readIssue = !push
@@ -121,12 +125,16 @@ export function assessCloud({
             : !goodId(read.number)
               ? "缺少 number"
               : !pushed
-                ? "用例身份不符或重复"
-                : !content.steps
-                  ? "步骤缺失或与目标不符"
-                  : !content.assertions
-                    ? "断言缺失或与目标不符"
-                    : "";
+                ? "用例身份来源不符或重复"
+                : push.definitionSource !== "v1"
+                  ? "缺少 v1 步骤回读"
+                  : !Number.isInteger(read.nodes) || read.nodes < 1
+                    ? "回读节点为空或未确认"
+                    : !content.steps
+                      ? "步骤缺失或与目标不符"
+                      : !content.assertions
+                        ? "断言缺失或与目标不符"
+                        : "";
     const runIssue = !run
       ? "尚无执行报告"
       : readIssue
@@ -135,21 +143,23 @@ export function assessCloud({
           ? "缺少 taskId"
           : !runBound
             ? "任务与回读版本不符"
-            : !result
-              ? "缺少或重复执行项"
-              : !matches(result, executions)
-                ? "执行用例身份不符"
-                : !executed.steps
-                  ? "执行步骤与目标不符"
-                  : !executed.assertions
-                    ? "执行断言与目标不符"
-                    : !hasLogs(result.logs)
-                      ? "缺少执行日志"
-                      : !Object.hasOwn(result, "failureCause")
-                        ? "缺少 failureCause"
-                        : !filled(result.result) && !Number.isFinite(result.result)
-                          ? "缺少有效 result"
-                          : "";
+            : run.taskStatus !== "completed"
+              ? "任务终态尚未确认"
+              : !result
+                ? "缺少或重复执行项"
+                : !matches(result, executions)
+                  ? "执行用例身份不符"
+                  : !executed.steps
+                    ? "执行步骤与目标不符"
+                    : !executed.assertions
+                      ? "执行断言与目标不符"
+                      : !hasLogs(result.logs)
+                        ? "缺少执行日志"
+                        : !Object.hasOwn(result, "failureCause")
+                          ? "缺少 failureCause"
+                          : !filled(result.result) && !Number.isFinite(result.result)
+                            ? "缺少有效 result"
+                            : "";
     const failed = !runIssue && (!zero(result.result) || !emptyCause(result.failureCause));
     const reason =
       runIssue || (failed ? (!emptyCause(result.failureCause) ? "存在失败原因" : "执行结果非零") : "");
@@ -173,7 +183,7 @@ export function assessCloud({
 /** Only synthetic responses enter the demo. Values have no connection to real accounts or test assets. */
 export function demoReadback(s, id, variant) {
   if (!Object.hasOwn(pushSamples, variant)) throw Error("未知的回读样例。");
-  const cases = targets(s),
+  const cases = targets(s).map((c) => ({ ...c, nodes: c.aw_instance.length })),
     first = cases[0];
   switch (variant) {
     case "noId":
@@ -182,7 +192,11 @@ export function demoReadback(s, id, variant) {
     case "noNumber":
       delete first.number;
       break;
+    case "emptyNodes":
+      first.nodes = 0;
+      break;
     case "noSteps":
+      first.nodes = 0;
       first.aw_instance = [];
       break;
     case "wrongSteps":
@@ -192,12 +206,12 @@ export function demoReadback(s, id, variant) {
       first.check_point_list[0].value += 60;
       break;
   }
-  return { id, buildRef: s.java.ref, revision: s.version, cases };
+  return { id, identitySource: "v3", definitionSource: "v1", buildRef: s.java.ref, revision: s.version, cases };
 }
 export function demoRun(s, taskId, variant, observed) {
   if (!Object.hasOwn(executionSamples, variant)) throw Error("未知的执行样例。");
-  const caseResults = targets(s).map(({ caseNo, tcId, number, aw_instance, check_point_list }, i) => {
-    const check = observed.find((c) => c.id === caseNo);
+  const caseResults = targets(s).map(({ caseNo, traceId, tcId, number, aw_instance, check_point_list }, i) => {
+    const check = observed.find((c) => c.id === traceId);
     const executed = { aw_instance, check_point_list };
     return {
       caseNo,
@@ -205,7 +219,7 @@ export function demoRun(s, taskId, variant, observed) {
       number,
       executed,
       result: check.pass ? (i === 0 ? 0 : "0") : 1,
-      failureCause: check.pass ? "" : `预期 ${check.e}，实际 ${check.got}`,
+      failureCause: check.pass ? (i === 1 ? [] : "") : `预期 ${check.e}，实际 ${check.got}`,
       logs: [`${taskId} • ${number} • ${check.t} • ${check.got}`],
       actual: check.got,
     };
@@ -233,6 +247,7 @@ export function demoRun(s, taskId, variant, observed) {
   }
   return {
     taskId,
+    taskStatus: variant === "running" ? "running" : "completed",
     buildRef: s.java.ref,
     revision: s.version,
     readbackRef: s.apiPush?.id || "未关联",
@@ -251,6 +266,7 @@ export function evidenceSummary(s) {
     cloud,
     cases: rows.map((x) => ({
       caseNo: x.target.caseNo,
+      traceId: x.target.traceId,
       pushed: x.pushed,
       readback: x.readIssue || "内容一致",
       execution: x.reason || "执行通过",

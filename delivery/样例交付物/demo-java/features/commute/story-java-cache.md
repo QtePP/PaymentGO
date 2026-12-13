@@ -2,7 +2,7 @@
 
 > PaymentGo 演练样例，以下编号与提交均为模拟。
 
-SR-DEMO-217　AC-02 r2　Java　demo-java/features/commute/story-java-cache.md　51ab93f6
+SR-DEMO-217　AC-02 r2　Java　demo-java/.hyper-sdd/COMMUTE/plan/design.md　AC-02　51ab93f6
 
 ## 用户目标
 
@@ -16,8 +16,17 @@ SR-DEMO-217　AC-02 r2　Java　demo-java/features/commute/story-java-cache.md�
 
 ## 交付与复验
 
-- TC-20　服务返回当前有效期。读取通勤估时响应，核对 ttlSec。预期为180 秒。
-- TC-27　服务时间戳的单位。检查 generatedAtMs 的样例值和约定单位。预期为毫秒。
-- TC-28　重读不延长有效期。再次获取相同缓存，核对到期时间距首次生成时间的间隔。预期为180 秒。
+- DEMO217_API_002（TC-20）　服务返回当前有效期
+  1. 读取通勤估时响应，核对 ttlSec。预期为180 秒
+- DEMO217_API_003（TC-27）　服务时间戳的单位
+  1. 检查 generatedAtMs 的样例值和约定单位。预期为毫秒
+- DEMO217_API_004（TC-28）　重读不延长有效期
+  1. 再次获取相同缓存，核对到期时间距首次生成时间的间隔。预期为180 秒
+- DEMO217_MGMT_001（TC-29）　时限调整仅作用于目标分组
+  1. 对目标演练组保存方案时限并重新读取。预期为仅目标组更新为 3 分钟
+  2. 切换到非目标演练分组，检查配置。预期为非目标分组仍保留原时限。
+- DEMO217_MGMT_002（TC-30）　拒绝空时限并保留原配置
+  1. 清空有效期后尝试保存。预期为拒绝保存并提示必填
+  2. 回到配置页，重新读取时限和分组。预期为时限和分组均保持上次生效值。
 
 云龙 APITest 先核对平台身份、步骤和断言，再核对实跑目标、结果、失败原因和日志。

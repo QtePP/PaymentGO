@@ -2,7 +2,7 @@
 
 > PaymentGo 演练样例，以下编号与提交均为模拟。
 
-SR-DEMO-217　AC-01 r1　ArkTS　demo-arkts/features/commute/story-arkts-display.md　ddd5d41a
+SR-DEMO-217　AC-01 r1　ArkTS　demo-arkts/.hyper-sdd/COMMUTE/plan/design.md　AC-01　ddd5d41a
 
 ## 用户目标
 
@@ -16,7 +16,9 @@ SR-DEMO-217　AC-01 r1　ArkTS　demo-arkts/features/commute/story-arkts-display
 
 ## 交付与复验
 
-- TC-11　有效行程的通勤卡片。进入负一屏，观察去公司卡片的预计用时。预期为展示 32 分钟。
-- TC-12　无行程不占位。进入负一屏，检查邻近卡片的位置。预期为收起卡片。
+- DEMO217_ASYNC_001（TC-11）　有效行程的通勤卡片
+  1. 进入负一屏，观察去公司卡片的预计用时。预期为展示 32 分钟
+- DEMO217_ASYNC_002（TC-12）　无行程不占位
+  1. 进入负一屏，检查邻近卡片的位置。预期为收起卡片
 
 端侧行为预演仅供定位。自动化证据的通过判据待确认。

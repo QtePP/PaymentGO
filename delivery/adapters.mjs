@@ -23,6 +23,8 @@ import {
   sample,
 } from "./model.mjs";
 import { inspectCloud, evidenceSummary } from "./evidence.mjs";
+import { routing } from "./sources.mjs";
+import { caseNumber } from "./case-design.mjs";
 import { testsFor } from "./export.mjs";
 export function handoff(s, who) {
   const target = next(s);
@@ -70,7 +72,8 @@ export function contractExample(s) {
     : null;
   const sampleKey = "demo/" + ticket + "/AC-02/" + s.version;
   return {
-    schema: "paymentgo.review/2",
+    schema: "paymentgo.review/3",
+    routing: routing(s),
     mode: "simulation",
     source: "fixture",
     scope: { workspace: "demo-harmony", requirement: ticket, acceptance: "AC-02", revision: s.version },
@@ -92,17 +95,20 @@ export function contractExample(s) {
         slot: "需求设计说明书",
         anchor: a.id,
         baselineTitle: "v" + (a === focus ? s.se : 1) + ".0",
-        dbox: "unverified",
+        localSdd: { source: "DBOX", snapshot: s.sdd.revision, verified: s.sdd.verified },
       },
       stories: sides.map((k) => storyRef(s, a, k)),
       cases: testsFor(s, a).map((c) => ({
         template: "测试用例.xlsx",
         review: "评审脑图.xmind",
-        caseNo: c.id,
+        plan: "测试方案.md",
+        traceId: c.id,
+        caseNo: caseNumber(c.id),
         suite: caseLane(c),
         externalId:
           a === focus
-            ? inspectCloud(s).rows.find((r) => r.target.caseNo === c.id && r.pushed)?.read.tcId || null
+            ? inspectCloud(s).rows.find((r) => r.target.caseNo === caseNumber(c.id) && r.pushed)?.read.tcId ||
+              null
             : null,
       })),
     })),

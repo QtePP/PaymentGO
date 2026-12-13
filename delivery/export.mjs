@@ -1,6 +1,7 @@
 /** Markdown and JSON hand-off samples generated from one consistent review state. */
 import {
   items,
+  designCases,
   roles,
   roleName,
   storyRef,
@@ -24,6 +25,9 @@ import {
   pair,
   scenarios,
 } from "./model.mjs";
+import { caseNumber } from "./case-design.mjs";
+import { testPlan } from "./test-plan.mjs";
+import { routing } from "./sources.mjs";
 import { evidenceSummary } from "./evidence.mjs";
 import { caseVerdict, cloudMarkdown, slotMarkdown } from "./report.mjs";
 const textOnly = (t) => String(t).replace(/[\\\x60*_[\]<>#|]/g, (c) => "\\" + c);
@@ -40,16 +44,7 @@ export function buildStatus(s, a, side) {
   return s[side]?.ref || "待提交";
 }
 export function testsFor(s, a) {
-  if (a !== focus) return fixedChecks(a);
-  return [
-    ["服务响应 ttlSec", s.minutes * 60 + " 秒"],
-    ...scenarios(a, s.minutes),
-    ["生成时间单位", "毫秒"],
-    ["重读缓存的截止时间", s.minutes * 60 + " 秒"],
-  ].map(([t, e], i) => {
-    const id = "TC-2" + i;
-    return s.report?.cases.find((c) => c.id === id) || { id, t, e };
-  });
+  return designCases(s, a);
 }
 export function pack(s) {
   const prd =
@@ -83,7 +78,7 @@ ${a.want}
     "\n";
   const se =
     heading(s, "SE-217 端云方案") +
-    `WiseDevOps 的 AR-DEMO-38 / SR-DEMO-217「需求设计说明书」为模拟来源。基线标题 v${s.se}.0，DBOX 目录待核验。\n\n## ${contract(s)} · ${current(s) ? "已确认" : "草案，禁止按此提测"}
+    `WiseDevOps 的 AR-DEMO-38 / SR-DEMO-217「需求设计说明书」为模拟来源。基线标题 v${s.se}.0，仅表示平台参考。DBOX 负责本地 proposal、design、api、spec 归档，本轮模拟状态为${s.sdd.label}。\n\n## ${contract(s)} · ${current(s) ? "已确认" : "草案，禁止按此提测"}
 
 ${items
   .map(
@@ -108,10 +103,10 @@ ${a.design}${a === focus ? seText(s.minutes) : ""}`,
 
 作为通勤用户，${a.want}
 
-${sides.map((r) => `- ${roleName(r)}　${roles[r][1]}　${a[r]}　${buildStatus(s, a, r)}　${storyRef(s, a, r).path} @ ${storyRef(s, a, r).commit || "待提交"}`).join("\n")}
+${sides.map((r) => `- ${roleName(r)}　${roles[r][1]}　${a[r]}　${buildStatus(s, a, r)}　${storyRef(s, a, r).path}（${a.id}） @ ${storyRef(s, a, r).commit || "待提交"}`).join("\n")}
 
 完成条件为${rule(a, s.minutes)}用例 ${testsFor(s, a)
-          .map((t) => t.id)
+          .map((t) => caseNumber(t.id))
           .join("、")} 需分别核对。端侧自动化的判据尚未确定。`,
       )
       .join("\n\n") +
@@ -134,7 +129,10 @@ ${a === focus ? `${pair(s)} · ${s.report?.id || "未执行"} · 端侧判据待
 | 用例 | 验证线 | 输入 | 预期 | 样例结果 | 结论 |
 | --- | --- | --- | --- | --- | --- |
 ${testsFor(s, a)
-  .map((c) => `| ${c.id} | ${lanes[caseLane(c)]} | ${c.t} | ${c.e} | ${c.got || "—"} | ${caseVerdict(c)} |`)
+  .map(
+    (c) =>
+      `| ${caseNumber(c.id)}（${c.id}） | ${lanes[caseLane(c)]} | ${c.t} | ${c.e} | ${c.got || "—"} | ${caseVerdict(c)} |`,
+  )
   .join("\n")}
 
 设备验证目标为${a.proof}`,
@@ -163,6 +161,7 @@ ${s.events.map((e) => `- ${stamp(e.at)}　${roleName(e.role)}　${e.title}　${t
   const manifest = {
     mode: "prototype",
     requirement: ticket,
+    routing: routing(s),
     prd: s.version,
     decision: s.ask
       ? { id: s.ask.id, proposedMinutes: s.ask.minutes }
@@ -176,7 +175,7 @@ ${s.events.map((e) => `- ${stamp(e.at)}　${roleName(e.role)}　${e.title}　${t
       revision: revision(s, a),
       condition: rule(a, s.minutes),
       stories: sides.map((k) => ({ ...storyRef(s, a, k), role: k, title: a[k] })),
-      tests: testsFor(s, a),
+      tests: testsFor(s, a).map((c) => ({ ...c, caseNo: caseNumber(c.id) })),
     })),
     changedScope: {
       ac: focus.id,
@@ -196,5 +195,6 @@ ${s.events.map((e) => `- ${stamp(e.at)}　${roleName(e.role)}　${e.title}　${t
     "05-关联数据.json": JSON.stringify(manifest, null, 2) + "\n",
     "06-云龙推送与内容.md": heading(s, "云龙 APITest") + cloudMarkdown(s, "push"),
     "07-云龙执行结果.md": heading(s, "云龙 APITest") + cloudMarkdown(s, "run"),
+    "测试方案.md": testPlan(s),
   };
 }
