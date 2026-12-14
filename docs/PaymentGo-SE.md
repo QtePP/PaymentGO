@@ -106,7 +106,7 @@ PaymentGo 对外只有一个负责交付的助理。专家具有独立的工作�
 
 | 关心的问题 | 工程选择 | 需要验证 |
 | --- | --- | --- |
-| 桌面容器 | 首期复用已有 Windows 原生多标签工作台。宿主管理视图、焦点与输入交接。 | 应用崩溃、WebView 重建、窗口焦点、公司终端策略和离线安装。 |
+| 桌面容器 | 按 [Windows 前端适配指南](Windows前端适配.md) 首先验证 C# WinForms + WebView2。工作台常驻，门户按标签独立承载。 | 应用崩溃、WebView 重建、窗口焦点、公司终端策略和离线安装。 |
 | 现有演练版 | Go 启动专用 Edge 应用窗口，指定独立用户目录。本地服务提供静态页面和运行控制。 | 演练程序不能证明已有原生宿主支持同页接管。 |
 | 官方 Web | 保留原生会话、工具卡和插件管理入口。自研页面只消费明确支持的接口。 | 界面扩展依赖原生宿主时保留该视图，逐项记录降级。 |
 | 运行时 | 本机和服务器分别持有 profile、插件清单、工作目录和进程生命周期。 | 逐个验证 Host 插件、客户端扩展、原生依赖和协议版本。 |
@@ -115,7 +115,7 @@ PaymentGo 对外只有一个负责交付的助理。专家具有独立的工作�
 
 把用户观察到的 4 GB 和 16 GB 当作待复现实验。分别记录 V8 堆统计、进程 RSS、Windows 私有提交量、总提交上限和崩溃日志。不同指标不能相互替代，一次启动成功无法排除内存限制。
 
-用同一 Windows 镜像、同一 DSH 与任务回放，对照官方桌面、现有原生宿主、必要时才验证的 WebView2 备选。每组冷启动 5 次，分别开 1、8、20 个标签，持续 60 分钟。记录首个可操作时刻、输入延迟、进程树峰值、空闲回落和重启恢复率。
+用同一 Windows 镜像、同一 DSH 与任务回放，对照 WinForms + WebView2 和可用的既有宿主。需要验证 Electron 时，保持页面与负载一致。每组冷启动 5 次，分别开 1、8、20 个标签，持续 60 分钟。记录首个可操作时刻、输入延迟、进程树峰值、空闲回落和重启恢复率。
 
 技术依据 [WebView2 进程模型](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/process-model) [Windows 发行选项](https://v2.tauri.app/distribute/windows-installer/) [运行时分发](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/distribution)
 

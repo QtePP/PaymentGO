@@ -1,8 +1,10 @@
 # PaymentGo Windows 技术选型与落地差距
 
+> 本文保留早期演练包的评审记录。新客户端以 [Windows 前端适配指南](Windows前端适配.md) 为准，优先验证 WinForms + WebView2，旧宿主仅作为同机对照。
+
 评审时间为 2026 年 12 月 14 日。基线是此轮评审前的 PaymentGo-Review 演练包，程序版本标记为 PaymentGo-Review/2，安装器显示版本为 0.1.0。源文件位置以当次发行包 Source 目录为准。后续增加的协同演练不改变对生产接入的判定。
 
-## 已确认的首期决策
+## 早期试点决策
 
 首期复用另一台 Windows 机上的原生多标签工作台和私有 Node Host。用户与 Agent 必须操作同一可见标签，并可随时交还控制。正式目标为 PaymentGo 固定并携带 Node、DSH 与已验证插件，不修改系统 PATH，不覆盖系统已有运行时。先在明确获准的测试环境用免安装程序验证，正式发布走企业签名、软件中心及受控升级回滚。此为工程计划，公司正式策略需单独确认。
 
@@ -48,7 +50,7 @@ P0 表示使用真实企业数据或面向多人试点前的关键依赖。P1 �
 
 微软说明强制设置的 [Edge 用户数据目录策略](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/userdatadir) 可以覆盖启动参数。现有启动器检查两处常见注册表策略位置，不能替代现场隔离验收。Go 的 [os.Rename 文档](https://pkg.go.dev/os#Rename) 也明确说明非 Unix 平台的替换语义。
 
-## 已有宿主验证失败后才考虑的备选
+## 早期试点的备选方案
 
 | 现场要求 | 建议选择 | 第一轮验证 |
 | --- | --- | --- |
