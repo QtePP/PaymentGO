@@ -297,9 +297,14 @@ async function submit(answer) {
 }
 document.addEventListener("click", async (e) => {
   const b = e.target.closest("[data-do]");
-  if (!b || submitting) return;
+  if (!b) return;
+  if (submitting && b.dataset.do !== "wm-stop") return;
   const [act, arg] = b.dataset.do.split(":");
   try {
+    if (act.startsWith("wm-")) {
+      await wmAction(act, arg);
+      return;
+    }
     if (trackingAction(act, arg) || designAction(act, arg)) return;
     switch (act) {
       case "nav":
@@ -428,6 +433,8 @@ document.addEventListener("click", async (e) => {
           age = 4;
           proposal = false;
           closePanel();
+          if (!wmNative) wmState = memoryState(true);
+          wmTab = "today";
           go("home");
           save();
         }
@@ -496,10 +503,11 @@ if (live) {
       install(local.events);
       if (Object.hasOwn(trackExamples, local.sampleKey)) sampleKey = local.sampleKey;
       if (Object.hasOwn(roles, local.who) && !params.has("role")) who = local.who;
-      if (Object.hasOwn(nav, local.page)) page = local.page;
+      if (!wmNative && Object.hasOwn(nav, local.page)) page = local.page;
     } catch (err) {
       loadError = "演练记录无法回放，暂时禁止写入。请重置当前演练。";
     }
   }
 }
 render();
+wmInit();

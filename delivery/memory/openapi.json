@@ -1,0 +1,1511 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "PaymentGo 工作记忆本机接口",
+    "version": "1.0.0",
+    "description": "单用户演练。只允许由本机 UI 发起调用。来源与身份字段是模拟值，企业环境由已鉴权的宿主或员工助手适配器赋值。没有远程启动麦克风或抓取会话的接口。"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:48639"
+    }
+  ],
+  "security": [
+    {
+      "localWindow": []
+    }
+  ],
+  "paths": {
+    "/v1/state": {
+      "get": {
+        "summary": "读取本机演练快照",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "已处理",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/State"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 字段错误，403 来源或角色不符，409 版本、步骤或录音序号不符，413 请求过大，415 格式不符，507 写盘失败或空间不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/events": {
+      "post": {
+        "summary": "接收一条明确选择的结构化事实",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "已处理",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 字段错误，403 来源或角色不符，409 版本、步骤或录音序号不符，413 请求过大，415 格式不符，507 写盘失败或空间不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "description": "requestId 相同且内容一致时返回 duplicate。新操作须携带当前 revision。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "requestId",
+                      "revision",
+                      "actor",
+                      "op",
+                      "source",
+                      "eventId",
+                      "market",
+                      "thresholdMs",
+                      "consent"
+                    ],
+                    "properties": {
+                      "requestId": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+                      },
+                      "revision": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "actor": {
+                        "const": "owner"
+                      },
+                      "op": {
+                        "const": "proposal"
+                      },
+                      "source": {
+                        "const": "minutes"
+                      },
+                      "eventId": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+                      },
+                      "market": {
+                        "const": "CN"
+                      },
+                      "thresholdMs": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 60000
+                      },
+                      "consent": {
+                        "const": true
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "requestId",
+                      "revision",
+                      "actor",
+                      "op",
+                      "source",
+                      "eventId",
+                      "market",
+                      "thresholdMs",
+                      "consent"
+                    ],
+                    "properties": {
+                      "requestId": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+                      },
+                      "revision": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "actor": {
+                        "const": "assistant"
+                      },
+                      "op": {
+                        "const": "delay"
+                      },
+                      "source": {
+                        "const": "assistant"
+                      },
+                      "eventId": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+                      },
+                      "market": {
+                        "const": "CN"
+                      },
+                      "thresholdMs": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 60000
+                      },
+                      "consent": {
+                        "const": true
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/decisions": {
+      "post": {
+        "summary": "确认体验与核对 PRD 快照",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "已处理",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 字段错误，403 来源或角色不符，409 版本、步骤或录音序号不符，413 请求过大，415 格式不符，507 写盘失败或空间不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "description": "requestId 相同且内容一致时返回 duplicate。新操作须携带当前 revision。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "requestId",
+                      "revision",
+                      "actor",
+                      "op"
+                    ],
+                    "properties": {
+                      "requestId": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+                      },
+                      "revision": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "actor": {
+                        "const": "pm"
+                      },
+                      "op": {
+                        "const": "confirm"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "requestId",
+                      "revision",
+                      "actor",
+                      "op"
+                    ],
+                    "properties": {
+                      "requestId": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+                      },
+                      "revision": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "actor": {
+                        "const": "pm"
+                      },
+                      "op": {
+                        "const": "keep"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "requestId",
+                      "revision",
+                      "actor",
+                      "op"
+                    ],
+                    "properties": {
+                      "requestId": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+                      },
+                      "revision": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "actor": {
+                        "const": "se"
+                      },
+                      "op": {
+                        "const": "baseline"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "requestId",
+                      "revision",
+                      "actor",
+                      "op"
+                    ],
+                    "properties": {
+                      "requestId": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+                      },
+                      "revision": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "actor": {
+                        "const": "pm"
+                      },
+                      "op": {
+                        "const": "defer"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "requestId",
+                      "revision",
+                      "actor",
+                      "op"
+                    ],
+                    "properties": {
+                      "requestId": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+                      },
+                      "revision": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "actor": {
+                        "const": "pm"
+                      },
+                      "op": {
+                        "const": "dismiss"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sessions": {
+      "post": {
+        "summary": "核对作用域、步骤和暂停或恢复回执",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "已处理",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 字段错误，403 来源或角色不符，409 版本、步骤或录音序号不符，413 请求过大，415 格式不符，507 写盘失败或空间不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "description": "requestId 相同且内容一致时返回 duplicate。新操作须携带当前 revision。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "requestId",
+                      "revision",
+                      "actor",
+                      "op",
+                      "step",
+                      "caseNo"
+                    ],
+                    "properties": {
+                      "requestId": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+                      },
+                      "revision": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "actor": {
+                        "const": "host"
+                      },
+                      "op": {
+                        "const": "ack-pause"
+                      },
+                      "step": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "caseNo": {
+                        "const": "DEMO217_ASYNC_008"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "requestId",
+                      "revision",
+                      "actor",
+                      "op",
+                      "step",
+                      "caseNo"
+                    ],
+                    "properties": {
+                      "requestId": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+                      },
+                      "revision": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "actor": {
+                        "const": "qa"
+                      },
+                      "op": {
+                        "const": "resume"
+                      },
+                      "step": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "caseNo": {
+                        "const": "DEMO217_ASYNC_008"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "requestId",
+                      "revision",
+                      "actor",
+                      "op",
+                      "step",
+                      "caseNo"
+                    ],
+                    "properties": {
+                      "requestId": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+                      },
+                      "revision": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "actor": {
+                        "const": "host"
+                      },
+                      "op": {
+                        "const": "ack-resume"
+                      },
+                      "step": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "caseNo": {
+                        "const": "DEMO217_ASYNC_008"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/commitments": {
+      "post": {
+        "summary": "更新本人承诺",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "已处理",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 字段错误，403 来源或角色不符，409 版本、步骤或录音序号不符，413 请求过大，415 格式不符，507 写盘失败或空间不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "description": "requestId 相同且内容一致时返回 duplicate。新操作须携带当前 revision。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "requestId",
+                      "revision",
+                      "actor",
+                      "op"
+                    ],
+                    "properties": {
+                      "requestId": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+                      },
+                      "revision": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "actor": {
+                        "const": "qa"
+                      },
+                      "op": {
+                        "const": "done"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "requestId",
+                      "revision",
+                      "actor",
+                      "op"
+                    ],
+                    "properties": {
+                      "requestId": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+                      },
+                      "revision": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "actor": {
+                        "const": "qa"
+                      },
+                      "op": {
+                        "const": "reopen"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/privacy": {
+      "post": {
+        "summary": "控制 WeLink 定向事件或清除工作摘要",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "已处理",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 字段错误，403 来源或角色不符，409 版本、步骤或录音序号不符，413 请求过大，415 格式不符，507 写盘失败或空间不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "description": "requestId 相同且内容一致时返回 duplicate。新操作须携带当前 revision。此接口不能开启麦克风。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "requestId",
+                      "revision",
+                      "actor",
+                      "op"
+                    ],
+                    "properties": {
+                      "requestId": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+                      },
+                      "revision": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "actor": {
+                        "const": "owner"
+                      },
+                      "op": {
+                        "const": "enable"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "requestId",
+                      "revision",
+                      "actor",
+                      "op"
+                    ],
+                    "properties": {
+                      "requestId": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+                      },
+                      "revision": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "actor": {
+                        "const": "owner"
+                      },
+                      "op": {
+                        "const": "disable"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "requestId",
+                      "revision",
+                      "actor",
+                      "op"
+                    ],
+                    "properties": {
+                      "requestId": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+                      },
+                      "revision": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "actor": {
+                        "const": "owner"
+                      },
+                      "op": {
+                        "const": "forget"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/audio": {
+      "get": {
+        "summary": "查看本机录音清单与剩余空间",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "已处理",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "recordings",
+                    "freeBytes"
+                  ],
+                  "properties": {
+                    "recordings": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Recording"
+                      }
+                    },
+                    "freeBytes": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 字段错误，403 来源或角色不符，409 版本、步骤或录音序号不符，413 请求过大，415 格式不符，507 写盘失败或空间不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/audio/start": {
+      "post": {
+        "summary": "创建空白本机文件，不能发起设备授权或自行录音",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "已处理",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "name",
+                    "started"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "started": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 字段错误，403 来源或角色不符，409 版本、步骤或录音序号不符，413 请求过大，415 格式不符，507 写盘失败或空间不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "source",
+                  "confirmed"
+                ],
+                "properties": {
+                  "source": {
+                    "type": "string",
+                    "enum": [
+                      "microphone",
+                      "microphone+tab"
+                    ]
+                  },
+                  "confirmed": {
+                    "const": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/audio/{id}/append": {
+      "post": {
+        "summary": "按序追加到同一个 WebM 文件，确认字节数后返回",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Sequence",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "name": "X-Elapsed-Ms",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "已处理",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "seq",
+                    "bytes",
+                    "replayed"
+                  ],
+                  "properties": {
+                    "seq": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "bytes": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "replayed": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 字段错误，403 来源或角色不符，409 版本、步骤或录音序号不符，413 请求过大，415 格式不符，507 写盘失败或空间不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "description": "首序号为 1。单次至多 4 MiB。只允许紧邻上一笔且字节、时间和序号都相同的重传。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary",
+                "maxLength": 4194304
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/audio/{id}/marks": {
+      "post": {
+        "summary": "在当前录音中加入时间索引",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "已处理",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "elapsed",
+                    "kind"
+                  ],
+                  "properties": {
+                    "elapsed": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "kind": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 字段错误，403 来源或角色不符，409 版本、步骤或录音序号不符，413 请求过大，415 格式不符，507 写盘失败或空间不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind"
+                ],
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "bookmark",
+                      "muted",
+                      "unmuted",
+                      "possible-gap"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/audio/{id}/index": {
+      "get": {
+        "summary": "读取当前录音的完整时间索引",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "已处理",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "marks"
+                  ],
+                  "properties": {
+                    "marks": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/TimeMark"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 字段错误，403 来源或角色不符，409 版本、步骤或录音序号不符，413 请求过大，415 格式不符，507 写盘失败或空间不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/audio/{id}/stop": {
+      "post": {
+        "summary": "确认收尾并关闭本次文件",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "已处理",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "state",
+                    "bytes",
+                    "reason"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "state": {
+                      "type": "string",
+                      "enum": [
+                        "closed",
+                        "interrupted",
+                        "empty"
+                      ]
+                    },
+                    "bytes": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 字段错误，403 来源或角色不符，409 版本、步骤或录音序号不符，413 请求过大，415 格式不符，507 写盘失败或空间不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "reason"
+                ],
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "enum": [
+                      "user",
+                      "exit",
+                      "source-ended",
+                      "low-space",
+                      "timeout",
+                      "write-error",
+                      "encoder-error"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/audio/{id}/delete": {
+      "post": {
+        "summary": "移除已关闭的录音与索引，confirmId 需与路径一致",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "已处理",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "deleted"
+                  ],
+                  "properties": {
+                    "deleted": {
+                      "const": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 字段错误，403 来源或角色不符，409 版本、步骤或录音序号不符，413 请求过大，415 格式不符，507 写盘失败或空间不足",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "confirmId"
+                ],
+                "properties": {
+                  "confirmId": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "localWindow": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-PaymentGo",
+        "description": "由本机窗口启动时注入，随服务重启失效。仅隔离浏览器请求，不能代替企业认证。"
+      }
+    },
+    "schemas": {
+      "State": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "revision",
+          "assistant",
+          "phase",
+          "baselineMs",
+          "targetMs",
+          "overseasMs",
+          "session",
+          "step",
+          "prior",
+          "commitment",
+          "timeline",
+          "caseNo",
+          "mode",
+          "externalWrites"
+        ],
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "assistant": {
+            "type": "boolean"
+          },
+          "phase": {
+            "type": "string",
+            "enum": [
+              "empty",
+              "proposed",
+              "kept",
+              "approved",
+              "aligned",
+              "delayReview",
+              "pausePending",
+              "paused",
+              "resumePending"
+            ]
+          },
+          "baselineMs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "targetMs": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "overseasMs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "session": {
+            "type": "string",
+            "enum": [
+              "running",
+              "pausing",
+              "paused",
+              "resuming"
+            ]
+          },
+          "step": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "prior": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "commitment": {
+            "type": "string",
+            "enum": [
+              "none",
+              "open",
+              "done"
+            ]
+          },
+          "timeline": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "time",
+                "source",
+                "thresholdMs"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "time": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "thresholdMs": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "caseNo": {
+            "const": "DEMO217_ASYNC_008"
+          },
+          "mode": {
+            "const": "demo"
+          },
+          "externalWrites": {
+            "const": false
+          }
+        }
+      },
+      "Recording": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "source",
+          "started",
+          "updated",
+          "state",
+          "reason",
+          "bytes",
+          "seq",
+          "elapsed",
+          "marks",
+          "size",
+          "integrity"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "microphone",
+              "microphone+tab"
+            ]
+          },
+          "started": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "updated": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "writing",
+              "closed",
+              "interrupted"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "seq": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "elapsed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "marks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "elapsed",
+                "offsetBytes",
+                "kind"
+              ],
+              "properties": {
+                "elapsed": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "offsetBytes": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "checkpoint",
+                    "bookmark",
+                    "muted",
+                    "unmuted",
+                    "possible-gap"
+                  ]
+                }
+              }
+            }
+          },
+          "size": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "integrity": {
+            "type": "string",
+            "enum": [
+              "indexed",
+              "missing",
+              "short",
+              "unconfirmed-tail"
+            ]
+          }
+        }
+      },
+      "TimeMark": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "elapsed",
+          "offsetBytes",
+          "kind"
+        ],
+        "properties": {
+          "elapsed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "offsetBytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "checkpoint",
+              "bookmark",
+              "muted",
+              "unmuted",
+              "possible-gap"
+            ]
+          }
+        }
+      },
+      "Receipt": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "duplicate",
+          "state"
+        ],
+        "properties": {
+          "duplicate": {
+            "type": "boolean"
+          },
+          "state": {
+            "$ref": "#/components/schemas/State"
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

@@ -6,6 +6,7 @@
 
 | 入口 | 内容 |
 | --- | --- |
+| [工作记忆](delivery/PaymentGo-工作记忆.html) | 离线浏览时间线、决策、承诺、主动发现与隐私。见 [Windows 保存方案](delivery/memory/README.md) 和 [本机接口](delivery/memory/openapi.json) |
 | [负一屏工作台](delivery/PaymentGo-负一屏.html) | 从产品决定到端云并行开发和测试复核 |
 | [端侧打点核验](delivery/PaymentGo-端侧核验.html) | 4 条关联用例、10 组离线样例与 [Harmony Device 接入](delivery/端侧接入.md) |
 | [测试设计](delivery/PaymentGo-测试设计.html) | [测试方案](delivery/样例交付物/测试方案.md)、[53 列用例表](delivery/样例交付物/测试用例.xlsx) 与 [评审脑图](delivery/样例交付物/评审脑图.xmind) 使用同一组用例编号 |

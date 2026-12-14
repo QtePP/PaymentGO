@@ -1,6 +1,7 @@
 /** Explicit checkpoints let reviewers reproduce branches without editing the state. */
 import { make, apply, needs, initial } from "./model.mjs";
 export const scenes = {
+  memory: ["工作记忆", "模拟需求变更、承诺、延期与定向暂停。", "pm", "memory"],
   tracking: ["端侧打点核验", "逐实例对比漏重相抵、批次展开和证据不足。", "qa", "tracking"],
   cases: ["用例设计与三件套", "按四个分支查看测试点、风险和双语表头。", "qa", "cases"],
   archive: ["SDD 归档缺项", "平台基线已确认，DBOX 的 spec 仍缺回读。", "se", "sources"],
@@ -31,7 +32,7 @@ export function fixture(id) {
     s = apply(s, cmd, at);
     seq.push({ cmd, at });
   }
-  if (id === "intro") return seq;
+  if (id === "intro" || id === "memory") return seq;
   add("resolve", "accept", "缩短旧路况的可见时间，保留刷新入口。");
   if (id === "sync") return seq;
   add("sync", "updated");

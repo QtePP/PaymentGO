@@ -59,7 +59,11 @@ const scripts = [
   "scenes.mjs",
   "adapters.mjs",
   "cases.mjs",
+  "memory/core.mjs",
+  "memory/recording.mjs",
   "ui/shell.js",
+  "memory/audio-ui.js",
+  "memory/workspace.js",
   "ui/extras.js",
   "ui/qa.js",
   "ui/tracking.js",
@@ -77,7 +81,14 @@ const scripts = [
 const html = read("ui/base.html")
   .replace(
     "/*STYLE*/",
-    () => read("ui/style.css") + "\n" + read("ui/design.css") + "\n" + read("ui/tracking.css"),
+    () =>
+      read("ui/style.css") +
+      "\n" +
+      read("ui/design.css") +
+      "\n" +
+      read("ui/tracking.css") +
+      "\n" +
+      read("memory/workspace.css"),
   )
   .replace(
     "/*SCRIPT*/",
@@ -93,6 +104,10 @@ const html = read("ui/base.html")
   );
 mkdirSync(dest, { recursive: true });
 writeFileSync(join(dest, "PaymentGo-负一屏.html"), html);
+writeFileSync(
+  join(dest, "PaymentGo-工作记忆.html"),
+  html.replace('<html lang="zh-CN">', '<html lang="zh-CN" data-scene="memory">'),
+);
 writeFileSync(
   join(dest, "PaymentGo-云龙APITest.html"),
   html.replace('<html lang="zh-CN">', '<html lang="zh-CN" data-scene="clone">'),

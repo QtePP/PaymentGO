@@ -236,6 +236,7 @@ const act = async (p, k, value = "") => {
         "mine",
         "log",
         "helper",
+        "memory",
         "prd",
         "se",
         "stories",

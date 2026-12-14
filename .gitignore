@@ -26,6 +26,10 @@ __pycache__/
 *.p12
 *.pfx
 *.key
+*.webm
+*.wav
+*.ogg
+*.m4a
 *.sqlite
 *.sqlite-*
 *.db

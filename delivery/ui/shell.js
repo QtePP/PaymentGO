@@ -22,6 +22,7 @@ const nav = {
   mine: ["我的待办", "Inbox"],
   log: ["决策与记录", "History"],
   helper: ["协作助手", "Workflow"],
+  memory: ["工作记忆", "BookOpen"],
   prd: ["PRD 需求", "FileText"],
   se: ["SE 方案", "Layers"],
   stories: ["Story 看板", "PanelsTopLeft"],
@@ -83,8 +84,8 @@ function render() {
  <aside class="${mobileNav ? "reveal" : ""}">
  <div class="brand">${brand}</div>
  <nav aria-label="工作台">
- <div class="workspace">${icon("FolderOpen", 17)} 鸿蒙负一屏</div>${menu(slice(0, 4))}
- <span class="label">交付物</span>${menu(slice(4))}
+ <div class="workspace">${icon("FolderOpen", 17)} 鸿蒙负一屏</div>${menu(slice(0, 5))}
+ <span class="label">交付物</span>${menu(slice(5))}
  <span class="label">模拟角色</span>
  <div class="members">${Object.keys(roles)
    .map((r) =>
@@ -103,17 +104,22 @@ function render() {
  </aside>
  <div class="canvas">
  <header>${mini("展开导航", "nav", "Menu")}<span class="crumb"><span>终端云服务</span>${icon("ChevronRight", 14)}<span>鸿蒙负一屏</span>${icon("ChevronRight", 14)}</span><b>${nav[page][0]}</b>
- <div class="spacer"></div>${btn(live ? (online ? "多人演练" : "同步中") : "离线演练", "help", "dim", "Monitor")}
+ <div class="spacer"></div>${wmNative ? wmTop() : btn(live ? (online ? "多人演练" : "同步中") : "离线演练", "help", "dim", "Monitor")}
  ${btn(person(who) + roleName(who) + icon("ChevronDown", 14), "roles", "user", "", 'aria-label="切换模拟角色"')}</header>
  <main>
  ${loadError ? `<div class="notice red">${safe(loadError)}${live ? "" : btn("重置", "reset", "plain")}</div>` : ""}
- <div class="headline"><div><div class="idline">WiseDevOps<span></span>${ticket}</div>
+ ${
+   page === "memory"
+     ? wmHeader()
+     : `<div class="headline"><div><div class="idline">WiseDevOps<span></span>${ticket}</div>
  <h1>${page === "tracking" ? "端侧打点核验" : "通勤路况卡片"} ${flag()}</h1></div>
- <div class="toolbar">${btn("导出交付物", "export", "outline", "Download")}${btn("WeLink 预览", "card", "outline", "MessageCircle")}</div></div>
- ${{ home: homeView, mine: mineView, prd: prdView, se: seView, helper: helperView, stories: storyView, qa: qaView, tracking: trackingView, cases: designView, log: logView, sources: sourceView }[page]()}
- <footer>演练数据 · 不连接公司平台或设备${storageOK || live ? "" : " · 当前页无法存储，刷新会丢失本次演练"}</footer>
+ <div class="toolbar">${btn("导出交付物", "export", "outline", "Download")}${btn("WeLink 预览", "card", "outline", "MessageCircle")}</div></div>`
+ }
+ ${{ memory: memoryViewHtml, home: homeView, mine: mineView, prd: prdView, se: seView, helper: helperView, stories: storyView, qa: qaView, tracking: trackingView, cases: designView, log: logView, sources: sourceView }[page]()}
+ <footer>${wmNative ? "本机版 · 已授权音频仅写入本机，企业连接使用演练数据" : "演练数据 · 不连接公司平台或设备"}${storageOK || live ? "" : " · 当前页无法存储，刷新会丢失本次演练"}</footer>
  </main></div>`;
   document.title = `${nav[page][0]} · ${roleName(who)} · PaymentGo`;
+  wmPaintBar();
 }
 function go(to) {
   page = to;
