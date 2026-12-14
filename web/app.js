@@ -5,7 +5,8 @@ window.mountPaymentGo = () => {
     openImporter = location.hash === "#browser-import";
   const desk = window.paymentDesk,
     work = $("paymentgo-workbench"),
-    extra = $("extra");
+    extra = $("extra"),
+    prototype = $("super-prototype");
   const icon = (name) => `<i data-lucide="${name}" aria-hidden="true"></i>`;
   const esc = (x) =>
     String(x ?? "")
@@ -31,10 +32,11 @@ window.mountPaymentGo = () => {
   ];
   const file = location.protocol === "file:",
     observing = (location.hash === "#observe" && !file) || window.memberUI.viewOnly;
-  const localPages = ["super", "tools", "lab", "team", "library", "brain", "decisions"];
+  const localPages = ["super", "prototype", "tools", "lab", "team", "library", "brain", "decisions"];
   const palette = $("palette"),
     question = $("question");
   let route = observing ? "lab" : nav.find((n) => location.hash === "#" + n[0])?.[0] || "super",
+    prototypeChat,
     toolPreview,
     toastID;
   window.pgNotify = (text) => {
@@ -47,6 +49,7 @@ window.mountPaymentGo = () => {
   const button = (op, title, ico, style = "", off = false) =>
     `<button class="${style}" data-act="${op}" ${off ? "disabled" : ""}>${ico ? icon(ico) : ""}${title}</button>`;
   const goTo = (id, title, ico, style = "") => button("go:" + id, title, ico, style);
+  const prototypeEntry = goTo("prototype", "交互原型", "panels-top-left", "prototype-link");
   const strip =
     () => `<div class="identity"><svg width="29" height="29" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#174bb9"/><path d="M7 25V7h11a7 7 0 0 1 0 14h-3v-5h3a2 2 0 1 0 0-4h-6v13Z" fill="white"/><path d="M15 23h8l-3 3h-5z" fill="#8ddcdf"/></svg>PaymentGo</div>
  ${observing ? '<p class="secondary">观察窗口</p>' : button("search", "搜索或跳转 <kbd>⌘ K</kbd>", "search", "find").replace("⌘", navigator.platform.includes("Mac") ? "⌘" : "Ctrl")}
@@ -96,17 +99,20 @@ window.mountPaymentGo = () => {
   }
   function header() {
     const labActive = localPages.includes(route),
+      page = route === "prototype" ? "super" : route,
       focus = !labActive && desk.focus(),
       locked = !labActive && desk.modal();
     work.hidden = labActive;
-    extra.hidden = !labActive;
+    if (route !== "prototype" && !prototype.hidden) prototypeChat?.collapse?.();
+    prototype.hidden = route !== "prototype";
+    extra.hidden = !labActive || !prototype.hidden;
     $("shell").classList.toggle("concentrate", focus);
     $("sidebar").inert = $("toolbar").inert = locked;
     document
-      .querySelectorAll("[data-page]")
-      .forEach((el) => el.setAttribute("aria-current", el.dataset.page === route ? "page" : "false"));
+      .querySelectorAll("#sidebar [data-page]")
+      .forEach((el) => el.setAttribute("aria-current", el.dataset.page === page ? "page" : "false"));
     if (route === "issues") boardRun();
-    const label = nav.find((n) => n[0] === route)[2];
+    const label = nav.find((n) => n[0] === page)[2];
     if (!observing && location.hash !== "#" + route) history.replaceState(null, "", "#" + route);
     document.title = label + " · " + area.unit.name + " · PaymentGo";
     const controls =
@@ -133,7 +139,15 @@ window.mountPaymentGo = () => {
     }
     route = id;
     if (id === "super" || id === "brain" || id === "decisions") historyID = 0;
-    if (id === "tools") {
+    if (id === "prototype") {
+      // Keep the conversation outside #extra, which is replaced as run events arrive.
+      prototype.hidden = false;
+      prototypeChat ??= window.PaymentGoPrototype.mount($("prototype-chat"), {
+        variant: "payment",
+        scope: window.memberUI.deskKey,
+        title: "SuperAgent",
+      });
+    } else if (id === "tools") {
       if (!toolPreview) {
         extra.innerHTML = '<div class="pgt-shell"><h1>工具选择</h1><div id="tool-plan"></div></div>';
         toolPreview = window.PaymentGoToolPlan.mount($("tool-plan"), { task: goal.replace(/^\/tools\s*/i, "") });
@@ -151,6 +165,15 @@ window.mountPaymentGo = () => {
     graphics();
     window.scrollTo(0, 0);
   }
+  function prototypeRequest(text) {
+    return /^(?:\/(?:prototype|demo-ui)|(?:`{3,}|~{3,})[ \t]*(?:dsh-)?prototype)(?:\s|$)/i.test(text.trim());
+  }
+  window.openPaymentPrototype = (text) => {
+    if (observing || !prototypeRequest(text)) return false;
+    go("prototype");
+    prototypeChat.open(text.trim());
+    return true;
+  };
   function issue(title, detail, src, started) {
     route = "issues";
     desk.makeIssue(title, detail, src, started);
@@ -163,6 +186,7 @@ window.mountPaymentGo = () => {
     palette.showModal();
     const list = [
       ...nav.map(([id, ico, title]) => ["go:" + id, ico, title, "页面"]),
+      ["go:prototype", "panels-top-left", "交互原型", "SuperAgent · /prototype · /demo-ui"],
       ...desk.issues().map((v) => ["issue:" + v.id, "circle-check", v.title, "PG-" + v.id + "  " + v.ref]),
       ...cases.map(([id, h, t], i) => ["sample:" + i, "book", t, id + " " + h]),
     ];
@@ -193,6 +217,7 @@ window.mountPaymentGo = () => {
     confirmAction(
       "从一条领取记录开始",
       `<p>用 ST-482 验证弱网领券。样例只在本机运行，所有平台、设备、模型和投递均为模拟。请勿输入真实业务数据。</p>
+ ${observing ? "" : "<p>在 SuperAgent 点「交互原型」，或输入 /prototype 支付结果。较长的 HTML 与 DSH 回复请在原型对话里粘贴或导入。</p>"}
  <ol><li>点左下角头像可查看权限和切换成员。在看板点「查看证据」，按 Esc 返回。按 Ctrl / ⌘ + K 搜索任务、页面和案例。</li><li>从 SuperAgent 查看计划，或在运行中心选择场景，逐步执行。进入专家讨论追问，返回核对端、云和埋点三份证据。</li><li>在待确认时保存草稿，或演练回执迟到。通过「转为 Issue」交给同事复核。</li><li>打开会话专家树，查看单次会话。案例回流可演练另一个人怎样复用结论。</li></ol>
  <p class="secondary">${file ? "此文件使用单页模拟。运行桌面版可体验跨窗同步与后台任务。" : "助理、运行中心和专家讨论共享本机服务。成员和运行记录由本机服务维护，其余页面独立演示。"} 手动添加的门户仅在当前页保留，浏览器导入可选择记住入口。</p>`,
       observing ? "" : "去运行中心",
@@ -721,15 +746,18 @@ window.mountPaymentGo = () => {
     info.textContent =
       "验收演练 · " + runKey(r) + " · " + (r.Decisions ? decisions.describe(r) : states[r.State]);
   }
+  // Preserve the existing examples and interactive prototype commands.
   function toolGoal() {
     if (/^\/tools(?:\s|$)/i.test(goal.trim())) return true;
-    if (!goal.trim() || /ST-482|R218|领券|发券/i.test(goal) || Object.values(prompts).includes(goal)) return false;
+    if (!goal.trim() || prototypeRequest(goal) || /ST-482|R218|领券|发券/i.test(goal) || Object.values(prompts).includes(goal)) return false;
     const routing = window.PaymentGoRouting;
     return routing.plan(goal, routing.demoOptions()).steps.length > 0;
   }
   function goalLabels() {
     if (toolGoal()) return ["本地预演　·　不执行操作", "查看工具选择"];
-    return ["ST-482　·　跨业务联合验收样例", "查看计划"];
+    return prototypeRequest(goal)
+      ? ["原型演练　·　仅在本地预览", "预览原型"]
+      : ["ST-482　·　跨业务联合验收样例", "查看计划"];
   }
   function proposal(key) {
     const request = goal.trim();
@@ -737,6 +765,11 @@ window.mountPaymentGo = () => {
       if (toolGoal()) {
         warnGoal = "";
         go("tools");
+        return;
+      }
+      if (window.openPaymentPrototype(request)) {
+        goal = "";
+        warnGoal = "";
         return;
       }
       if (
@@ -783,11 +816,11 @@ window.mountPaymentGo = () => {
     ["receipt", "查找延迟的投递回执", "mail-check"],
   ]
     .map(([k, t, i]) => button("suggest:" + k, t, i))
-    .join("")}</div>
+    .join("")}${prototypeEntry}</div>
   <div class="compare">${goTo("issues", "从看板开始　·　" + desk.pending() + " 件待我处理", "columns-3", "flat")}${r ? button("latest", "回到 " + runKey(r), "undo-2", "flat") : ""}</div></div>`;
     }
     if ((!r || done(r)) && planning) {
-      return `<div class="assistant task">${hint}<div class="line"><small>我的目标　/　ST-482</small>${button("rewrite", "修改目标", "pencil", "flat")}</div>
+      return `<div class="assistant task">${hint}<div class="line"><small>我的目标　/　ST-482</small><div class="actions">${prototypeEntry + button("rewrite", "修改目标", "pencil", "flat")}</div></div>
   <p class="goal-text">${esc(goal)}</p><h1>我会分开核对三份证据</h1>
   <p class="explainer">先读 PRD、SE 和构建记录，再以 R218 为共同编号做以下检查。</p>
   <div class="plan">${Object.values(asks)
@@ -844,7 +877,7 @@ window.mountPaymentGo = () => {
  ${r.Note ? `<p class="notice">报告附注　${esc(r.Note)}</p>` : ""}
  ${state === "paused" && r.Decisions?.Status !== "open" ? `<div class="launch"><input id="note" type="text" maxlength="120" aria-label="报告附注" value="${esc(remark)}" placeholder="给本次报告补充说明">${button("cmd:note", "保存附注", "save", "", !available())}</div>` : ""}
  ${decisions.link(r)}${brain.small(r)}<div class="line decision">${action}${!done(r) ? button("toIssue", "转为 Issue", "plus", "flat") : ""}</div>
- <div class="compare">${goTo("team", "找专家讨论", "messages-square", "flat") + goTo("lab", "查看完整轨迹", "activity", "flat")}</div></div>`;
+ <div class="compare">${prototypeEntry + goTo("team", "找专家讨论", "messages-square", "flat") + goTo("lab", "查看完整轨迹", "activity", "flat")}</div></div>`;
   }
   function consult(r, who) {
     if (!r || !asks[who] || observing) return;
@@ -1293,12 +1326,14 @@ window.mountPaymentGo = () => {
     desk.act("home");
     desk.act("import-browser");
   }
-  if (openImporter && !observing) importEntry();
+  if (location.hash === "#prototype" && !observing) go("prototype");
+  else if (openImporter && !observing) importEntry();
   else go(route, route === desk.current() || observing);
   window.addEventListener("hashchange", () => {
     if (document.querySelector("dialog[open]") || desk.modal()) return;
     if (location.hash === "#browser-import") importEntry();
+    else if (location.hash === "#prototype") go("prototype");
     else if (location.hash === "#tools") go("tools");
-    else if (location.hash === "#super" && route === "tools") go("super");
+    else if (location.hash === "#super" && ["prototype", "tools"].includes(route)) go("super");
   });
 };

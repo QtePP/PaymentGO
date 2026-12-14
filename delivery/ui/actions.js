@@ -150,6 +150,7 @@ function helpPanel() {
     "演练指南",
     `<p>这是终端云服务团队的一条虚构需求。可模拟五个角色，查看产品决策怎样传到端云开发与测试。</p>
  <ol class="guide">
+ <li><b>协作助手</b>　点「试用交互原型」，在对话里操作通勤卡片。草稿和原型只保留在本地，不会改变评审结论。</li>
  <li><b>产品</b>　把断网时间停在 4 分钟。对比两个方案，打开 WeLink 预览，同意 3 分钟。</li>
  <li><b>SE</b>　模拟读取新的 PRD 快照，再确认 180 秒的边界和缺失字段处理。</li>
  <li><b>ArkTS、Java</b>　顺序不限。试着让端侧晚一秒隐藏，云侧提交正常构建。</li>
@@ -418,12 +419,13 @@ document.addEventListener("click", async (e) => {
         if (!live)
           openPanel(
             "从头演练？",
-            "<p>将清空当前标签页的模拟决策、构建与验收记录。已下载的交付物不受影响。</p>",
+            "<p>将清空当前场景的模拟决策、构建与验收记录，以及各模拟角色的本地原型对话。已下载的交付物不受影响。</p>",
             back() + btn("重新开始", "clear", "primary"),
           );
         break;
       case "clear":
         if (!live) {
+          resetHelperPrototypes();
           s = initial();
           events = [];
           loadError = "";
@@ -510,9 +512,11 @@ if (live) {
     }
   }
 }
+if (location.hash === "#prototype" || document.documentElement.dataset.entry === "prototype") page = "helper";
 if (location.hash === "#tools" || (!location.hash && document.documentElement.dataset.entry === "tools")) page = "tools";
 window.addEventListener("hashchange", () => {
-  if (location.hash === "#tools") go("tools");
+  if (location.hash === "#prototype") go("helper");
+  else if (location.hash === "#tools") go("tools");
 });
 render();
 wmInit();

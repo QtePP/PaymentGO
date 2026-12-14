@@ -38,7 +38,7 @@ const live = location.protocol === "http:" && params.has("room");
 const requestedScene = Object.hasOwn(scenes, params.get("scene"))
   ? params.get("scene")
   : document.documentElement.dataset.scene || "intro";
-const cacheKey = "pg-harmony-desk-7-" + requestedScene;
+const cacheKey = "pg-harmony-desk-7-" + requestedScene + (document.documentElement.dataset.entry === "prototype" ? "-prototype" : "");
 let s = initial(),
   who = Object.hasOwn(roles, params.get("role")) ? params.get("role") : scenes[requestedScene][2],
   page = scenes[requestedScene][3],
@@ -92,7 +92,7 @@ function render() {
         ),
       )
       .join("");
-  // Keep the tool preview mounted when shared events refresh the workspace.
+  // Keep the tool preview and prototype mounted when shared events refresh the workspace.
   el("workspace-nav").innerHTML = `
  <button tabindex="-1" data-do="nav" aria-label="收起导航" class="curtain ${mobileNav ? "open" : ""}"></button>
  <aside class="${mobileNav ? "reveal" : ""}">
@@ -131,6 +131,7 @@ function render() {
  <h1>${page === "tracking" ? "端侧打点核验" : "通勤路况卡片"} ${flag()}</h1></div>
  <div class="toolbar">${btn("导出交付物", "export", "outline", "Download")}${btn("WeLink 预览", "card", "outline", "MessageCircle")}</div></div>`
  }`;
+  el("helper-prototype").hidden = page !== "helper";
   renderTools();
   el("workspace-view").innerHTML = {
     tools: () => "",
@@ -144,7 +145,8 @@ function render() {
   wmPaintBar();
 }
 function go(to) {
-  if (location.hash === "#tools" && to !== "tools") {
+  if (page === "helper" && to !== "helper") helperPrototype?.collapse();
+  if ((location.hash === "#prototype" && to !== "helper") || (location.hash === "#tools" && to !== "tools")) {
     history.replaceState(history.state, "", location.href.split("#")[0]);
   }
   page = to;
@@ -204,6 +206,7 @@ function attention() {
          .map((a, i) => jump(a, i ? "outline" : "primary"))
          .join("")
  }
+ ${page === "home" ? btn("试用交互原型", "page:helper", "outline", "CodeXml") : ""}
  ${n.length === 1 ? btn(s.ask ? "查看影响" : "查看关联", "trace:1", "link") : ""}</div></section>`;
 }
 function traceCell(a, key) {

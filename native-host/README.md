@@ -3,7 +3,7 @@
 适用范围为已有 Windows 原生工作台和随包 Node Host。先接已有视图和现有运行时，保留其 UI 框架、进程模型和目录约定。这里是一个无第三方依赖的接口样例与测试，不是另一个 Windows 浏览器壳。开发机只需用已批准的 Node 从本目录运行测试。
 
 ```sh
-node --test acceptance.test.mjs
+node --test acceptance.test.mjs prototype-reply.test.mjs
 ```
 
 ## 按任务推荐工具
@@ -36,6 +36,27 @@ node --test acceptance.test.mjs
 跨进程时必须在原生工作台内同步切断输入，随后通知 Node 与 DSH。此模块的代次和取消信号只能辅助拒收迟到结果。单靠 JavaScript 包装函数无法约束绕开该模块的输入。原生端必须把所有 Agent 操作收敛到同一个派发入口，不能给自动化保留绕行路径。
 
 history() 返回最近 200 个内存事件，供对接调试使用。正式失败现场要接现有宿主的脱敏审计存储，保留动作编号、用户接管时间、最后可确认结果和证据引用。用户可见的完整 URL 留在当前原生窗口，证据采集应遵循公司授权范围。
+
+## 把已完成的 DSH 原型回复送到当前对话
+
+[prototype-reply.mjs](prototype-reply.mjs) 是可选的宿主适配模块。公司现有客户端负责订阅 DSH，交付 HTML 保留离线演示与手动导入。此模块不会主动读取会话、调用模型、发送消息或取得页面控制权。公司 Windows 宿主尚未联调。
+
+在 PaymentGo 的受信视图中，等原型区已挂载并可见后捕获一次接收器。协作助手容器为 `#helper-prototype`，SuperAgent 容器为 `#prototype-chat`。以下示例展示同进程调用，`host` 和 `identity` 沿用上方七项绑定与 `currentView`。
+
+```js
+import { createPrototypeReply } from "./prototype-reply.mjs";
+
+function attachPrototype(host, identity, container, afterSeq) {
+  const receive = window.PaymentGoPrototype.receiver(container);
+  if (!receive) return null;
+  return createPrototypeReply(host, identity, receive, { afterSeq });
+}
+```
+
+1. 第一次绑定用宿主已确认的当前会话末尾序号作为 `afterSeq`，空会话用 `-1`。已有 SDK 收到 `session.event` 时调用 `relay.push(notification.params)`。使用其他事件源时，宿主从受信订阅取得 `sessionId`，传入 `{ sessionId, event }`。只用解码后的持久事件，保留连续的 `seq`、`type`、`data` 和原有 `surfaceOp`。不要传流式分片、历史整页或自行补造序号。
+2. 适配器从 `turn/start` 起跟随完整步骤。只有最后一步的 `assistant/message` 已追加、步骤已结束且 `turn/end` 原因为 `completed` 才处理。仅拼接可见 `text`，排除推理和工具调用。只有含完整、非空的 `prototype` 或 `dsh-prototype` 顶层代码块的回复才交给页面。页面负责解析与预览。
+3. `push` 仅在接收器同步确认时返回 `true`。重复序号忽略，跳号丢弃当前轮。断线重连沿用同一实例，或按会话与身份保存 `relay.cursor()` 后重建，重建后从下一次完整开轮开始。游标只表示已消费的事件，不表示页面已呈现。
+4. 切换身份、会话、窗口、标签或文档时调用 `relay.invalidate()` 并取消原订阅。任一绑定项不符、失去可见前台或查询异常会终止该实例。离开原型页或切换角色后，旧接收器返回 `false`。不把旧回复改投新窗口。跨进程时，宿主须在最后一次投递前再次核对视图及代次，只向捕获的受信接收器传入合格正文，原始事件与推理块留在宿主侧。调用异常由现有订阅方捕获并按本地策略报告，不记录正文。
 
 ## 私有运行时清单
 

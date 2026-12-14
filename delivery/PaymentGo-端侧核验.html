@@ -413,6 +413,14 @@ main {
   max-width: 1480px;
   margin: auto;
 }
+main:has(> #helper-prototype:not([hidden])) > * {
+  max-width: 980px;
+  margin-inline: auto;
+}
+#helper-prototype {
+  margin-bottom: 28px;
+  min-width: 0;
+}
 .headline {
   display: flex;
   align-items: center;
@@ -492,6 +500,11 @@ main {
 .actions {
   margin-top: 19px;
   flex-wrap: wrap;
+}
+@media (pointer: coarse) {
+  .focusbox .actions button {
+    min-height: 44px;
+  }
 }
 .sectitle {
   justify-content: space-between;
@@ -3249,6 +3262,214 @@ button:disabled {
   .pgt-plan .pgt-samples span { flex-basis: 100%; }
   .pgt-plan .pgt-samples button { flex: 1 0 auto; }
 }
+
+/* Shared conversation surface for the delivery and payment workbenches. */
+.pgp {
+  --pg-blue: #174fb9;
+  --pg-ink: #19283e;
+  --pg-secondary: #50647d;
+  --pg-line: #dce4ee;
+  --pg-soft: #f3f6fa;
+  --pg-wash: #edf4ff;
+  width: 100%;
+  max-width: 980px;
+  min-width: 0;
+  margin-inline: auto;
+  color: var(--pg-ink);
+  font: 14px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+  container: pgp / inline-size;
+  overflow-wrap: anywhere;
+}
+.pgp *, .pgp *::before, .pgp *::after { box-sizing: border-box; }
+.pgp [hidden] { display: none !important; }
+.pgp-head, .pgp-heading, .pgp-tools, .pgp-title, .pgp-bar, .pgp-switch, .pgp-controls, .pgp-view,
+.pgp-edit, .pgp-composebar, .pgp-turns, .pgp-speaker, .pgp-attachment {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.pgp-head, .pgp-controls, .pgp-composebar, .pgp-speaker, .pgp-bar { flex-wrap: wrap; }
+.pgp-head { justify-content: space-between; margin-bottom: 12px; }
+.pgp-heading { gap: 8px; font-size: 17px; }
+.pgp-heading svg { width: 20px; height: 20px; color: var(--pg-blue); }
+.pgp-heading span { font-size: 12px; padding: 2px 7px; border-radius: 6px; background: var(--pg-soft); color: var(--pg-secondary); }
+.pgp button, .pgp select, .pgp textarea {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  box-shadow: none;
+}
+.pgp button, .pgp select {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  padding-inline: 10px;
+  min-height: 34px;
+  flex: none;
+  white-space: nowrap;
+  font-size: 13px;
+  border-radius: 8px;
+  transition: color .15s, background-color .15s;
+}
+.pgp button:disabled { opacity: .52; cursor: default; }
+.pgp button:active:not(:disabled) { background: var(--pg-wash); }
+.pgp button:focus-visible, .pgp select:focus-visible, .pgp-editor:focus-visible {
+  outline: 2px solid var(--pg-blue);
+  outline-offset: -2px;
+}
+.pgp svg { flex: none; pointer-events: none; }
+.pgp button:not(:has(span)) { width: 34px; padding-inline: 0; }
+.pgp button[data-pgp=preview], .pgp button[data-pgp=phone] { width: auto; padding-inline: 10px; }
+.pgp [data-pgp=import], .pgp select { border: 1px solid var(--pg-line); }
+.pgp [data-pgp=import] { color: var(--pg-blue); }
+.pgp-turns { margin-bottom: 12px; justify-content: flex-end; color: var(--pg-secondary); }
+.pgp-turns select { width: min(340px, calc(100% - 90px)); text-overflow: ellipsis; background: white; }
+.pgp-user {
+  max-width: min(88%, 720px);
+  width: fit-content;
+  margin: 0 0 14px auto;
+  padding: 10px 15px;
+  border-radius: 15px 15px 4px 15px;
+  background: var(--pg-wash);
+  white-space: pre-wrap;
+  max-height: 110px;
+  overflow: auto;
+}
+.pgp-speaker { margin: 0 0 10px; gap: 4px 12px; font-size: 13px; }
+.pgp-speaker b { color: var(--pg-blue); font-size: 14px; }
+.pgp-speaker span { color: var(--pg-secondary); }
+.pgp-card {
+  background: white;
+  color: var(--pg-ink);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid var(--pg-line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.pgp-bar, .pgp-controls { flex: none; padding: 7px 10px 7px 14px; color: var(--pg-secondary); }
+.pgp-bar { border-bottom: 1px solid var(--pg-line); gap: 8px; }
+.pgp-title { flex: 1 1 150px; gap: 9px; color: var(--pg-ink); }
+.pgp-title svg { color: var(--pg-blue); }
+.pgp-title strong { font-size: 14px; font-weight: 600; }
+.pgp-switch { gap: 2px; background: var(--pg-soft); padding: 3px; border-radius: 10px; }
+.pgp-switch button { min-height: 28px; }
+.pgp-switch [aria-pressed=true] { background: white; color: var(--pg-ink); box-shadow: 0 1px 4px #19253718; font-weight: 500; }
+.pgp-stage { display: flex; align-items: stretch; justify-content: center; min-height: 0; }
+.pgp-stage[data-phone=true] {
+  background-color: #f7f9fd;
+  background-image: radial-gradient(#ccd6e7 .8px, transparent .9px);
+  background-size: 12px 12px;
+}
+.pgp-stage iframe { display: block; border: 0; width: 100%; height: 395px; min-height: 145px; background: white; }
+.pgp-stage[data-phone=true] iframe { width: min(390px, 100%); box-shadow: 0 0 0 1px var(--pg-line); }
+.pgp button[data-pgp=phone][aria-pressed=true] { background: var(--pg-wash); color: var(--pg-blue); }
+.pgp-controls { border-top: 1px solid var(--pg-line); gap: 4px; }
+.pgp-tools { gap: 3px; margin-left: auto; flex-shrink: 0; }
+.pgp button[data-pgp=quote] { color: var(--pg-blue); }
+.pgp textarea.pgp-editor {
+  display: block;
+  background: #f8fafd;
+  width: 100%;
+  height: clamp(245px, 43vh, 410px);
+  border-radius: 0;
+  padding: 14px 18px;
+  resize: vertical;
+  font: 13px/1.65 ui-monospace, "SF Mono", Consolas, monospace;
+  white-space: pre-wrap;
+  tab-size: 2;
+}
+.pgp-attachment {
+  background: var(--pg-wash);
+  color: var(--pg-blue);
+  font-size: 13px;
+  padding-left: 10px;
+  border-radius: 9px;
+}
+.pgp-attachment span { text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+.pgp-attachment button { margin-left: auto; }
+.pgp-compose {
+  margin-top: 16px;
+  padding: 8px 10px 9px;
+  border: 1px solid #cfd8e6;
+  border-radius: 16px;
+  box-shadow: 0 3px 10px #10233e09;
+  background: white;
+}
+.pgp-compose:focus-within { border-color: #769be1; box-shadow: 0 0 0 3px var(--pg-wash); }
+.pgp-compose textarea {
+  display: block;
+  padding: 7px;
+  width: 100%;
+  min-height: 40px;
+  max-height: 150px;
+  resize: vertical;
+  outline: none;
+  field-sizing: content;
+}
+.pgp-compose textarea::placeholder { color: #64748b; }
+.pgp-composebar { color: var(--pg-secondary); margin-top: 5px; }
+.pgp-composebar > button { background: var(--pg-soft); }
+.pgp button[data-pgp=send], .pgp button[data-pgp=apply] { color: white; background: var(--pg-blue); }
+.pgp button[data-pgp=send] { padding-inline: 13px; }
+.pgp-feedback, .pgp-note, .pgp-error { padding: 6px 12px; color: var(--pg-secondary); font-size: 13px; }
+.pgp-note { padding: 0 16px 9px; font-size: 12px; }
+.pgp-error, .pgp-feedback[data-error=true] { color: #ae331d; }
+.pgp .pgp-expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  width: min(1280px, calc(100vw - 32px));
+  height: calc(100dvh - 32px);
+  max-height: none;
+  margin: auto;
+  overflow: auto;
+  box-shadow: 0 20px 65px #0b203334;
+}
+.pgp-expanded::backdrop { background: #09183270; backdrop-filter: blur(3px); }
+.pgp-expanded .pgp-stage, .pgp-expanded textarea.pgp-editor { flex: 1; min-height: 180px; }
+.pgp-expanded .pgp-stage iframe { height: 100% !important; }
+@media (hover:hover) {
+  .pgp button:not(:disabled,[aria-pressed=true]):hover { color: var(--pg-ink); background: #eef2f8; }
+  .pgp [data-pgp=send]:not(:disabled):hover, .pgp [data-pgp=apply]:not(:disabled):hover { background: #103d9b; color: white; }
+}
+@media (pointer:coarse) {
+  .pgp button, .pgp select { min-height: 44px; }
+  .pgp button:not(:has(span)) { min-width: 44px; }
+  .pgp textarea, .pgp textarea.pgp-editor, .pgp select { font-size: 16px; }
+}
+@container pgp (max-width:540px) {
+  .pgp-head { margin-bottom: 10px; }
+  .pgp-bar { gap: 3px; padding: 5px; }
+  .pgp-title { flex-basis: 100px; padding-left: 4px; font-size: 13px; }
+  .pgp-title svg { display: none; }
+  .pgp-title strong { font-size: 13px; }
+  .pgp-user { max-width: 94%; }
+  .pgp-controls { padding: 4px; gap: 1px; }
+  .pgp-view, .pgp-tools, .pgp-edit { gap: 1px; }
+  .pgp button[data-pgp=phone], .pgp button[data-pgp=preview], .pgp button { padding-inline: 7px; }
+  .pgp [data-pgp=quote] span, .pgp [data-pgp=send] span { display: none; }
+  .pgp .pgp-composebar > button svg { display: none; }
+  .pgp-composebar { gap: 3px; }
+}
+@container pgp (max-width:390px) {
+  .pgp button[data-pgp=phone] { display: none; }
+  .pgp .pgp-heading span { display: none; }
+  .pgp .pgp-switch button { padding-inline: 6px; }
+  .pgp button[data-pgp=handoff] span { display: none; }
+  .pgp .pgp-composebar [data-pgp=send] { min-width: 42px; }
+}
+@media (prefers-reduced-motion:reduce) { .pgp button { transition: none; } }
 </style>
 </head>
 <body>
@@ -3258,6 +3479,7 @@ button:disabled {
     <header id="workspace-header"></header>
     <main>
       <div id="workspace-heading"></div>
+      <section id="helper-prototype" aria-label="协作助手对话" hidden></section>
       <section id="tool-plan" aria-label="工具选择" hidden></section>
       <div id="workspace-view"></div>
       <footer id="workspace-footer"></footer>
@@ -3267,6 +3489,1090 @@ button:disabled {
 <dialog id="modal" aria-labelledby="dialogTitle"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <noscript>请在开启 JavaScript 的浏览器中查看演练。</noscript>
+<script>
+/*
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+ */
+/*! @license DOMPurify 3.4.16 | (c) Cure53 and other contributors | Released under the Apache license 2.0 and Mozilla Public License 2.0 | github.com/cure53/DOMPurify/blob/3.4.16/LICENSE */
+(function(e,t){typeof exports==`object`&&typeof module<`u`?module.exports=t():typeof define==`function`&&define.amd?define([],t):(e=typeof globalThis<`u`?globalThis:e||self,e.DOMPurify=t())})(this,function(){"use strict";function e(e,t){this.v=e,this.k=t}function t(e,t){(t==null||t>e.length)&&(t=e.length);for(var n=0,r=Array(t);n<t;n++)r[n]=e[n];return r}function n(e){if(Array.isArray(e))return e}function r(e,t){var n=e==null?null:typeof Symbol<`u`&&e[Symbol.iterator]||e[`@@iterator`];if(n!=null){var r,i,a,o,s=[],c=!0,l=!1;try{if(a=(n=n.call(e)).next,t===0){if(Object(n)!==n)return;c=!1}else for(;!(c=(r=a.call(n)).done)&&(s.push(r.value),s.length!==t);c=!0);}catch(e){l=!0,i=e}finally{try{if(!c&&n.return!=null&&(o=n.return(),Object(o)!==o))return}finally{if(l)throw i}}return s}}function i(){throw TypeError(`Invalid attempt to destructure non-iterable instance.
+In order to be iterable, non-array objects must have a [Symbol.iterator]() method.`)}
+/*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */
+function a(e,t){return n(e)||r(e,t)||o(e,t)||i()}function o(e,n){if(e){if(typeof e==`string`)return t(e,n);var r={}.toString.call(e).slice(8,-1);return r===`Object`&&e.constructor&&(r=e.constructor.name),r===`Map`||r===`Set`?Array.from(e):r===`Arguments`||/^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(r)?t(e,n):void 0}}function s(t){var n,r;function i(n,r){try{var o=t[n](r),s=o.value,c=s instanceof e;Promise.resolve(c?s.v:s).then(function(e){if(c){var r=n===`return`&&s.k?n:`next`;if(!s.k||e.done)return i(r,e);e=t[r](e).value}a(!!o.done,e)},function(e){i(`throw`,e)})}catch(e){a(2,e)}}function a(e,t){e===2?n.reject(t):n.resolve({value:t,done:e}),(n=n.next)?i(n.key,n.arg):r=null}this._invoke=function(e,t){return new Promise(function(a,o){var s={key:e,arg:t,resolve:a,reject:o,next:null};r?r=r.next=s:(n=r=s,i(e,t))})},typeof t.return!=`function`&&(this.return=void 0)}s.prototype[typeof Symbol==`function`&&Symbol.asyncIterator||`@@asyncIterator`]=function(){return this},s.prototype.next=function(e){return this._invoke(`next`,e)},s.prototype.throw=function(e){return this._invoke(`throw`,e)},s.prototype.return=function(e){return this._invoke(`return`,e)};let c=Object.entries,l=Object.setPrototypeOf,u=Object.isFrozen,d=Object.getPrototypeOf,f=Object.getOwnPropertyDescriptor,p=Object.freeze,m=Object.seal,h=Object.create,ee=typeof Reflect<`u`&&Reflect,g=ee.apply,te=ee.construct;p||(p=function(e){return e}),m||(m=function(e){return e}),g||(g=function(e,t){var n=[...arguments].slice(2);return e.apply(t,n)}),te||(te=function(e){return new e(...[...arguments].slice(1))});let _=T(Array.prototype.forEach);Array.prototype.indexOf;let ne=T(Array.prototype.lastIndexOf),re=T(Array.prototype.pop),ie=T(Array.prototype.push);Array.prototype.slice;let ae=T(Array.prototype.splice),v=Array.isArray,oe=T(String.prototype.toLowerCase),se=T(String.prototype.toString),ce=T(String.prototype.match),le=T(String.prototype.replace),ue=T(String.prototype.indexOf),de=T(String.prototype.trim),fe=T(Number.prototype.toString),y=T(Boolean.prototype.toString),b=typeof BigInt>`u`?null:T(BigInt.prototype.toString),pe=typeof Symbol>`u`?null:T(Symbol.prototype.toString),x=T(Object.prototype.hasOwnProperty),S=T(Object.prototype.toString),C=T(RegExp.prototype.test),w=E(TypeError);function T(e){return function(t){t instanceof RegExp&&(t.lastIndex=0);var n=[...arguments].slice(1);return g(e,t,n)}}function E(e){return function(){return te(e,[...arguments])}}function D(e,t){let n=arguments.length>2&&arguments[2]!==void 0?arguments[2]:oe;if(l&&l(e,null),!v(t))return e;let r=t.length;for(;r--;){let i=t[r];if(typeof i==`string`){let e=n(i);e!==i&&(u(t)||(t[r]=e),i=e)}e[i]=!0}return e}function me(e){for(let t=0;t<e.length;t++)x(e,t)||(e[t]=null);return e}function O(e){let t=h(null);for(let r of c(e)){var n=a(r,2);let i=n[0],o=n[1];x(e,i)&&(t[i]=v(o)?me(o):o&&typeof o==`object`&&o.constructor===Object?O(o):o)}return t}function he(e){switch(typeof e){case`string`:return e;case`number`:return fe(e);case`boolean`:return y(e);case`bigint`:return b?b(e):`0`;case`symbol`:return pe?pe(e):`Symbol()`;case`undefined`:return S(e);case`function`:case`object`:{if(e===null)return S(e);let t=e,n=k(t,`toString`);if(typeof n==`function`){let e=n(t);return typeof e==`string`?e:S(e)}return S(e)}default:return S(e)}}function k(e,t){for(;e!==null;){let n=f(e,t);if(n){if(n.get)return T(n.get);if(typeof n.value==`function`)return T(n.value)}e=d(e)}function n(){return null}return n}function ge(e){try{return C(e,``),!0}catch(e){return!1}}let _e=p(/* @__PURE__ */ `a.abbr.acronym.address.area.article.aside.audio.b.bdi.bdo.big.blink.blockquote.body.br.button.canvas.caption.center.cite.code.col.colgroup.content.data.datalist.dd.decorator.del.details.dfn.dialog.dir.div.dl.dt.element.em.fieldset.figcaption.figure.font.footer.form.h1.h2.h3.h4.h5.h6.head.header.hgroup.hr.html.i.img.input.ins.kbd.label.legend.li.main.map.mark.marquee.menu.menuitem.meter.nav.nobr.ol.optgroup.option.output.p.picture.pre.progress.q.rp.rt.ruby.s.samp.search.section.select.shadow.slot.small.source.spacer.span.strike.strong.style.sub.summary.sup.table.tbody.td.template.textarea.tfoot.th.thead.time.tr.track.tt.u.ul.var.video.wbr`.split(`.`)),ve=p(/* @__PURE__ */ `svg.a.altglyph.altglyphdef.altglyphitem.animatecolor.animatemotion.animatetransform.circle.clippath.defs.desc.ellipse.enterkeyhint.exportparts.filter.font.g.glyph.glyphref.hkern.image.inputmode.line.lineargradient.marker.mask.metadata.mpath.part.path.pattern.polygon.polyline.radialgradient.rect.stop.style.switch.symbol.text.textpath.title.tref.tspan.view.vkern`.split(`.`)),ye=p([`feBlend`,`feColorMatrix`,`feComponentTransfer`,`feComposite`,`feConvolveMatrix`,`feDiffuseLighting`,`feDisplacementMap`,`feDistantLight`,`feDropShadow`,`feFlood`,`feFuncA`,`feFuncB`,`feFuncG`,`feFuncR`,`feGaussianBlur`,`feImage`,`feMerge`,`feMergeNode`,`feMorphology`,`feOffset`,`fePointLight`,`feSpecularLighting`,`feSpotLight`,`feTile`,`feTurbulence`]),be=p([`animate`,`color-profile`,`cursor`,`discard`,`font-face`,`font-face-format`,`font-face-name`,`font-face-src`,`font-face-uri`,`foreignobject`,`hatch`,`hatchpath`,`mesh`,`meshgradient`,`meshpatch`,`meshrow`,`missing-glyph`,`script`,`set`,`solidcolor`,`unknown`,`use`]),xe=p(/* @__PURE__ */ `math.menclose.merror.mfenced.mfrac.mglyph.mi.mlabeledtr.mmultiscripts.mn.mo.mover.mpadded.mphantom.mroot.mrow.ms.mspace.msqrt.mstyle.msub.msup.msubsup.mtable.mtd.mtext.mtr.munder.munderover.mprescripts`.split(`.`)),Se=p([`maction`,`maligngroup`,`malignmark`,`mlongdiv`,`mscarries`,`mscarry`,`msgroup`,`mstack`,`msline`,`msrow`,`semantics`,`annotation`,`annotation-xml`,`mprescripts`,`none`]),Ce=p([`#text`]),we=p(/* @__PURE__ */ `accept.action.align.alt.autocapitalize.autocomplete.autopictureinpicture.autoplay.background.bgcolor.border.capture.cellpadding.cellspacing.checked.cite.class.clear.color.cols.colspan.command.commandfor.controls.controlslist.coords.crossorigin.datetime.decoding.default.dir.disabled.disablepictureinpicture.disableremoteplayback.download.draggable.enctype.enterkeyhint.exportparts.face.for.headers.height.hidden.high.href.hreflang.id.inert.inputmode.integrity.ismap.kind.label.lang.list.loading.loop.low.max.maxlength.media.method.min.minlength.multiple.muted.name.nonce.noshade.novalidate.nowrap.open.optimum.part.pattern.placeholder.playsinline.popover.popovertarget.popovertargetaction.poster.preload.pubdate.radiogroup.readonly.rel.required.rev.reversed.role.rows.rowspan.spellcheck.scope.selected.shape.size.sizes.slot.span.srclang.start.src.srcset.step.style.summary.tabindex.title.translate.type.usemap.valign.value.width.wrap.xmlns`.split(`.`)),Te=p(/* @__PURE__ */ `accent-height.accumulate.additive.alignment-baseline.amplitude.ascent.attributename.attributetype.azimuth.basefrequency.baseline-shift.begin.bias.by.class.clip.clippathunits.clip-path.clip-rule.color.color-interpolation.color-interpolation-filters.color-profile.color-rendering.cx.cy.d.dx.dy.diffuseconstant.direction.display.divisor.dominant-baseline.dur.edgemode.elevation.end.exponent.fill.fill-opacity.fill-rule.filter.filterunits.flood-color.flood-opacity.font-family.font-size.font-size-adjust.font-stretch.font-style.font-variant.font-weight.fx.fy.g1.g2.glyph-name.glyphref.gradientunits.gradienttransform.height.href.id.image-rendering.in.in2.intercept.k.k1.k2.k3.k4.kerning.keypoints.keysplines.keytimes.lang.lengthadjust.letter-spacing.kernelmatrix.kernelunitlength.lighting-color.local.marker-end.marker-mid.marker-start.markerheight.markerunits.markerwidth.maskcontentunits.maskunits.max.mask.mask-type.media.method.mode.min.name.numoctaves.offset.operator.opacity.order.orient.orientation.origin.overflow.paint-order.path.pathlength.patterncontentunits.patterntransform.patternunits.pointer-events.points.preservealpha.preserveaspectratio.primitiveunits.r.rx.ry.radius.refx.refy.repeatcount.repeatdur.restart.result.rotate.scale.seed.shape-rendering.slope.specularconstant.specularexponent.spreadmethod.startoffset.stddeviation.stitchtiles.stop-color.stop-opacity.stroke-dasharray.stroke-dashoffset.stroke-linecap.stroke-linejoin.stroke-miterlimit.stroke-opacity.stroke.stroke-width.style.surfacescale.systemlanguage.tabindex.tablevalues.targetx.targety.transform.transform-origin.text-anchor.text-decoration.text-orientation.text-rendering.textlength.type.u1.u2.unicode.values.vector-effect.viewbox.visibility.version.vert-adv-y.vert-origin-x.vert-origin-y.width.word-spacing.wrap.writing-mode.xchannelselector.ychannelselector.x.x1.x2.xmlns.y.y1.y2.z.zoomandpan`.split(`.`)),Ee=p(/* @__PURE__ */ `accent.accentunder.align.bevelled.close.columnalign.columnlines.columnspacing.columnspan.denomalign.depth.dir.display.displaystyle.encoding.fence.frame.height.href.id.largeop.length.linethickness.lquote.lspace.mathbackground.mathcolor.mathsize.mathvariant.maxsize.minsize.movablelimits.notation.numalign.open.rowalign.rowlines.rowspacing.rowspan.rspace.rquote.scriptlevel.scriptminsize.scriptsizemultiplier.selection.separator.separators.stretchy.subscriptshift.supscriptshift.symmetric.voffset.width.xmlns`.split(`.`)),De=p([`xlink:href`,`xml:id`,`xlink:title`,`xml:space`,`xmlns:xlink`]),Oe=m(/{{[\w\W]*|^[\w\W]*}}/g),ke=m(/<%[\w\W]*|^[\w\W]*%>/g),Ae=m(/\${[\w\W]*/g),je=m(/^data-[\-\w.\u00B7-\uFFFF]+$/),Me=m(/^aria-[\-\w]+$/),Ne=m(/^(?:(?:(?:f|ht)tps?|mailto|tel|callto|sms|cid|xmpp|matrix):|[^a-z]|[a-z+.\-]+(?:[^a-z+.\-:]|$))/i),Pe=m(/^(?:\w+script|data):/i),Fe=m(/[\u0000-\u0020\u00A0\u1680\u180E\u2000-\u2029\u205F\u3000]/g),Ie=m(/^html$/i),Le=m(/^[a-z][.\w]*(-[.\w]+)+$/i),Re=m(/<[/\w!]/g),ze=m(/<[/\w]/g),Be=m(/<\/no(script|embed|frames)/i),Ve=m(/\/>/i),A={element:1,attribute:2,text:3,cdataSection:4,entityReference:5,entityNode:6,processingInstruction:7,comment:8,document:9,documentType:10,documentFragment:11,notation:12},j=[`style`,`script`,`xmp`,`iframe`,`noembed`,`noframes`,`plaintext`,`noscript`],He=p(D({},j)),Ue=function(){let e={};return _(j,t=>{e[t]=m(RegExp(`</`+t+`(?=[\\t\\n\\f\\r />])`,`i`))}),p(e)}(),We=function(){return typeof window>`u`?null:window},Ge=function(e,t){if(typeof e!=`object`||typeof e.createPolicy!=`function`)return null;let n=null,r=`data-tt-policy-suffix`;t&&t.hasAttribute(r)&&(n=t.getAttribute(r));let i=`dompurify`+(n?`#`+n:``);try{return e.createPolicy(i,{createHTML(e){return e},createScriptURL(e){return e}})}catch(e){return console.warn(`TrustedTypes policy `+i+` could not be created.`),null}},Ke=function(){return{afterSanitizeAttributes:[],afterSanitizeElements:[],afterSanitizeShadowDOM:[],beforeSanitizeAttributes:[],beforeSanitizeElements:[],beforeSanitizeShadowDOM:[],uponSanitizeAttribute:[],uponSanitizeElement:[],uponSanitizeShadowNode:[]}},M=function(e,t,n,r){return x(e,t)&&v(e[t])?D(r.base?O(r.base):{},e[t],r.transform):n},qe=function(e,t,n){let r=x(e,t)?e[t]:void 0;return r&&typeof r==`object`?O(r):n()};function Je(){let e=arguments.length>0&&arguments[0]!==void 0?arguments[0]:We(),t=e=>Je(e);if(t.version=`3.4.16`,t.removed=[],!e||!e.document||e.document.nodeType!==A.document||!e.Element)return t.isSupported=!1,t;let n=e.document,r=n,i=r.currentScript;e.DocumentFragment;let a=e.HTMLTemplateElement,o=e.Node,s=e.Element,l=e.NodeFilter;e.NamedNodeMap===void 0&&(e.NamedNodeMap||e.MozNamedAttrMap),e.HTMLFormElement;let u=e.DOMParser,d=e.trustedTypes,f=s.prototype,ee=k(f,`cloneNode`),g=k(f,`remove`),te=k(f,`removeAttributeNode`),fe=k(f,`nextSibling`),y=k(f,`childNodes`),b=k(f,`parentNode`),pe=k(f,`shadowRoot`),S=k(f,`attributes`),T=o&&o.prototype?k(o.prototype,`nodeType`):null,E=o&&o.prototype?k(o.prototype,`nodeName`):null,me=o&&o.prototype?k(o.prototype,`ownerDocument`):null,j=function(e){return T?T(e):e.nodeType},Ye=function(e){return E?E(e):e.nodeName};if(typeof a==`function`){let e=n.createElement(`template`);e.content&&e.content.ownerDocument&&(n=e.content.ownerDocument)}let N,P=``,Xe,Ze=!1,Qe=0,$e=function(){if(Qe>0)throw w(`A configured TRUSTED_TYPES_POLICY callback (createHTML or createScriptURL) must not call DOMPurify.sanitize, as that causes infinite recursion. Do not pass a policy whose callbacks wrap DOMPurify as TRUSTED_TYPES_POLICY; see the "DOMPurify and Trusted Types" section of the README.`)},F=function(e){$e(),Qe++;try{return N.createHTML(e)}finally{Qe--}},et=function(e){$e(),Qe++;try{return N.createScriptURL(e)}finally{Qe--}},tt=function(){return Ze||(Xe=Ge(d,i),Ze=!0),Xe},nt=n,rt=nt.implementation,it=nt.createNodeIterator,at=nt.createDocumentFragment,ot=nt.getElementsByTagName,st=r.importNode,I=Ke();t.isSupported=typeof c==`function`&&typeof b==`function`&&rt&&rt.createHTMLDocument!==void 0;let ct=Oe,lt=ke,ut=Ae,dt=je,ft=Me,pt=Pe,mt=Fe,ht=Le,gt=Ne,L=null,_t=D({},[..._e,...ve,...ye,...xe,...Ce]),R=null,vt=D({},[...we,...Te,...Ee,...De]),z=Object.seal(h(null,{tagNameCheck:{writable:!0,configurable:!1,enumerable:!0,value:null},attributeNameCheck:{writable:!0,configurable:!1,enumerable:!0,value:null},allowCustomizedBuiltInElements:{writable:!0,configurable:!1,enumerable:!0,value:!1}})),yt=null,bt=null,B=Object.seal(h(null,{tagCheck:{writable:!0,configurable:!1,enumerable:!0,value:null},attributeCheck:{writable:!0,configurable:!1,enumerable:!0,value:null}})),xt=!0,St=!0,Ct=!1,wt=!0,V=!1,H=!0,U=!1,Tt=!1,Et=null,Dt=null,Ot=!1,W=!1,kt=!1,At=!1,jt=!0,Mt=!1,Nt=`user-content-`,Pt=!0,Ft=!1,G={},K=null,It=D({},/* @__PURE__ */ `annotation-xml.audio.colgroup.desc.foreignobject.head.iframe.math.mi.mn.mo.ms.mtext.noembed.noframes.noscript.plaintext.script.selectedcontent.style.svg.template.thead.title.video.xmp`.split(`.`)),Lt=null,Rt=D({},[`audio`,`video`,`img`,`source`,`image`,`track`]),zt=null,Bt=D({},[`alt`,`class`,`for`,`id`,`label`,`name`,`pattern`,`placeholder`,`role`,`summary`,`title`,`value`,`style`,`xmlns`]),Vt=`http://www.w3.org/1998/Math/MathML`,Ht=`http://www.w3.org/2000/svg`,q=`http://www.w3.org/1999/xhtml`,J=q,Ut=!1,Wt=null,Gt=D({},[Vt,Ht,q],se),Kt=p([`mi`,`mo`,`mn`,`ms`,`mtext`]),qt=D({},Kt),Jt=p([`annotation-xml`]),Yt=D({},Jt),Xt=D({},[`title`,`style`,`font`,`a`,`script`]),Zt=null,Qt=[`application/xhtml+xml`,`text/html`],Y=null,$t=null,en=n.createElement(`form`),tn=function(e){return e instanceof RegExp||e instanceof Function},nn=function(){let e=arguments.length>0&&arguments[0]!==void 0?arguments[0]:{};if($t&&$t===e)return;(!e||typeof e!=`object`)&&(e={}),e=O(e),Zt=Qt.indexOf(e.PARSER_MEDIA_TYPE)===-1?`text/html`:e.PARSER_MEDIA_TYPE,Y=Zt===`application/xhtml+xml`?se:oe,L=M(e,`ALLOWED_TAGS`,_t,{transform:Y}),R=M(e,`ALLOWED_ATTR`,vt,{transform:Y}),Wt=M(e,`ALLOWED_NAMESPACES`,Gt,{transform:se}),zt=M(e,`ADD_URI_SAFE_ATTR`,Bt,{transform:Y,base:Bt}),Lt=M(e,`ADD_DATA_URI_TAGS`,Rt,{transform:Y,base:Rt}),K=M(e,`FORBID_CONTENTS`,It,{transform:Y}),yt=M(e,`FORBID_TAGS`,O({}),{transform:Y}),bt=M(e,`FORBID_ATTR`,O({}),{transform:Y}),G=x(e,`USE_PROFILES`)?e.USE_PROFILES&&typeof e.USE_PROFILES==`object`?O(e.USE_PROFILES):e.USE_PROFILES:!1,xt=e.ALLOW_ARIA_ATTR!==!1,St=e.ALLOW_DATA_ATTR!==!1,Ct=e.ALLOW_UNKNOWN_PROTOCOLS||!1,wt=e.ALLOW_SELF_CLOSE_IN_ATTR!==!1,V=e.SAFE_FOR_TEMPLATES||!1,H=e.SAFE_FOR_XML!==!1,U=e.WHOLE_DOCUMENT||!1,W=e.RETURN_DOM||!1,kt=e.RETURN_DOM_FRAGMENT||!1,At=e.RETURN_TRUSTED_TYPE||!1,Ot=e.FORCE_BODY||!1,jt=e.SANITIZE_DOM!==!1,Mt=e.SANITIZE_NAMED_PROPS||!1,Pt=e.KEEP_CONTENT!==!1,Ft=e.IN_PLACE||!1,gt=ge(e.ALLOWED_URI_REGEXP)?e.ALLOWED_URI_REGEXP:Ne,J=typeof e.NAMESPACE==`string`?e.NAMESPACE:q,qt=qe(e,`MATHML_TEXT_INTEGRATION_POINTS`,()=>D({},Kt)),Yt=qe(e,`HTML_INTEGRATION_POINTS`,()=>D({},Jt));let t=qe(e,`CUSTOM_ELEMENT_HANDLING`,()=>h(null));if(z=h(null),x(t,`tagNameCheck`)&&tn(t.tagNameCheck)&&(z.tagNameCheck=t.tagNameCheck),x(t,`attributeNameCheck`)&&tn(t.attributeNameCheck)&&(z.attributeNameCheck=t.attributeNameCheck),x(t,`allowCustomizedBuiltInElements`)&&typeof t.allowCustomizedBuiltInElements==`boolean`&&(z.allowCustomizedBuiltInElements=t.allowCustomizedBuiltInElements),m(z),V&&(St=!1),kt&&(W=!0),G&&(L=D({},Ce),R=h(null),G.html===!0&&(D(L,_e),D(R,we)),G.svg===!0&&(D(L,ve),D(R,Te),D(R,De)),G.svgFilters===!0&&(D(L,ye),D(R,Te),D(R,De)),G.mathMl===!0&&(D(L,xe),D(R,Ee),D(R,De))),B.tagCheck=null,B.attributeCheck=null,x(e,`ADD_TAGS`)&&(typeof e.ADD_TAGS==`function`?B.tagCheck=e.ADD_TAGS:v(e.ADD_TAGS)&&(L===_t&&(L=O(L)),D(L,e.ADD_TAGS,Y))),x(e,`ADD_ATTR`)&&(typeof e.ADD_ATTR==`function`?B.attributeCheck=e.ADD_ATTR:v(e.ADD_ATTR)&&(R===vt&&(R=O(R)),D(R,e.ADD_ATTR,Y))),x(e,`ADD_FORBID_CONTENTS`)&&v(e.ADD_FORBID_CONTENTS)&&(K===It&&(K=O(K)),D(K,e.ADD_FORBID_CONTENTS,Y)),Pt&&(L[`#text`]=!0),U&&D(L,[`html`,`head`,`body`]),L.table&&(D(L,[`tbody`]),delete yt.tbody),e.TRUSTED_TYPES_POLICY){if(typeof e.TRUSTED_TYPES_POLICY.createHTML!=`function`)throw w(`TRUSTED_TYPES_POLICY configuration option must provide a "createHTML" hook.`);if(typeof e.TRUSTED_TYPES_POLICY.createScriptURL!=`function`)throw w(`TRUSTED_TYPES_POLICY configuration option must provide a "createScriptURL" hook.`);let t=N;N=e.TRUSTED_TYPES_POLICY;try{P=F(``)}catch(e){throw N=t,e}}else e.TRUSTED_TYPES_POLICY===null?(N=void 0,P=``):(N===void 0&&(N=tt()),N&&typeof P==`string`&&(P=F(``)));p&&p(e),$t=e},rn=D({},[...ve,...ye,...be]),an=D({},[...xe,...Se]),on=function(e,t,n){return t.namespaceURI===q?e===`svg`:t.namespaceURI===Vt?e===`svg`&&(n===`annotation-xml`||qt[n]):!!rn[e]},sn=function(e,t,n){return t.namespaceURI===q?e===`math`:t.namespaceURI===Ht?e===`math`&&Yt[n]:!!an[e]},cn=function(e,t,n){return t.namespaceURI===Ht&&!Yt[n]||t.namespaceURI===Vt&&!qt[n]?!1:!an[e]&&(Xt[e]||!rn[e])},ln=function(e){let t=b(e);(!t||!t.tagName)&&(t={namespaceURI:J,tagName:`template`});let n=oe(e.tagName),r=oe(t.tagName);return Wt[e.namespaceURI]?e.namespaceURI===Ht?on(n,t,r):e.namespaceURI===Vt?sn(n,t,r):e.namespaceURI===q?cn(n,t,r):!!(Zt===`application/xhtml+xml`&&Wt[e.namespaceURI]):!1},X=function(e){ie(t.removed,{element:e});try{b(e).removeChild(e)}catch(t){if(g(e),!b(e))throw w(`a node selected for removal could not be detached from its tree and cannot be safely returned; refusing to sanitize in place`)}},un=function(e,t,n){try{te(e,t)}catch(t){try{e.removeAttribute(n)}catch(e){}}},dn=function(e){pn(e);let t=y(e);if(t){let e=[];_(t,t=>{ie(e,t)}),_(e,e=>{try{g(e)}catch(e){}})}let n=S(e);if(n)for(let t=n.length-1;t>=0;--t){let r=n[t],i=r&&r.name;typeof i==`string`&&un(e,r,i)}},Z=function(e,n,r){if(!r)try{r=n.getAttributeNode(e)}catch(e){r=null}ie(t.removed,{attribute:r||null,from:n});try{r?te(n,r):n.removeAttribute(e)}catch(t){try{n.removeAttribute(e)}catch(e){}}if(e===`is`){if(W||kt)try{X(n)}catch(e){}else try{n.setAttribute(e,``)}catch(e){}}},fn=function(e){let t=S(e);if(t)for(let n=t.length-1;n>=0;--n){let r=t[n],i=r&&r.name;typeof i!=`string`||R[Y(i)]||un(e,r,i)}},pn=function(e){let t=[e];for(;t.length>0;){let e=t.pop();j(e)===A.element&&fn(e);let n=y(e);if(n)for(let e=n.length-1;e>=0;--e)t.push(n[e])}},mn=function(e,t){return H?e===`patchsrc`||e===`for`&&t!==`label`&&t!==`output`:!1},hn=function(e){if(!H)return;let t=[e];for(;t.length>0;){let e=t.pop(),n=j(e);if(n===A.processingInstruction||n===A.comment&&C(ze,e.data)){try{g(e)}catch(e){}continue}if(n===A.element){let t=e,n=Y(Ye(e));try{t.hasAttribute&&t.hasAttribute(`patchsrc`)&&t.removeAttribute(`patchsrc`),t.hasAttribute&&t.hasAttribute(`for`)&&mn(`for`,n)&&t.removeAttribute(`for`)}catch(e){}}let r=y(e);if(r)for(let e=r.length-1;e>=0;--e)t.push(r[e])}},gn=function(e){let t=null,r=null;if(Ot)e=`<remove></remove>`+e;else{let t=ce(e,/^[\r\n\t ]+/);r=t&&t[0]}Zt===`application/xhtml+xml`&&J===q&&(e=`<html xmlns="http://www.w3.org/1999/xhtml"><head></head><body>`+e+`</body></html>`);let i=N?F(e):e;if(J===q)try{t=new u().parseFromString(i,Zt)}catch(e){}if(!t||!t.documentElement){t=rt.createDocument(J,`template`,null);try{t.documentElement.innerHTML=Ut?P:i}catch(e){}}let a=t.body||t.documentElement;return e&&r&&a.insertBefore(n.createTextNode(r),a.childNodes[0]||null),J===q?ot.call(t,U?`html`:`body`)[0]:U?t.documentElement:a},_n=function(e){let t=me?me(e):e.ownerDocument;return it.call(t||e,e,l.SHOW_ELEMENT|l.SHOW_COMMENT|l.SHOW_TEXT|l.SHOW_PROCESSING_INSTRUCTION|l.SHOW_CDATA_SECTION,null)},vn=function(e){return e=le(e,ct,` `),e=le(e,lt,` `),e=le(e,ut,` `),e},yn=function(e){var t;e.normalize();let n=me?me(e):e.ownerDocument,r=it.call(n||e,e,l.SHOW_TEXT|l.SHOW_COMMENT|l.SHOW_CDATA_SECTION|l.SHOW_PROCESSING_INSTRUCTION,null),i=r.nextNode();for(;i;)i.data=vn(i.data),i=r.nextNode();let a=(t=e.querySelectorAll)==null?void 0:t.call(e,`template`);a&&_(a,e=>{xn(e.content)&&yn(e.content)})},bn=function(e){let t=E?E(e):null;return typeof t!=`string`||Y(t)!==`form`?!1:typeof e.nodeName!=`string`||typeof e.textContent!=`string`||typeof e.removeChild!=`function`||e.attributes!==S(e)||typeof e.removeAttribute!=`function`||typeof e.removeAttributeNode!=`function`||typeof e.getAttributeNode!=`function`||typeof e.setAttribute!=`function`||typeof e.namespaceURI!=`string`||typeof e.insertBefore!=`function`||typeof e.hasChildNodes!=`function`||e.nodeType!==T(e)||e.childNodes!==y(e)},xn=function(e){if(!T||typeof e!=`object`||!e)return!1;try{return T(e)===A.documentFragment}catch(e){return!1}},Sn=function(e){if(!T||typeof e!=`object`||!e)return!1;try{return typeof T(e)==`number`}catch(e){return!1}};function Q(e,n,r){e.length!==0&&_(e,e=>{e.call(t,n,r,$t)})}let Cn=function(e,t){return!!(H&&e.hasChildNodes()&&!Sn(e.firstElementChild)&&C(Re,e.textContent)&&C(Re,e.innerHTML)||H&&e.namespaceURI===q&&He[t]&&(Sn(e.firstElementChild)||typeof e.textContent==`string`&&C(Ue[t],e.textContent))||e.nodeType===A.processingInstruction||H&&e.nodeType===A.comment&&C(ze,e.data))},wn=function(e,t){return e instanceof RegExp?C(e,t):e instanceof Function&&!!e(t,...[...arguments].slice(2))},Tn=function(e,t,n){if(!yt[t]&&An(t)&&wn(z.tagNameCheck,t))return!1;if(Pt&&!K[t]){let t=b(e),r=y(e);if(r&&t){let i=r.length;for(let a=i-1;a>=0;--a){let i=e===n?ee(r[a],!0):r[a];t.insertBefore(i,fe(e))}}}return X(e),!0},En=function(e,t,n,r){return e.length===0?t:t===n||t===r?O(t):t},$=function(e,t){return e===t||b(e)!==null?!1:(Ft&&pn(e),!0)},Dn=function(e,n){if(Q(I.beforeSanitizeElements,e,null),$(e,n))return!0;if(bn(e))return X(e),!0;let r=Y(Ye(e));if(L=En(I.uponSanitizeElement,L,_t,Et),Q(I.uponSanitizeElement,e,{tagName:r,allowedTags:L}),$(e,n))return!0;if(Cn(e,r))return X(e),!0;if(yt[r]||!(B.tagCheck instanceof Function&&B.tagCheck(r))&&!L[r]){let t=Tn(e,r,n);return t===!1&&(Q(I.afterSanitizeElements,e,null),$(e,n))?!0:t}if(j(e)===A.element&&!ln(e)||(r===`noscript`||r===`noembed`||r===`noframes`)&&C(Be,e.innerHTML))return X(e),!0;if(V&&e.nodeType===A.text){let n=vn(e.textContent);e.textContent!==n&&(ie(t.removed,{element:e.cloneNode()}),e.textContent=n)}return Q(I.afterSanitizeElements,e,null),$(e,n)},On=function(e,t,r){if(bt[t]||mn(t,e)||jt&&(t===`id`||t===`name`)&&(r in n||r in en))return!1;let i=R[t]||B.attributeCheck instanceof Function&&B.attributeCheck(t,e);return St&&C(dt,t)||xt&&C(ft,t)?!0:i?zt[t]||C(gt,le(r,mt,``))||(t===`src`||t===`xlink:href`||t===`href`)&&e!==`script`&&ue(r,`data:`)===0&&Lt[e]||Ct&&!C(pt,le(r,mt,``))?!0:!r:An(e)&&wn(z.tagNameCheck,e)&&wn(z.attributeNameCheck,t,e)||t===`is`&&z.allowCustomizedBuiltInElements&&wn(z.tagNameCheck,r)},kn=D({},[`annotation-xml`,`color-profile`,`font-face`,`font-face-format`,`font-face-name`,`font-face-src`,`font-face-uri`,`missing-glyph`]),An=function(e){return!kn[oe(e)]&&C(ht,e)},jn=function(e,t,n,r){if(N&&typeof d==`object`&&typeof d.getAttributeType==`function`&&!n)switch(d.getAttributeType(e,t)){case`TrustedHTML`:return F(r);case`TrustedScriptURL`:return et(r)}return r},Mn=function(e,t,n,r){try{return n?e.setAttributeNS(n,t,r):e.setAttribute(t,r),!bn(e)||(X(e),!1)}catch(n){return Z(t,e),!1}},Nn=function(e,n){if(Q(I.beforeSanitizeAttributes,e,null),$(e,n))return;let r=e.attributes;if(!r||bn(e))return;R=En(I.uponSanitizeAttribute,R,vt,Dt);let i={attrName:``,attrValue:``,keepAttr:!0,allowedAttributes:R,forceKeepAttr:void 0},a=r.length,o=Y(e.nodeName);for(;a--;){let n=r[a],s=n.name,c=n.namespaceURI,l=n.value,u=Y(s),d=l,f=s===`value`?d:de(d),p=!1;if(i.attrName=u,i.attrValue=f,i.keepAttr=!0,i.forceKeepAttr=void 0,Q(I.uponSanitizeAttribute,e,i),f=i.attrValue,Mt&&(u===`id`||u===`name`)&&ue(f,Nt)!==0&&(Z(s,e,n),f=Nt+f,p=!0),H&&C(/((--!?|])>)|<\/(style|script|title|xmp|textarea|noscript|iframe|noembed|noframes)/i,f)){Z(s,e,n);continue}if(u===`attributename`&&ce(f,`href`)){Z(s,e,n);continue}if(!i.forceKeepAttr){if(!i.keepAttr){Z(s,e,n);continue}if(!wt&&C(Ve,f)){Z(s,e,n);continue}if(V&&(f=vn(f)),!On(o,u,f)){Z(s,e,n);continue}f=jn(o,u,c,f),f!==d&&Mn(e,s,c,f)&&p&&re(t.removed)}}Q(I.afterSanitizeAttributes,e,null),$(e,n)},Pn=function(e){let t=null,n=_n(e);for(Q(I.beforeSanitizeShadowDOM,e,null);t=n.nextNode();)if(Q(I.uponSanitizeShadowNode,t,null),Dn(t,e),Nn(t,e),xn(t.content)&&Pn(t.content),j(t)===A.element){let e=pe(t);xn(e)&&(Fn(e),Pn(e))}Q(I.afterSanitizeShadowDOM,e,null)},Fn=function(e){let t=[{node:e,shadow:null}];for(;t.length>0;){let e=t.pop();if(e.shadow){Pn(e.shadow);continue}let n=e.node,r=j(n)===A.element,i=y(n);if(i)for(let e=i.length-1;e>=0;--e)t.push({node:i[e],shadow:null});if(r){let e=E?E(n):null;if(typeof e==`string`&&Y(e)===`template`){let e=n.content;xn(e)&&t.push({node:e,shadow:null})}}if(r){let e=pe(n);xn(e)&&t.push({node:null,shadow:e},{node:e,shadow:null})}}};return t.sanitize=function(e){let n=arguments.length>1&&arguments[1]!==void 0?arguments[1]:{},i=null,a=null,o=null,s=null;if(Ut=!e,Ut&&(e=`<!-->`),typeof e!=`string`&&!Sn(e)&&(e=he(e),typeof e!=`string`))throw w(`dirty is not a string, aborting`);if(!t.isSupported)return e;Tt?(L=Et,R=Dt):nn(n),(I.uponSanitizeElement.length>0||I.uponSanitizeAttribute.length>0)&&(L=O(L)),I.uponSanitizeAttribute.length>0&&(R=O(R)),t.removed=[];let c=Ft&&typeof e!=`string`&&Sn(e);if(c){hn(e);let t=Ye(e);if(typeof t==`string`){let n=Y(t);if(!L[n]||yt[n])throw dn(e),w(`root node is forbidden and cannot be sanitized in-place`)}if(bn(e))throw dn(e),w(`root node is clobbered and cannot be sanitized in-place`);try{Fn(e)}catch(t){throw dn(e),t}}else if(Sn(e))i=gn(`<!---->`),a=i.ownerDocument.importNode(e,!0),a.nodeType===A.element&&a.nodeName===`BODY`||a.nodeName===`HTML`?i=a:i.appendChild(a),Fn(i);else{if(!W&&!V&&!U&&e.indexOf(`<`)===-1)return N&&At?F(e):e;if(i=gn(e),!i)return W?null:At?P:``}i&&Ot&&X(i.firstChild);let l=c?e:i;try{let e=_n(l);for(;o=e.nextNode();)Dn(o,l),Nn(o,l),xn(o.content)&&Pn(o.content)}catch(n){throw c&&(dn(e),_(t.removed,e=>{e.element&&pn(e.element)})),n}if(c){let n=!1;if(_(t.removed,t=>{t.element&&(t.element===e&&(n=!0),pn(t.element))}),n)throw w(`a node selected for removal could not be safely returned; refusing to sanitize in place`);return V&&yn(e),e}if(W){if(V&&yn(i),kt)for(s=at.call(i.ownerDocument);i.firstChild;)s.appendChild(i.firstChild);else s=i;return(R.shadowroot||R.shadowrootmode)&&(s=st.call(r,s,!0)),s}let u=U?i.outerHTML:i.innerHTML;return U&&L[`!doctype`]&&i.ownerDocument&&i.ownerDocument.doctype&&i.ownerDocument.doctype.name&&C(Ie,i.ownerDocument.doctype.name)&&(u=`<!DOCTYPE `+i.ownerDocument.doctype.name+`>
+`+u),V&&(u=vn(u)),N&&At?F(u):u},t.setConfig=function(){let e=arguments.length>0&&arguments[0]!==void 0?arguments[0]:{};nn(e),Tt=!0,Et=L,Dt=R},t.clearConfig=function(){$t=null,Tt=!1,Et=null,Dt=null,N=Xe,P=``},t.isValidAttribute=function(e,t,n){$t||nn({});let r=Y(e),i=Y(t);return On(r,i,n)},t.addHook=function(e,t){typeof t==`function`&&x(I,e)&&ie(I[e],t)},t.removeHook=function(e,t){if(x(I,e)){if(t!==void 0){let n=ne(I[e],t);return n===-1?void 0:ae(I[e],n,1)[0]}return re(I[e])}},t.removeHooks=function(e){x(I,e)&&(I[e]=[])},t.removeAllHooks=function(){I=Ke()},t}return Je()});
+
+</script>
+<script>
+// The same controller is served as a file in Go and embedded in the offline HTML.
+(function () {
+  "use strict";
+  function controls() {
+    "use strict";
+    /** Fixed local interaction vocabulary. This file runs inside the opaque preview frame. */
+    const pages = Array.from(document.querySelectorAll('[data-page]'));
+    const buttons = Array.from(document.querySelectorAll('[data-go]'));
+    const results = document.querySelectorAll('output[data-text],output[data-sum],output[data-product]');
+    function showPage(id) {
+        if (!pages.some(page => page.dataset.page === id))
+            return;
+        for (const page of pages)
+            page.hidden = page.dataset.page !== id;
+        for (const button of buttons)
+            button.setAttribute('aria-pressed', String(button.dataset.go === id));
+    }
+    function value(id) {
+        const node = document.getElementById(id);
+        if (node instanceof HTMLInputElement) {
+            if (node.type === 'checkbox' || node.type === 'radio')
+                return node.checked ? node.value : '0';
+            if (node.type === 'password' || node.type === 'file')
+                return '';
+            return node.value;
+        }
+        return node instanceof HTMLSelectElement || node instanceof HTMLTextAreaElement ? node.value : '';
+    }
+    function refresh() {
+        for (const output of results) {
+            const { text, sum, product } = output.dataset;
+            if (text !== undefined) {
+                output.textContent = value(text);
+                continue;
+            }
+            const values = (sum ?? product ?? '').trim().split(/\s+/).map(value);
+            if (values.length < 2 || values.some(item => item.trim() === '')) {
+                output.textContent = '—';
+                continue;
+            }
+            const number = values.map(Number).reduce((a, b) => sum === undefined ? a * b : a + b);
+            output.textContent = Number.isFinite(number) ? String(Number(number.toFixed(8))) : '—';
+        }
+    }
+    document.addEventListener('click', event => {
+        if (!(event.target instanceof Element))
+            return;
+        const button = event.target.closest('[data-go], [data-toggle], [data-step]');
+        if (!button)
+            return;
+        event.preventDefault();
+        const { go, toggle, step, by } = button.dataset;
+        if (go)
+            showPage(go);
+        if (toggle) {
+            const target = document.getElementById(toggle);
+            if (target) {
+                target.hidden = !target.hidden;
+                button.setAttribute('aria-expanded', String(!target.hidden));
+            }
+        }
+        if (step) {
+            const field = document.getElementById(step);
+            const count = Number(by ?? 1);
+            if (field instanceof HTMLInputElement && (field.type === 'number' || field.type === 'range')
+                && !field.readOnly && !field.disabled && field.step !== 'any' && Number.isSafeInteger(count)) {
+                field.stepUp(count);
+                field.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+        }
+    });
+    document.addEventListener('input', refresh);
+    document.addEventListener('change', refresh);
+    document.addEventListener('reset', () => requestAnimationFrame(refresh));
+    document.addEventListener('submit', event => event.preventDefault());
+    if (pages[0]?.dataset.page)
+        showPage(pages[0].dataset.page);
+    refresh();
+    // The embedding card accepts only a size or an execution failure from this frame.
+    if (parent !== window) {
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape" && !event.isComposing && !event.defaultPrevented) {
+                parent.postMessage({ kind: "paymentgo-prototype/escape" }, "*");
+            }
+        });
+        let height = 0;
+        const observer = new ResizeObserver(() => {
+            const body = document.body;
+            const style = getComputedStyle(body);
+            const next = Math.ceil(Math.max(body.scrollHeight, body.getBoundingClientRect().height)
+                + parseFloat(style.marginBlockStart) + parseFloat(style.marginBlockEnd));
+            if (next !== height && Number.isFinite(next)) {
+                height = next;
+                parent.postMessage({ kind: 'paymentgo-prototype/height', height }, '*');
+            }
+        });
+        observer.observe(document.body);
+        const failed = () => parent.postMessage({ kind: 'paymentgo-prototype/error' }, '*');
+        window.addEventListener('error', failed);
+        window.addEventListener('unhandledrejection', failed);
+    }
+  }
+  if (window === window.parent || !document.currentScript?.hasAttribute("data-pg-controls")) {
+    window.PaymentGoFrame = Object.freeze({
+      url: document.currentScript?.src || "",
+      source: "(" + controls.toString() + ")();",
+    });
+  } else {
+    controls();
+  }
+})();
+
+</script>
+<script>
+/* Offline examples for the PaymentGo conversation. Only validated minute counts enter the document. */
+(() => {
+  "use strict";
+
+  const base = `
+:root{color-scheme:light dark;--page:#f4f8ff;--paper:#fff;--ink:#162943;--dim:#4c627b;--line:#d5e1f1;--blue:#174fb9;--wash:#eaf2ff;--teal:#007462;--mint:#dff6ee;--warn:#9a4a0b;--peach:#fff0db;--sky:#dbeaff}
+@media(prefers-color-scheme:dark){:root{--page:#121c2b;--paper:#1b2a40;--ink:#eff5ff;--dim:#b7c7de;--line:#3c506b;--blue:#a1c2ff;--wash:#243f6b;--teal:#89e3cc;--mint:#164239;--warn:#ffbf7f;--peach:#50351f;--sky:#1a355c}}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--page);font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei UI",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,p,figure,fieldset,legend{margin:0;padding:0;border:0}
+h1{font-size:18px;line-height:1.35;letter-spacing:-.3px}
+h2,legend{font-size:14px;font-weight:600}
+small{color:var(--dim);font-size:12px}
+main{padding:clamp(14px,2.8vw,24px);display:grid;grid-template-columns:minmax(0, .96fr) minmax(0, 1.04fr);gap:clamp(16px,3vw,32px);align-items:center;max-width:1050px;margin:auto}
+.preview{border:1px solid var(--line);background:var(--paper);border-radius:22px;overflow:hidden;box-shadow:0 8px 22px #1840670a}
+.head,.pair,.identity{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.identity{justify-content:flex-start;gap:6px}
+.identity svg{width:16px;height:16px;flex:none}
+.head>small{background:var(--wash);color:var(--blue);border-radius:7px;padding:3px 7px;white-space:nowrap}
+section{display:grid;min-width:0;gap:15px}
+fieldset{min-width:0}
+legend{margin-bottom:7px}
+.choices{display:grid;gap:6px;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column}
+label{display:flex;position:relative;align-items:center;justify-content:center;min-height:44px;padding:6px 2px;border:1px solid var(--line);border-radius:10px;color:var(--dim);background:var(--paper);font-size:13px;cursor:pointer;touch-action:manipulation;transition:background .16s,border-color .16s}
+label input{appearance:none;opacity:0;cursor:pointer;position:absolute;inset:0;margin:0;width:100%;height:100%}
+label:has(:checked){color:var(--blue);border-color:var(--blue);background:var(--wash);font-weight:600}
+label:has(:focus-visible){outline:2px solid var(--blue);outline-offset:2px}
+@media(hover:hover){label:hover{border-color:var(--blue)}}
+.feedback{background:var(--mint);color:var(--teal);border-radius:12px;padding:11px 13px;font-weight:500;line-height:1.45}
+.feedback small{display:block;color:inherit;margin-top:3px}
+.warn{color:var(--warn);background:var(--peach)}
+.variant{display:none}
+@media(max-width:559px){main{grid-template-columns:minmax(0,1fr);max-width:435px;gap:12px;padding:12px}section{gap:11px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}`;
+
+  function documentHTML(title, style, markup) {
+    return `<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${title}</title><style>${base}${style}</style>
+</head><body><main>${markup}</main></body></html>`;
+  }
+
+  function option(name, id, text, checked) {
+    return `<label for="${id}"><input type="radio" name="${name}" id="${id}"${checked ? " checked" : ""}>${text}</label>`;
+  }
+
+  const street = `<svg class="map" viewBox="0 0 310 116" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+<rect x="-165" y="-50" width="640" height="216" fill="#e6edf3"/>
+<path fill="#c7e7d6" d="M0 0h81l6 23-40 4-10 20H0ZM193 64h45v31h-42ZM74 84h53v32H60Z"/>
+<path fill="#aadbf6" d="M406-72 271-6l-54 29q-20 10-39 9l-45 1q-23 3-30 19L92 70q-7 10-33 11L-2 87l-188 12v12l188-12 67-6q26-2 37-17l14-21q5-8 19-9l49-1q26-1 47-13l75-38 135-66Z"/>
+<g stroke="#fff" fill="none" stroke-linejoin="round">
+<path stroke-width="4" d="M-4 32l92-8 30-3 97 2 99-3M-3 58l93-9 96 2 132 4M-1 73l93-8 34 8 193 2M-1 105l93-11 91 3 130-4M29-4l12 126M77-3l21 123m39-122-9 122m49-122 8 124m45-129 8 125m37-127 12 122"/>
+<path stroke-width="7" d="M-175 56-2 45l61-5 60 2 63 32 129-1 178-39M30-46 42-2l8 28 17 27 11 67 8 53M238-56 242-6l8 64-10 58-11 66"/>
+<path stroke-width="4" d="M-170 26-4 32m-173 52L-3 58m-170 23L-1 73m-170 32H-1M314 20l163 12M318 55l168-21M319 75l176 16M315 93l164 12M-83-30l8 183m21-184 11 185m407-184-9 171m68-189-6 171M29-4l-7-62m19 188 9 51m37-193 11-37m1 177-4 59m42-181 3-64m-12 186-4 58M177-2l-4-74m12 198 6 61M230-7l-1-60m9 185 4 63M275-9l-5-65m17 181 6 72"/>
+</g>
+<g class="route">
+<path d="M66 85 61 52 49 32l65-5 42 1 3 31 71 2 18-12-2-25" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round"/>
+<path d="M66 85 61 52 49 32l65-5 42 1 3 31 71 2 18-12-2-25" fill="none" stroke="#2565d6" stroke-width="5" stroke-linejoin="round"/>
+<path d="m159 59 51 1.5" stroke="#009f87" stroke-width="5" stroke-linecap="round"/>
+<circle cx="66" cy="85" r="13" fill="#2565d6" opacity=".2"/><circle cx="66" cy="85" r="6" stroke="#fff" stroke-width="3" fill="#2565d6"/>
+<path d="M235 20a11 11 0 1 1 22 0q0 6-11 17-11-11-11-17Z" fill="#008571" stroke="#fff" stroke-width="2"/>
+<circle cx="246" cy="20" r="4" fill="#fff"/>
+</g>
+<g class="refresh"><circle cx="155" cy="58" r="21" fill="#fff"/><path d="M164 58a9 9 0 1 1-2-6l2 2v-8m0 8h-8" fill="none" stroke="#415b78" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>`;
+
+  const byMinute = (n) => Number.isInteger(n) && n >= 1 && n <= 10;
+
+  function commute(options = {}) {
+    const active = byMinute(options.minutes) ? options.minutes : 5;
+    const proposed = options.proposed === undefined && options.minutes === undefined ? 3 : options.proposed;
+    const policies = [{ id: "current", label: "现行", minutes: active }];
+    if (byMinute(proposed) && proposed !== active) policies.push({ id: "proposed", label: "建议", minutes: proposed });
+
+    const ages = [
+      { id: "sample", label: "断网 4 分钟", seconds: () => 240 },
+      { id: "before", label: "到期前 1 秒", seconds: (ttl) => ttl - 1 },
+      { id: "due", label: "刚好到期", seconds: (ttl) => ttl },
+      { id: "after", label: "到期后 1 秒", seconds: (ttl) => ttl + 1 },
+    ];
+    const rules = [], feedback = [], stale = [];
+    for (const policy of policies) {
+      const ttl = policy.minutes * 60;
+      for (const age of ages) {
+        const seconds = age.seconds(ttl);
+        const state = `${policy.id}-${age.id}`;
+        const selector = `body:has(#${policy.id}:checked):has(#${age.id}:checked)`;
+        rules.push(`${selector} .${state}{display:block}`);
+        if (seconds >= ttl) stale.push(selector);
+        const result = seconds < ttl ? `再过 ${ttl - seconds} 秒隐藏估时` :
+          seconds === ttl ? "恰好达到时限，隐藏估时" : `已过期 ${seconds - ttl} 秒，隐藏估时`;
+        feedback.push(`<div class="variant ${state} feedback${seconds >= ttl ? " warn" : ""}">${result}<small>缓存 ${seconds} 秒 · 时限 ${ttl} 秒</small></div>`);
+      }
+    }
+    const style = `
+.phone{padding:16px;background:linear-gradient(145deg,var(--sky),var(--paper) 88%)}
+.clock{font-weight:600;font-size:13px}
+.greeting{margin:14px 0 11px}
+.greeting b{font-size:21px;letter-spacing:-.5px}
+.weather{display:flex;align-items:center;gap:5px}
+.route-card{background:var(--paper);border-radius:16px;padding:14px;box-shadow:0 3px 16px #2649790e}
+.route-card .identity{color:var(--blue);font-weight:600}
+.estimate{min-height:58px;margin:6px 0 11px;display:grid;align-content:center}
+.estimate strong{font-size:28px;letter-spacing:-.6px;line-height:1.3}
+.estimate .expired b{font-size:20px;line-height:1.85}
+.map{display:block;width:100%;height:clamp(104px,14vw,120px);border-radius:9px}
+.expired,.refresh{display:none}
+.test-points{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row}
+:where(${stale.join(",")}) .route,:where(${stale.join(",")}) .fresh{display:none}
+:where(${stale.join(",")}) .refresh,:where(${stale.join(",")}) .expired{display:block}
+:where(${stale.join(",")}) .map{filter:grayscale(.8)}
+@media(max-width:559px){.phone{padding:10px}.clock,.greeting{display:none}.map{height:86px}.route-card{padding:9px}.estimate{min-height:48px;margin:1px 0 6px}.estimate strong{font-size:24px}.estimate .expired b{font-size:18px;line-height:1.7}}
+${rules.join("\n")}`;
+    const ttlOptions = policies.map((item, i) =>
+      option("limit", item.id, `${item.label} ${item.minutes} 分钟`, i === 0)).join("");
+    const timeOptions = ages.map((age, i) => option("age", age.id, age.label, i === 0)).join("");
+    const title = "负一屏通勤 · 弱网预览";
+    const compare = policies.length > 1 ? `对比现行 ${active} 分钟和建议 ${proposed} 分钟` : `检查现行 ${active} 分钟时限`;
+    return {
+      title,
+      prompt: `做一张负一屏通勤路况卡片，${compare}，可以切换断网时长和到期前后的状态。`,
+      intro: `${compare}。切换断网时长，查看哪一秒开始隐藏估时。`,
+      html: documentHTML(title, style, `
+<figure class="preview phone" aria-label="通勤卡片">
+  <div class="pair clock">08:26<span class="identity"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 3l16 14M2 8l2-1m3-2q6-2 11 3M5 11l3-1m4-1 3 2m-6 4 1-1 1 1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>86%</span></div>
+  <div class="pair greeting"><b>早上好</b><span class="weather"><svg width="25" height="22" viewBox="0 0 25 22" aria-hidden="true"><circle cx="15" cy="9" r="7" fill="#f9bc49"/><path d="M6 20a5 5 0 1 1 1-10 6.2 6.2 0 0 1 11 3 3.5 3.5 0 1 1 0 7Z" fill="#fff" stroke="#82a9cf"/></svg>14°</span></div>
+  <div class="route-card">
+    <div class="pair"><span class="identity"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M17 2 2 8l6.5 2.8L11 18Z"/></svg>去公司</span><small>弱网</small></div>
+    <div class="estimate" aria-live="polite">
+      <div class="fresh"><strong>32</strong> 分钟<br><small>途经湖滨路 · 缓存估时</small></div>
+      <div class="expired"><b>路况已过期</b><br><small>网络恢复后请刷新</small></div>
+    </div>
+    ${street}
+  </div>
+</figure>
+<section>
+  <div class="head"><h1>通勤路况卡片</h1><small>离线模拟</small></div>
+  <fieldset><legend>缓存时限</legend><div class="choices">${ttlOptions}</div></fieldset>
+  <fieldset><legend>模拟断网时长</legend><div class="choices test-points">${timeOptions}</div></fieldset>
+  <div aria-live="polite">${feedback.join("")}</div>
+</section>`),
+    };
+  }
+
+  function payment() {
+    const title = "支付结果 · 弱网领券";
+    const states = [
+      { id: "normal", label: "正常领取", requests: 1, events: 1, verdict: "发券和上报均为一次", note: "首次请求完成，权益已到账。" },
+      { id: "retry", label: "弱网重试", requests: 2, events: 2, verdict: "只发了一张券，成功事件多报一次", note: "重试沿用 R218，发券服务已去重。" },
+      { id: "fixed", label: "修复预期", requests: 2, events: 1, verdict: "同一领取编号只计一次", note: "按 R218 去重，修复效果待复验。" },
+    ];
+    const style = `
+.receipt{text-align:center;padding:24px 18px 17px;background:linear-gradient(180deg,var(--sky),var(--paper) 60%)}
+.check{display:block;margin:0 auto 9px;width:68px;height:68px}
+.receipt h2{font-size:21px;letter-spacing:-.5px}
+.receipt p{margin-top:4px;color:var(--dim);font-size:13px}
+.ticket{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 20px;padding:18px;text-align:left;color:white;position:relative;border-radius:14px;background:linear-gradient(112deg,#164ab1,#2068d8 60%,#18878e);overflow:hidden}
+.ticket:before,.ticket:after{content:"";position:absolute;right:-32px;top:-54px;width:144px;height:144px;border:1px solid #fff4;border-radius:50%}
+.ticket:after{right:-6px;top:-67px}
+.ticket strong{font-size:17px}
+.ticket small{display:block;color:#e5f1ff}
+.ticket b{border-left:1px dashed #ffffffaa;padding-left:14px;display:flex;align-items:baseline;gap:4px;font-size:26px;line-height:1.4}
+.ticket b small{font-size:13px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);font-size:12px;color:var(--teal)}
+.steps span{position:relative;display:grid;justify-items:center;gap:6px}
+.steps span:before{content:"";width:12px;height:12px;border:3px solid var(--paper);border-radius:50%;background:var(--teal);box-shadow:0 0 0 1px var(--teal)}
+.steps span+span:after{content:"";position:absolute;right:calc(50% + 12px);width:calc(100% - 24px);height:2px;top:8px;background:var(--teal)}
+.checks{display:grid;gap:0}
+.checks .pair{padding:7px 0;border-bottom:1px solid var(--line)}
+.checks b{font-weight:600}
+.checks small{margin-left:auto}
+.checks .event{color:var(--warn)}
+.outcome{min-height:68px}
+@media(max-width:559px){.receipt{padding:13px;display:grid;grid-template-columns:48px 1fr;column-gap:8px;text-align:left}.receipt h2{font-size:18px}.receipt p{margin:0;font-size:12px}.check{width:46px;height:46px;grid-row:1/3;margin:auto}.ticket,.steps{grid-column:1/-1}.ticket{margin:12px 0;padding:11px 14px}.ticket strong{font-size:15px}.ticket b{font-size:23px}.checks .pair{padding:5px 0}.steps{text-align:center}.outcome{min-height:0}}
+${states.map(item => `body:has(#${item.id}:checked) .${item.id}{display:block}`).join("\n")}`;
+    const controls = states.map(item => option("scene", item.id, item.label, item.id === "retry")).join("");
+    const checks = states.map(item => `
+<div class="variant ${item.id}">
+  <div class="checks">
+    <div class="pair">领取请求<small>R218</small><b>${item.requests} 次</b></div>
+    <div class="pair">实际发券<small>服务流水</small><b>1 张</b></div>
+    <div class="pair">成功页展示<small>HM-07</small><b>1 次</b></div>
+    <div class="pair">成功事件<small>运营埋点</small><b class="${item.events > 1 ? "event" : ""}">${item.events} 条</b></div>
+  </div>
+</div>`).join("");
+    const verdict = states.map(item =>
+      `<div class="variant ${item.id} feedback${item.events > 1 ? " warn" : ""}">${item.verdict}<small>${item.note}</small></div>`).join("");
+    return {
+      title,
+      prompt: "做一个 ST-482 支付结果和领券到账原型，对比正常领取、断网重试和修复预期。",
+      intro: "切换领券场景，对照 R218 的请求、发券流水和成功事件。所有结果均为模拟。",
+      html: documentHTML(title, style, `
+<figure class="preview receipt" aria-label="支付结果模拟">
+  <svg class="check" viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="33" fill="var(--mint)"/><circle cx="34" cy="34" r="25" fill="var(--teal)"/><path d="m22 34 8 8 16-17" fill="none" stroke="var(--paper)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <h2>支付成功</h2>
+  <p>模拟结果，不产生真实交易</p>
+  <div class="ticket"><div><strong>支付优惠券</strong><small>已到账 · 领取编号 R218</small></div><b>1<small>张</small></b></div>
+  <div class="steps"><span>支付成功</span><span>发券完成</span><span>权益到账</span></div>
+</figure>
+<section>
+  <div class="head"><h1>弱网领券核对</h1><small>ST-482 模拟</small></div>
+  <fieldset><legend>领券场景</legend><div class="choices">${controls}</div></fieldset>
+  <div aria-live="polite">${checks}</div>
+  <div class="outcome" aria-live="polite">${verdict}</div>
+</section>`),
+    };
+  }
+
+  window.PaymentGoExamples = Object.freeze({ commute, payment });
+})();
+
+</script>
+<script>
+// PaymentGo's local conversation and the adapter for completed DSH replies share one renderer.
+(() => {
+  "use strict";
+
+  const maxBytes = 200 * 1024;
+  const maxTurns = 8;
+  const views = new WeakMap();
+  const conversations = new Map();
+  const fixed = window.PaymentGoFrame;
+  const icons = {
+    shape: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M9 9v11"/>',
+    back: '<path d="m15 5-7 7 7 7"/>',
+    next: '<path d="m9 5 7 7-7 7"/>',
+    reset: '<path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/>',
+    full: '<path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/>',
+    phone: '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>',
+    fit: '<rect x="2" y="4" width="20" height="15" rx="2"/><path d="M9 22h6"/>',
+    close: '<path d="M6 6l12 12M6 18 18 6"/>',
+    copy: '<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/>',
+    export: '<path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4M12 3v12m-5-5 5 5 5-5"/>',
+    file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M12 18v-7m-3 3 3-3 3 3"/>',
+    send: '<path d="M12 19V5m-6 6 6-6 6 6"/>',
+    quote: '<path d="M4 12c0-4 2-6 6-7m-6 7h6v7H4zm10 0c0-4 2-6 6-7m-6 7h6v7h-6z"/>',
+    chat: '<path d="M4 17a8 8 0 1 1 5 3l-6 1z"/><path d="M9 12h6m-3-3v6"/>',
+    route: '<circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M9 6h9a3 3 0 0 1 0 6H6a3 3 0 0 0 0 6h9"/>',
+    card: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h3"/>',
+  };
+  const icon = name => `<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icons[name]}</svg>`;
+  function button(action, label, glyph = "", hideText = false) {
+    return `<button type="button" data-pgp="${action}" aria-label="${label}" title="${label}">${glyph ? icon(glyph) : ""}${hideText ? "" : `<span>${label}</span>`}</button>`;
+  }
+
+  function limit(text) {
+    if (new TextEncoder().encode(text).length > maxBytes) throw Error("原型超过 200 KB，请精简后再试。");
+  }
+
+  // Ignore nested examples and unclosed fences. Raw HTML requires an explicit local import.
+  function readReply(text, allowHTML) {
+    limit(text);
+    if (allowHTML && /^\s*<(?:!doctype\s+html\b|[a-z][\w:-]*\b|!--)/i.test(text)) return [{html: text, title: ""}];
+    const lines = text.split(/\r\n?|\n/);
+    const replies = [];
+    let opened;
+    for (const [index, line] of lines.entries()) {
+      const fence = /^( {0,3})(`{3,}|~{3,})(.*)$/.exec(line);
+      if (!fence) continue;
+      const [, indent, marker, info] = fence;
+      if (!opened) {
+        if (marker[0] === "`" && info.includes("`")) continue;
+        const target = /^(?:dsh-)?prototype(?:\s+(.*))?$/i.exec(info.trim());
+        opened = { marker, indent: indent.length, index, target };
+      } else if (marker.startsWith(opened.marker) && !info.trim()) {
+        if (opened.target) {
+          const html = lines.slice(opened.index + 1, index).map(value =>
+            value.slice(Math.min(opened.indent, value.search(/[^ ]|$/)))).join("\n");
+          if (html.trim()) replies.push({html, title: opened.target[1] || ""});
+        }
+        opened = undefined;
+      }
+    }
+    if (opened?.target) throw Error("原型代码块还没有结束，请粘贴完整的回复。");
+    if (!replies.length) throw Error("未找到完整原型。请粘贴 DSH 的 prototype 代码块或单文件 HTML。");
+    if (replies.length > maxTurns) throw Error("一次最多导入 8 个原型，请分开导入。");
+    return replies;
+  }
+
+  // Only the built-in controller gets a nonce. Imported scripts never enter the live document.
+  function prepare(source, exporting = false) {
+    limit(source);
+    const purifier = window.DOMPurify(window);
+    let omitted = false;
+    purifier.addHook("uponSanitizeElement", (_, {tagName}) => {
+      if (["script", "iframe", "object", "embed", "link"].includes(tagName)) omitted = true;
+    });
+    purifier.addHook("uponSanitizeAttribute", (_, attr) => {
+      if (/^on/i.test(attr.attrName)) omitted = true;
+      if (attr.attrName === "src" && !/^data:image\/(?:png|webp|jpeg|gif|avif);base64,/i.test(attr.attrValue)) {
+        attr.keepAttr = false;
+        omitted = true;
+      }
+    });
+    const root = purifier.sanitize(source, {
+      WHOLE_DOCUMENT: true, RETURN_DOM: true,
+      FORBID_TAGS: ["script", "base", "meta", "link", "noscript", "template", "iframe", "frame", "frameset",
+        "object", "embed", "set", "animate", "animateMotion", "animateTransform", "foreignObject", "audio", "video", "source"],
+      FORBID_ATTR: ["href", "xlink:href", "srcset", "target", "ping", "formaction", "formtarget", "action",
+        "download", "autofocus", "nonce", "contenteditable", "data-pg-controls"],
+    });
+    const doc = root.ownerDocument;
+    const head = root.querySelector("head");
+    const body = root.querySelector("body");
+    if (!body || !head || !(body.textContent.trim() || body.querySelector("input,textarea,select,button,svg,img,details,main,div,section"))) {
+      throw Error("没有可显示的内容。请提供包含界面的 HTML，不能只包含脚本。");
+    }
+    for (const item of body.querySelectorAll("form,input,textarea")) item.setAttribute("autocomplete", "off");
+    for (const input of body.querySelectorAll("input[type=password i],input[type=file i]")) {
+      input.disabled = true;
+      input.removeAttribute("value");
+      omitted = true;
+    }
+    const nonce = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(18))));
+    const charset = doc.createElement("meta");
+    charset.setAttribute("charset", "utf-8");
+    const policy = doc.createElement("meta");
+    policy.httpEquiv = "Content-Security-Policy";
+    policy.content = `default-src 'none'; script-src 'nonce-${nonce}'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'; object-src 'none'; worker-src 'none'`;
+    const viewport = doc.createElement("meta");
+    viewport.name = "viewport";
+    viewport.content = "width=device-width,initial-scale=1";
+    const defaults = doc.createElement("style");
+    defaults.textContent = "body{display:flow-root;font:15px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}img,svg,input,select,textarea{max-width:100%}button,select,summary{cursor:pointer}[hidden]{display:none!important}@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}";
+    head.prepend(charset, policy, viewport, defaults);
+    const script = doc.createElement("script");
+    script.setAttribute("nonce", nonce);
+    script.setAttribute("data-pg-controls", "");
+    if (fixed.url && !exporting && location.protocol !== "file:") script.src = fixed.url;
+    else script.textContent = fixed.source;
+    body.append(script);
+    return {
+      html: "<!doctype html>\n" + root.outerHTML,
+      title: head.querySelector("title")?.textContent.trim() || "",
+      omitted,
+    };
+  }
+
+  function fence(turn) {
+    const ticks = "`".repeat((turn.source.match(/`{3,}/g) || []).reduce((n, m) => Math.max(n, m.length + 1), 3));
+    return ticks + "prototype " + turn.title + "\n" + turn.source + "\n" + ticks;
+  }
+  function saveFile(turn) {
+    const data = prepare(turn.source, true);
+    const url = URL.createObjectURL(new Blob([data.html], {type:"text/html;charset=utf-8"}));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "PaymentGo-" + turn.title.replace(/[\\/:*?"<>|\x00-\x1f]/g, "_").slice(0, 60) + ".html";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 0);
+  }
+
+  const layout = `
+    <div class="pgp-head">
+      <div class="pgp-heading">${icon("chat")}<strong>原型对话</strong><span title="仅本页保留最近 8 个原型，刷新前请先下载或复制">仅本页</span></div>
+      <div class="pgp-tools">
+        ${button("import","导入原型","file")}
+        <input type="file" hidden accept=".html,.htm,.md,.txt" aria-label="选择 DSH 回复或 HTML 文件">
+      </div>
+    </div>
+    <div class="pgp-turns" hidden>
+      ${button("prev","上一个原型","back",true)}
+      <select aria-label="查看历史原型"></select>
+      ${button("next","下一个原型","next",true)}
+    </div>
+    <div class="pgp-user" dir="auto"></div>
+    <div class="pgp-speaker"><b></b><span></span></div>
+    <div class="pgp-reply">
+      <div class="pgp-card" role="region" aria-label="交互原型">
+        <div class="pgp-bar">
+          <div class="pgp-title">${icon("shape")}<strong></strong></div>
+          <div class="pgp-switch">${button("preview","预览")}${button("source","源码")}</div>
+          ${button("expand","放大预览","full",true)}
+        </div>
+        <div class="pgp-stage"></div>
+        <textarea class="pgp-editor" aria-label="编辑原型源码" spellcheck="false" hidden></textarea>
+        <div class="pgp-error" role="alert" hidden></div>
+        <div class="pgp-controls">
+          <div class="pgp-view">${button("phone","手机宽度","phone")}${button("reset","重置交互","reset",true)}</div>
+          <div class="pgp-edit" hidden>${button("apply","应用修改")}${button("restore","恢复原稿")}</div>
+          <div class="pgp-tools">
+            ${button("copy","复制源码","copy",true)}
+            ${button("export","下载 HTML","export",true)}
+            ${button("quote","引用到对话","quote")}
+          </div>
+        </div>
+        <div class="pgp-note" hidden></div>
+      </div>
+    </div>
+    <div class="pgp-compose">
+      <div class="pgp-attachment" hidden>${icon("quote")}<span></span>${button("detach","取消引用","close",true)}</div>
+      <textarea rows="1" aria-label="原型对话输入框" placeholder="输入 /prototype 支付结果，或粘贴 DSH 回复、HTML"></textarea>
+      <div class="pgp-composebar">
+        ${button("commute","通勤卡片","route")}${button("payment","支付结果","card")}
+        <div class="pgp-tools">${button("handoff","复制给 DSH","copy")}${button("send","发送","send")}</div>
+      </div>
+    </div>
+    <div class="pgp-feedback" role="status" hidden></div>`;
+
+  function mount(container, options) {
+    const previous = views.get(container);
+    if (previous?.scope === options.scope && conversations.has(options.scope)) {
+      previous.update(options);
+      return previous;
+    }
+    previous?.dispose();
+    const scope = options.scope;
+    const state = conversations.get(scope) || {turns: [], index: 0, question: "", quote: null};
+    conversations.set(scope, state);
+    const lifetime = new AbortController();
+    const {signal} = lifetime;
+    const host = document.createElement("div");
+    host.className = "pgp";
+    host.innerHTML = layout;
+    container.replaceChildren(host);
+    const find = selector => host.querySelector(selector);
+    const action = name => find('[data-pgp="' + name + '"]');
+    const editor = find(".pgp-editor");
+    const stage = find(".pgp-stage");
+    const card = find(".pgp-card");
+    const question = find(".pgp-compose textarea");
+    const files = find("input[type=file]");
+    const chooser = find(".pgp-turns select");
+    const current = () => state.turns[state.index];
+    let context = options, frame, task = 0, expanded = false, generation = 0;
+    const active = () => !signal.aborted && host.isConnected && host.getClientRects().length > 0;
+    const say = (text, error = false) => {
+      const out = find(".pgp-feedback");
+      out.hidden = !text;
+      out.textContent = text;
+      out.dataset.error = String(error);
+    };
+
+    function mode() {
+      const turn = current();
+      const source = turn.editing;
+      const dirty = turn.draft !== turn.source;
+      stage.hidden = source;
+      editor.hidden = !source;
+      action("source").setAttribute("aria-pressed", String(source));
+      action("preview").setAttribute("aria-pressed", String(!source));
+      action("preview").textContent = dirty ? "应用并预览" : "预览";
+      find(".pgp-view").hidden = source;
+      find(".pgp-edit").hidden = !source;
+      action("export").hidden = source;
+      action("apply").disabled = !dirty;
+      action("restore").disabled = turn.draft === turn.original && turn.source === turn.original;
+      const note = [];
+      if (source) note.push(dirty ? "尚未应用修改" : "本地编辑不会改写原回复");
+      else if (turn.source !== turn.original) note.push("本地修改");
+      if (turn.omitted) note.push("已停用自定义脚本与外部资源。请使用原生控件或内置交互。");
+      if (turn.variant === "commute" && turn.revision !== snapshot()) note.push("演练条件已更新，点「通勤卡片」按新条件预览。");
+      const label = find(".pgp-note");
+      label.hidden = !note.length;
+      label.textContent = note.join("　");
+    }
+    function snapshot() {
+      return JSON.stringify([context.minutes, context.proposed]);
+    }
+    function toggleWidth() {
+      const phone = current().phone;
+      stage.dataset.phone = String(phone);
+      const control = action("phone");
+      control.setAttribute("aria-pressed", String(phone));
+      control.innerHTML = icon(phone ? "fit" : "phone") + (phone ? "自适应" : "手机宽度");
+    }
+    function refresh(prepared = prepare(current().source)) {
+      const turn = current();
+      turn.omitted = prepared.omitted;
+      frame = document.createElement("iframe");
+      frame.title = "交互原型 · " + turn.title;
+      frame.setAttribute("sandbox", "allow-scripts");
+      frame.setAttribute("allow", "camera 'none'; microphone 'none'; geolocation 'none'; clipboard-read 'none'; clipboard-write 'none'; payment 'none'");
+      frame.referrerPolicy = "no-referrer";
+      frame.srcdoc = prepared.html;
+      stage.replaceChildren(frame);
+      mode();
+    }
+    function attach() {
+      find(".pgp-attachment").hidden = !state.quote;
+      find(".pgp-attachment span").textContent = state.quote?.title || "";
+    }
+    function show(index, prepared) {
+      state.index = index;
+      const turn = current();
+      chooser.replaceChildren(...state.turns.map((item, i) => new Option((i + 1) + " · " + item.title, String(i))));
+      chooser.value = String(index);
+      find(".pgp-turns").hidden = state.turns.length < 2;
+      action("prev").disabled = index === 0;
+      action("next").disabled = index === state.turns.length - 1;
+      find(".pgp-user").hidden = !turn.prompt;
+      find(".pgp-user").textContent = turn.prompt;
+      find(".pgp-speaker b").textContent = context.title || "协作助手";
+      find(".pgp-speaker span").textContent = turn.intro;
+      find(".pgp-title strong").textContent = turn.title;
+      editor.value = turn.draft;
+      find(".pgp-error").hidden = true;
+      toggleWidth();
+      refresh(prepared);
+    }
+    function append(rows) {
+      const turns = rows.map(row => {
+        const prepared = prepare(row.html);
+        const title = (row.title || prepared.title || "导入的交互原型").replace(/\s+/g, " ").slice(0, 100);
+        return {
+          prepared,
+          turn: {title, prompt: row.prompt, intro: row.intro, variant: row.variant, revision: snapshot(),
+            source: row.html, original: row.html, draft: row.html, phone: false, editing: false},
+        };
+      });
+      if (state.turns.length === 1 && state.turns[0].initial && !state.turns[0].editing &&
+        state.turns[0].source === state.turns[0].original) state.turns.length = 0;
+      state.turns.push(...turns.map(row => row.turn));
+      if (state.turns.length > maxTurns) state.turns.splice(0, state.turns.length - maxTurns);
+      show(state.turns.length - turns.length, turns[0].prepared);
+      say(turns.length > 1 ? "已导入 " + turns.length + " 个原型，可在上方切换。" : "");
+    }
+    function example(variant, prompt) {
+      const row = window.PaymentGoExamples[variant](context);
+      append([{...row, variant, prompt: prompt || row.prompt, intro: "本地示例 · " + row.intro}]);
+    }
+    function receive(text, allowHTML = false, filename = "", incoming = false) {
+      const rows = readReply(text, allowHTML);
+      append(rows.map(row => ({...row,
+        prompt: incoming ? "" : filename ? "查看文件 · " + filename : "预览导入的原型",
+        intro: (incoming ? "DSH 回复" : "本地解析") + " · 原型操作不会写入共享记录。",
+      })));
+    }
+    function open(text = "") {
+      if (signal.aborted) return false;
+      const content = text.trim();
+      if (!content) return;
+      try {
+        limit(content);
+        if (/^(?:<|`{3,}|~{3,})|\n {0,3}(?:`{3,}|~{3,})/i.test(content)) {
+          receive(text, true);
+          return true;
+        }
+        const prompt = content.replace(/^\/(?:prototype|demo-ui)(?:\s+|$)/i, "").trim();
+        if (!prompt) example(context.variant);
+        else if (/通勤|负一屏|路况|缓存|AC-02/i.test(prompt)) example("commute", prompt);
+        else if (/支付|领券|发券|到账|ST-482/i.test(prompt)) example("payment", prompt);
+        else {
+          state.question = question.value = content;
+          say("当前为离线演练。可点「复制给 DSH」生成创作指令，再将模型回复粘贴回来。");
+          question.focus();
+          return;
+        }
+        if (state.quote) say("显示匹配的本地示例。要根据引用修改原型，可点「复制给 DSH」。");
+      } catch (error) {
+        state.question = question.value = content;
+        say(error.message, true);
+        return;
+      }
+      return true;
+    }
+    function edit(source) {
+      const prepared = prepare(source);
+      const turn = current();
+      turn.source = turn.draft = editor.value = source;
+      turn.editing = false;
+      refresh(prepared);
+    }
+    function editMode(wanted) {
+      const turn = current();
+      if (!wanted && turn.draft !== turn.source) edit(turn.draft);
+      else { turn.editing = wanted; mode(); }
+      if (wanted) editor.focus({preventScroll:true});
+    }
+    function expand(wanted) {
+      if (expanded === wanted) return;
+      const control = action("expand");
+      expanded = wanted;
+      if (!wanted) mode();
+      if (wanted) {
+        card.setAttribute("popover", "manual");
+        if (card.showPopover) card.showPopover();
+      } else {
+        if (card.hidePopover && card.matches(":popover-open")) card.hidePopover();
+        card.removeAttribute("popover");
+      }
+      card.classList.toggle("pgp-expanded", wanted);
+      control.innerHTML = icon(wanted ? "close" : "full");
+      control.title = wanted ? "退出放大" : "放大预览";
+      control.setAttribute("aria-label", control.title);
+      control.focus({preventScroll:true});
+    }
+    async function copy(value, label) {
+      if (!navigator.clipboard?.writeText) {
+        const box = document.createElement("textarea");
+        box.value = value;
+        card.append(box);
+        box.select();
+        try {
+          if (!document.execCommand("copy")) throw Error("复制失败，请在源码中手动选择。");
+        } finally {
+          box.remove();
+        }
+      } else {
+        try { await navigator.clipboard.writeText(value); }
+        catch (error) { throw Error("未能写入剪贴板，请允许复制后重试。", {cause:error}); }
+      }
+      if (active()) {
+        if (expanded) {
+          find(".pgp-note").textContent = label;
+          find(".pgp-note").hidden = false;
+        } else say(label);
+      }
+    }
+    function handle(name) {
+      const turn = current();
+      find(".pgp-error").hidden = true;
+      say("");
+      switch (name) {
+        case "source": editMode(true); break;
+        case "apply":
+        case "preview": editMode(false); break;
+        case "restore": edit(turn.original); break;
+        case "reset": refresh(); break;
+        case "phone": turn.phone = !turn.phone; toggleWidth(); break;
+        case "expand": expand(!expanded); break;
+        case "prev": show(state.index - 1); break;
+        case "next": show(state.index + 1); break;
+        case "import": files.click(); break;
+        case "copy": return copy(turn.draft, "已复制原型源码。");
+        case "export": saveFile(turn); break;
+        case "quote":
+          state.quote = {source: turn.draft, title:turn.title};
+          expand(false);
+          attach();
+          question.focus();
+          break;
+        case "detach": state.quote = null; attach(); break;
+        case "handoff": {
+          const request = question.value.trim().replace(/^\/prototype(?:\s+|$)/i,"") || "请根据以下原型继续改进交互细节";
+          if (!question.value.trim() && !state.quote) { say("先输入需求，或引用一个原型。"); question.focus(); break; }
+          return copy("/prototype " + request + (state.quote ? "\n\n" + fence(state.quote) : ""),
+            "已复制指令，可粘贴到 DSH。将生成的 prototype 回复带回这里即可预览。");
+        }
+        case "payment":
+        case "commute": ++task; example(name); break;
+        case "send":
+          ++task;
+          if (state.quote && !/^(?:[<`~]|\/(?:demo-ui|prototype)\b)/.test(question.value.trim()) &&
+            !/\n {0,3}(?:`{3,}|~{3,})/.test(question.value)) {
+            say("已保留引用和修改要求。请点「复制给 DSH」，再把生成的回复粘贴回来。");
+            break;
+          }
+          if (!question.value.trim()) { say("请输入需求或粘贴原型源码。"); question.focus(); break; }
+          if (open(question.value)) {
+            state.question = question.value = "";
+            state.quote = null;
+            attach();
+          }
+          break;
+      }
+    }
+    function failure(error) {
+      if (signal.aborted) return;
+      if (!current().editing) return say(error.message, true);
+      const out = find(".pgp-error");
+      out.textContent = error.message;
+      out.hidden = false;
+    }
+    host.addEventListener("click", event => {
+      const button = event.target.closest("button[data-pgp]");
+      if (!button || button.disabled) return;
+      event.stopPropagation();
+      try { Promise.resolve(handle(button.dataset.pgp)).catch(failure); } catch (error) { failure(error); }
+    }, {signal});
+    files.addEventListener("change", async () => {
+      const file = files.files[0];
+      files.value = "";
+      if (!file) return;
+      const sequence = ++task;
+      try {
+        if (file.size > maxBytes) throw Error("文件超过 200 KB，请精简后再试。");
+        const text = await file.text();
+        if (signal.aborted || sequence !== task) return;
+        receive(text, /\.html?$/i.test(file.name), file.name);
+      } catch (error) { if (sequence === task) failure(error); }
+    }, {signal});
+    question.value = state.question;
+    question.oninput = () => { state.question = question.value; };
+    editor.oninput = () => { current().draft = editor.value; mode(); };
+    chooser.onchange = () => { show(Number(chooser.value)); };
+    host.addEventListener("keydown", event => {
+      if (event.isComposing || event.keyCode === 229) return;
+      if (event.key === "Escape" && expanded) {
+        event.preventDefault();
+        event.stopPropagation();
+        expand(false);
+      }
+      if (event.key === "Enter" && ((event.target === question && !event.shiftKey) ||
+        (event.target === editor && (event.metaKey || event.ctrlKey)))) {
+        event.preventDefault();
+        event.stopPropagation();
+        action(event.target === question ? "send" : "apply").click();
+      }
+    }, {signal});
+    window.addEventListener("message", event => {
+      if (!frame?.contentWindow || event.source !== frame.contentWindow || event.origin !== "null") return;
+      if (event.data?.kind === "paymentgo-prototype/escape" && expanded) {
+        expand(false);
+        return;
+      }
+      if (event.data?.kind === "paymentgo-prototype/height" && Number.isFinite(event.data.height) && event.data.height > 0) {
+        frame.style.height = Math.max(154, Math.min(640, Math.round(event.data.height))) + "px";
+      } else if (event.data?.kind === "paymentgo-prototype/error") say("原型未能完成交互，请检查源码。", true);
+    }, {signal});
+    const view = {
+      scope, open,
+      collapse() { ++task; ++generation; expand(false); },
+      receiver() {
+        const bound = generation;
+        return markdown => {
+          if (!active() || generation !== bound || typeof markdown !== "string") return false;
+          try {
+            ++task;
+            receive(markdown, false, "", true);
+            return true;
+          } catch (error) {
+            failure(error);
+            return false;
+          }
+        };
+      },
+      update(next) { context = next; mode(); },
+      dispose() {
+        if (signal.aborted) return;
+        lifetime.abort();
+        if (expanded) expand(false);
+        container.replaceChildren();
+        views.delete(container);
+      },
+    };
+    views.set(container, view);
+    attach();
+    if (state.turns.length) show(state.index);
+    else { example(context.variant); current().initial = true; }
+    return view;
+  }
+  function clearScope(scope) {
+    conversations.delete(scope);
+  }
+
+  // Obtain the callback when binding a visible conversation. A role change or navigation retires it.
+  function receiver(container) {
+    if (!container?.isConnected || !container.getClientRects().length) return null;
+    return views.get(container)?.receiver() ?? null;
+  }
+
+  window.PaymentGoPrototype = Object.freeze({mount, clearScope, receiver});
+})();
+
+</script>
 <script type="module">
 /* ISC License
 
@@ -7207,7 +8513,7 @@ const live = location.protocol === "http:" && params.has("room");
 const requestedScene = Object.hasOwn(scenes, params.get("scene"))
   ? params.get("scene")
   : document.documentElement.dataset.scene || "intro";
-const cacheKey = "pg-harmony-desk-7-" + requestedScene;
+const cacheKey = "pg-harmony-desk-7-" + requestedScene + (document.documentElement.dataset.entry === "prototype" ? "-prototype" : "");
 let s = initial(),
   who = Object.hasOwn(roles, params.get("role")) ? params.get("role") : scenes[requestedScene][2],
   page = scenes[requestedScene][3],
@@ -7261,7 +8567,7 @@ function render() {
         ),
       )
       .join("");
-  // Keep the tool preview mounted when shared events refresh the workspace.
+  // Keep the tool preview and prototype mounted when shared events refresh the workspace.
   el("workspace-nav").innerHTML = `
  <button tabindex="-1" data-do="nav" aria-label="收起导航" class="curtain ${mobileNav ? "open" : ""}"></button>
  <aside class="${mobileNav ? "reveal" : ""}">
@@ -7300,6 +8606,7 @@ function render() {
  <h1>${page === "tracking" ? "端侧打点核验" : "通勤路况卡片"} ${flag()}</h1></div>
  <div class="toolbar">${btn("导出交付物", "export", "outline", "Download")}${btn("WeLink 预览", "card", "outline", "MessageCircle")}</div></div>`
  }`;
+  el("helper-prototype").hidden = page !== "helper";
   renderTools();
   el("workspace-view").innerHTML = {
     tools: () => "",
@@ -7313,7 +8620,8 @@ function render() {
   wmPaintBar();
 }
 function go(to) {
-  if (location.hash === "#tools" && to !== "tools") {
+  if (page === "helper" && to !== "helper") helperPrototype?.collapse();
+  if ((location.hash === "#prototype" && to !== "helper") || (location.hash === "#tools" && to !== "tools")) {
     history.replaceState(history.state, "", location.href.split("#")[0]);
   }
   page = to;
@@ -7373,6 +8681,7 @@ function attention() {
          .map((a, i) => jump(a, i ? "outline" : "primary"))
          .join("")
  }
+ ${page === "home" ? btn("试用交互原型", "page:helper", "outline", "CodeXml") : ""}
  ${n.length === 1 ? btn(s.ask ? "查看影响" : "查看关联", "trace:1", "link") : ""}</div></section>`;
 }
 function traceCell(a, key) {
@@ -8174,7 +9483,29 @@ function scenesPanel() {
     "wide",
   );
 }
+let helperPrototype;
+function prototypeScope(role) {
+  return JSON.stringify(["delivery", requestedScene, params.get("room"), role]);
+}
+function resetHelperPrototypes() {
+  helperPrototype?.dispose();
+  helperPrototype = undefined;
+  for (const role of Object.keys(roles)) window.PaymentGoPrototype.clearScope(prototypeScope(role));
+}
 function helperView() {
+  const chat = el("helper-prototype");
+  // The first shared snapshot owns the initial minutes, not the offline fixture.
+  if (live && !online && !helperPrototype) {
+    chat.hidden = true;
+  } else {
+    helperPrototype = window.PaymentGoPrototype.mount(chat, {
+      variant: "commute",
+      scope: prototypeScope(who),
+      title: nav.helper[0],
+      minutes: s.minutes,
+      proposed: s.ask?.minutes,
+    });
+  }
   const n = next(s),
     bad = failures(s);
   const panels = [
@@ -9281,6 +10612,7 @@ function helpPanel() {
     "演练指南",
     `<p>这是终端云服务团队的一条虚构需求。可模拟五个角色，查看产品决策怎样传到端云开发与测试。</p>
  <ol class="guide">
+ <li><b>协作助手</b>　点「试用交互原型」，在对话里操作通勤卡片。草稿和原型只保留在本地，不会改变评审结论。</li>
  <li><b>产品</b>　把断网时间停在 4 分钟。对比两个方案，打开 WeLink 预览，同意 3 分钟。</li>
  <li><b>SE</b>　模拟读取新的 PRD 快照，再确认 180 秒的边界和缺失字段处理。</li>
  <li><b>ArkTS、Java</b>　顺序不限。试着让端侧晚一秒隐藏，云侧提交正常构建。</li>
@@ -9549,12 +10881,13 @@ document.addEventListener("click", async (e) => {
         if (!live)
           openPanel(
             "从头演练？",
-            "<p>将清空当前标签页的模拟决策、构建与验收记录。已下载的交付物不受影响。</p>",
+            "<p>将清空当前场景的模拟决策、构建与验收记录，以及各模拟角色的本地原型对话。已下载的交付物不受影响。</p>",
             back() + btn("重新开始", "clear", "primary"),
           );
         break;
       case "clear":
         if (!live) {
+          resetHelperPrototypes();
           s = initial();
           events = [];
           loadError = "";
@@ -9641,9 +10974,11 @@ if (live) {
     }
   }
 }
+if (location.hash === "#prototype" || document.documentElement.dataset.entry === "prototype") page = "helper";
 if (location.hash === "#tools" || (!location.hash && document.documentElement.dataset.entry === "tools")) page = "tools";
 window.addEventListener("hashchange", () => {
-  if (location.hash === "#tools") go("tools");
+  if (location.hash === "#prototype") go("helper");
+  else if (location.hash === "#tools") go("tools");
 });
 render();
 wmInit();

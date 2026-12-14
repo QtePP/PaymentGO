@@ -44,6 +44,20 @@ const samples = Object.fromEntries(
     readFileSync(join(root, "样例交付物", name)).toString("base64"),
   ]),
 );
+// These are classic browser scripts shared with the Go workbench. Keep the
+// source text out of template evaluation and out of the module export pass.
+const prototypeScripts = [
+  "vendor/purify.min.js",
+  "prototype-frame.js",
+  "prototype-examples.js",
+  "prototype.js",
+]
+  .map((file) => {
+    const notice = file === "vendor/purify.min.js" ? "/*" + read("../web/vendor/DOMPurify-LICENSE.txt").replaceAll("*/", "* /") + " */\n" : "";
+    const code = notice + read("../web/" + file).replace(/^\/\/# sourceMappingURL=.*$/gm, "");
+    return "<script>\n" + code.replace(/<\/script/gi, (tag) => "<\\/" + tag.slice(2)) + "\n</script>";
+  })
+  .join("\n");
 const scripts = [
   "columns.mjs",
   "case-design.mjs",
@@ -92,7 +106,9 @@ const html = read("ui/base.html")
       "\n" +
       read("memory/workspace.css") +
       "\n" +
-      read("../web/tool-plan.css"),
+      read("../web/tool-plan.css") +
+      "\n" +
+      read("../web/prototype.css").replace(/<\/style/gi, (tag) => "<\\/" + tag.slice(2)),
   )
   .replace(
     "/*SCRIPT*/",
@@ -105,12 +121,17 @@ const html = read("ui/base.html")
       JSON.stringify(samples) +
       ";\n" +
       scripts,
-  );
+  )
+  .replace("<!--PROTOTYPE-->", () => prototypeScripts);
 mkdirSync(dest, { recursive: true });
 writeFileSync(join(dest, "PaymentGo-负一屏.html"), html);
 writeFileSync(
   join(dest, "PaymentGo-工具选择.html"),
   html.replace('<html lang="zh-CN">', '<html lang="zh-CN" data-entry="tools">'),
+);
+writeFileSync(
+  join(dest, "PaymentGo-交互原型.html"),
+  html.replace('<html lang="zh-CN">', '<html lang="zh-CN" data-entry="prototype">'),
 );
 writeFileSync(
   join(dest, "PaymentGo-工作记忆.html"),

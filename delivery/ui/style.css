@@ -405,6 +405,14 @@ main {
   max-width: 1480px;
   margin: auto;
 }
+main:has(> #helper-prototype:not([hidden])) > * {
+  max-width: 980px;
+  margin-inline: auto;
+}
+#helper-prototype {
+  margin-bottom: 28px;
+  min-width: 0;
+}
 .headline {
   display: flex;
   align-items: center;
@@ -484,6 +492,11 @@ main {
 .actions {
   margin-top: 19px;
   flex-wrap: wrap;
+}
+@media (pointer: coarse) {
+  .focusbox .actions button {
+    min-height: 44px;
+  }
 }
 .sectitle {
   justify-content: space-between;

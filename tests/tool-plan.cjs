@@ -114,6 +114,11 @@ async function scenario(browser, file, entry) {
       assert.equal(await field(page, "task").inputValue(), request);
       assert.match(await names(page), /browser_task/);
       await page.locator("[data-page=super]").click();
+      await goal.fill("/prototype 支付结果");
+      await goal.press("Enter");
+      await page.locator("#prototype-chat iframe:visible").waitFor();
+      assert.equal(await panel(page).count(), 0);
+      await page.locator("[data-page=super]").click();
       await goal.fill("核验 ST-482 弱网领券");
       await goal.press("Enter");
       await page.locator('[data-act="cmd:start"]:visible').waitFor();

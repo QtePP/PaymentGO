@@ -1,0 +1,207 @@
+/* Shared conversation surface for the delivery and payment workbenches. */
+.pgp {
+  --pg-blue: #174fb9;
+  --pg-ink: #19283e;
+  --pg-secondary: #50647d;
+  --pg-line: #dce4ee;
+  --pg-soft: #f3f6fa;
+  --pg-wash: #edf4ff;
+  width: 100%;
+  max-width: 980px;
+  min-width: 0;
+  margin-inline: auto;
+  color: var(--pg-ink);
+  font: 14px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+  container: pgp / inline-size;
+  overflow-wrap: anywhere;
+}
+.pgp *, .pgp *::before, .pgp *::after { box-sizing: border-box; }
+.pgp [hidden] { display: none !important; }
+.pgp-head, .pgp-heading, .pgp-tools, .pgp-title, .pgp-bar, .pgp-switch, .pgp-controls, .pgp-view,
+.pgp-edit, .pgp-composebar, .pgp-turns, .pgp-speaker, .pgp-attachment {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.pgp-head, .pgp-controls, .pgp-composebar, .pgp-speaker, .pgp-bar { flex-wrap: wrap; }
+.pgp-head { justify-content: space-between; margin-bottom: 12px; }
+.pgp-heading { gap: 8px; font-size: 17px; }
+.pgp-heading svg { width: 20px; height: 20px; color: var(--pg-blue); }
+.pgp-heading span { font-size: 12px; padding: 2px 7px; border-radius: 6px; background: var(--pg-soft); color: var(--pg-secondary); }
+.pgp button, .pgp select, .pgp textarea {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  box-shadow: none;
+}
+.pgp button, .pgp select {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  padding-inline: 10px;
+  min-height: 34px;
+  flex: none;
+  white-space: nowrap;
+  font-size: 13px;
+  border-radius: 8px;
+  transition: color .15s, background-color .15s;
+}
+.pgp button:disabled { opacity: .52; cursor: default; }
+.pgp button:active:not(:disabled) { background: var(--pg-wash); }
+.pgp button:focus-visible, .pgp select:focus-visible, .pgp-editor:focus-visible {
+  outline: 2px solid var(--pg-blue);
+  outline-offset: -2px;
+}
+.pgp svg { flex: none; pointer-events: none; }
+.pgp button:not(:has(span)) { width: 34px; padding-inline: 0; }
+.pgp button[data-pgp=preview], .pgp button[data-pgp=phone] { width: auto; padding-inline: 10px; }
+.pgp [data-pgp=import], .pgp select { border: 1px solid var(--pg-line); }
+.pgp [data-pgp=import] { color: var(--pg-blue); }
+.pgp-turns { margin-bottom: 12px; justify-content: flex-end; color: var(--pg-secondary); }
+.pgp-turns select { width: min(340px, calc(100% - 90px)); text-overflow: ellipsis; background: white; }
+.pgp-user {
+  max-width: min(88%, 720px);
+  width: fit-content;
+  margin: 0 0 14px auto;
+  padding: 10px 15px;
+  border-radius: 15px 15px 4px 15px;
+  background: var(--pg-wash);
+  white-space: pre-wrap;
+  max-height: 110px;
+  overflow: auto;
+}
+.pgp-speaker { margin: 0 0 10px; gap: 4px 12px; font-size: 13px; }
+.pgp-speaker b { color: var(--pg-blue); font-size: 14px; }
+.pgp-speaker span { color: var(--pg-secondary); }
+.pgp-card {
+  background: white;
+  color: var(--pg-ink);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid var(--pg-line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.pgp-bar, .pgp-controls { flex: none; padding: 7px 10px 7px 14px; color: var(--pg-secondary); }
+.pgp-bar { border-bottom: 1px solid var(--pg-line); gap: 8px; }
+.pgp-title { flex: 1 1 150px; gap: 9px; color: var(--pg-ink); }
+.pgp-title svg { color: var(--pg-blue); }
+.pgp-title strong { font-size: 14px; font-weight: 600; }
+.pgp-switch { gap: 2px; background: var(--pg-soft); padding: 3px; border-radius: 10px; }
+.pgp-switch button { min-height: 28px; }
+.pgp-switch [aria-pressed=true] { background: white; color: var(--pg-ink); box-shadow: 0 1px 4px #19253718; font-weight: 500; }
+.pgp-stage { display: flex; align-items: stretch; justify-content: center; min-height: 0; }
+.pgp-stage[data-phone=true] {
+  background-color: #f7f9fd;
+  background-image: radial-gradient(#ccd6e7 .8px, transparent .9px);
+  background-size: 12px 12px;
+}
+.pgp-stage iframe { display: block; border: 0; width: 100%; height: 395px; min-height: 145px; background: white; }
+.pgp-stage[data-phone=true] iframe { width: min(390px, 100%); box-shadow: 0 0 0 1px var(--pg-line); }
+.pgp button[data-pgp=phone][aria-pressed=true] { background: var(--pg-wash); color: var(--pg-blue); }
+.pgp-controls { border-top: 1px solid var(--pg-line); gap: 4px; }
+.pgp-tools { gap: 3px; margin-left: auto; flex-shrink: 0; }
+.pgp button[data-pgp=quote] { color: var(--pg-blue); }
+.pgp textarea.pgp-editor {
+  display: block;
+  background: #f8fafd;
+  width: 100%;
+  height: clamp(245px, 43vh, 410px);
+  border-radius: 0;
+  padding: 14px 18px;
+  resize: vertical;
+  font: 13px/1.65 ui-monospace, "SF Mono", Consolas, monospace;
+  white-space: pre-wrap;
+  tab-size: 2;
+}
+.pgp-attachment {
+  background: var(--pg-wash);
+  color: var(--pg-blue);
+  font-size: 13px;
+  padding-left: 10px;
+  border-radius: 9px;
+}
+.pgp-attachment span { text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+.pgp-attachment button { margin-left: auto; }
+.pgp-compose {
+  margin-top: 16px;
+  padding: 8px 10px 9px;
+  border: 1px solid #cfd8e6;
+  border-radius: 16px;
+  box-shadow: 0 3px 10px #10233e09;
+  background: white;
+}
+.pgp-compose:focus-within { border-color: #769be1; box-shadow: 0 0 0 3px var(--pg-wash); }
+.pgp-compose textarea {
+  display: block;
+  padding: 7px;
+  width: 100%;
+  min-height: 40px;
+  max-height: 150px;
+  resize: vertical;
+  outline: none;
+  field-sizing: content;
+}
+.pgp-compose textarea::placeholder { color: #64748b; }
+.pgp-composebar { color: var(--pg-secondary); margin-top: 5px; }
+.pgp-composebar > button { background: var(--pg-soft); }
+.pgp button[data-pgp=send], .pgp button[data-pgp=apply] { color: white; background: var(--pg-blue); }
+.pgp button[data-pgp=send] { padding-inline: 13px; }
+.pgp-feedback, .pgp-note, .pgp-error { padding: 6px 12px; color: var(--pg-secondary); font-size: 13px; }
+.pgp-note { padding: 0 16px 9px; font-size: 12px; }
+.pgp-error, .pgp-feedback[data-error=true] { color: #ae331d; }
+.pgp .pgp-expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  width: min(1280px, calc(100vw - 32px));
+  height: calc(100dvh - 32px);
+  max-height: none;
+  margin: auto;
+  overflow: auto;
+  box-shadow: 0 20px 65px #0b203334;
+}
+.pgp-expanded::backdrop { background: #09183270; backdrop-filter: blur(3px); }
+.pgp-expanded .pgp-stage, .pgp-expanded textarea.pgp-editor { flex: 1; min-height: 180px; }
+.pgp-expanded .pgp-stage iframe { height: 100% !important; }
+@media (hover:hover) {
+  .pgp button:not(:disabled,[aria-pressed=true]):hover { color: var(--pg-ink); background: #eef2f8; }
+  .pgp [data-pgp=send]:not(:disabled):hover, .pgp [data-pgp=apply]:not(:disabled):hover { background: #103d9b; color: white; }
+}
+@media (pointer:coarse) {
+  .pgp button, .pgp select { min-height: 44px; }
+  .pgp button:not(:has(span)) { min-width: 44px; }
+  .pgp textarea, .pgp textarea.pgp-editor, .pgp select { font-size: 16px; }
+}
+@container pgp (max-width:540px) {
+  .pgp-head { margin-bottom: 10px; }
+  .pgp-bar { gap: 3px; padding: 5px; }
+  .pgp-title { flex-basis: 100px; padding-left: 4px; font-size: 13px; }
+  .pgp-title svg { display: none; }
+  .pgp-title strong { font-size: 13px; }
+  .pgp-user { max-width: 94%; }
+  .pgp-controls { padding: 4px; gap: 1px; }
+  .pgp-view, .pgp-tools, .pgp-edit { gap: 1px; }
+  .pgp button[data-pgp=phone], .pgp button[data-pgp=preview], .pgp button { padding-inline: 7px; }
+  .pgp [data-pgp=quote] span, .pgp [data-pgp=send] span { display: none; }
+  .pgp .pgp-composebar > button svg { display: none; }
+  .pgp-composebar { gap: 3px; }
+}
+@container pgp (max-width:390px) {
+  .pgp button[data-pgp=phone] { display: none; }
+  .pgp .pgp-heading span { display: none; }
+  .pgp .pgp-switch button { padding-inline: 6px; }
+  .pgp button[data-pgp=handoff] span { display: none; }
+  .pgp .pgp-composebar [data-pgp=send] { min-width: 42px; }
+}
+@media (prefers-reduced-motion:reduce) { .pgp button { transition: none; } }

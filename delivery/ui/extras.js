@@ -15,7 +15,29 @@ function scenesPanel() {
     "wide",
   );
 }
+let helperPrototype;
+function prototypeScope(role) {
+  return JSON.stringify(["delivery", requestedScene, params.get("room"), role]);
+}
+function resetHelperPrototypes() {
+  helperPrototype?.dispose();
+  helperPrototype = undefined;
+  for (const role of Object.keys(roles)) window.PaymentGoPrototype.clearScope(prototypeScope(role));
+}
 function helperView() {
+  const chat = el("helper-prototype");
+  // The first shared snapshot owns the initial minutes, not the offline fixture.
+  if (live && !online && !helperPrototype) {
+    chat.hidden = true;
+  } else {
+    helperPrototype = window.PaymentGoPrototype.mount(chat, {
+      variant: "commute",
+      scope: prototypeScope(who),
+      title: nav.helper[0],
+      minutes: s.minutes,
+      proposed: s.ask?.minutes,
+    });
+  }
   const n = next(s),
     bad = failures(s);
   const panels = [

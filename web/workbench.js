@@ -5386,6 +5386,12 @@ window.mountPaymentDesk = () => {
     const platform = s.platform,
       b = selectedBot();
     let msg = "";
+    const input = op === "botSend" ? get("botQ") : op === "message" ? get("im") : op === "ask" ? get("ask") : null;
+    if (input && !input.disabled && window.openPaymentPrototype?.(input.value)) {
+      input.value = "";
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      return;
+    }
     if (op === "import-browser" || op === "browser-manage" || op === "import-links") {
       if (running) {
         stop();

@@ -7,6 +7,7 @@ mkdir -p "$out/Windows" "$out/Server" "$out/Mac" "$out/Licenses"
 cp packaging/先读我.txt "$out/"
 cp packaging/Go-LICENSE.txt packaging/NSIS-COPYING.txt "$out/Licenses/"
 cp web/vendor/LICENSE "$out/Licenses/Lucide-LICENSE.txt"
+cp web/vendor/DOMPurify-LICENSE.txt "$out/Licenses/"
 python3 packaging/offline.py "$out/PaymentGo.html"
 export CGO_ENABLED=0
 go run ./cmd/winpack -out "$out/Windows" -exe-only

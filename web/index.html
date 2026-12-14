@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="workbench.css">
 <link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="prototype.css">
 <link rel="stylesheet" href="tool-plan.css">
 </head>
 <body>
@@ -18,6 +19,10 @@
 <main id="content">
 <header id="toolbar"></header>
 <section id="extra" hidden></section>
+<section id="super-prototype" aria-label="SuperAgent 交互原型" hidden>
+  <button type="button" class="flat" data-act="go:super"><i data-lucide="arrow-left" aria-hidden="true"></i>返回 SuperAgent</button>
+  <div id="prototype-chat"></div>
+</section>
 <div id="paymentgo-workbench" lang="zh-CN" aria-label="PaymentGo 企业工作台交互原型">
   <div class="fw-frame">
     <header class="fw-top">
@@ -56,6 +61,10 @@
 <script src="workbench.js"></script>
 <script src="decisions.js"></script>
 <script src="brain.js"></script>
+<script src="vendor/purify.min.js"></script>
+<script src="prototype-frame.js"></script>
+<script src="prototype-examples.js"></script>
+<script src="prototype.js"></script>
 <script src="tool-routing.js"></script>
 <script src="tool-plan.js"></script>
 <script src="app.js"></script>
