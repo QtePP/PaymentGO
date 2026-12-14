@@ -6,6 +6,7 @@
 
 | 入口 | 内容 |
 | --- | --- |
+| [工具选择](delivery/PaymentGo-工具选择.html) | 输入任务并切换可用工具，预演网页、设备、原生窗口和本地处理的分工。见 [DSH 与 Windows 宿主接入](native-host/工具选择.md) |
 | [工作记忆](delivery/PaymentGo-工作记忆.html) | 离线浏览时间线、决策、承诺、主动发现与隐私。见 [Windows 保存方案](delivery/memory/README.md) 和 [本机接口](delivery/memory/openapi.json) |
 | [负一屏工作台](delivery/PaymentGo-负一屏.html) | 从产品决定到端云并行开发和测试复核 |
 | [端侧打点核验](delivery/PaymentGo-端侧核验.html) | 4 条关联用例、10 组离线样例与 [Harmony Device 接入](delivery/端侧接入.md) |

@@ -6,6 +6,10 @@
 node --test acceptance.test.mjs
 ```
 
+## 按任务推荐工具
+
+[工具选择与 DSH 接入](工具选择.md) 说明共享规则、项目作用域、当前标签的只读交接和故障回退。新增测试可在本目录运行 `node --test tool-policy.test.mjs tool-routing.test.mjs`。
+
 ## 现场先定位五处代码
 
 | 现有宿主位置 | 需要接出的信息 | 完成标准 |

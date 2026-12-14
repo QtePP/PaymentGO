@@ -22,6 +22,7 @@ window.mountPaymentGo = () => {
     ["serverview", "server", "服务器 DSH"],
     ["lab", "activity", "运行中心", "自动化"],
     ["brain", "brain-circuit", "端侧大脑"],
+    ["tools", "route", "工具选择"],
     ["bots", "bot", "Bot 平台"],
     ["team", "messages-square", "专家讨论"],
     ["expertview", "git-fork", "会话专家树", "团队经验"],
@@ -30,10 +31,11 @@ window.mountPaymentGo = () => {
   ];
   const file = location.protocol === "file:",
     observing = (location.hash === "#observe" && !file) || window.memberUI.viewOnly;
-  const localPages = ["super", "lab", "team", "library", "brain", "decisions"];
+  const localPages = ["super", "tools", "lab", "team", "library", "brain", "decisions"];
   const palette = $("palette"),
     question = $("question");
   let route = observing ? "lab" : nav.find((n) => location.hash === "#" + n[0])?.[0] || "super",
+    toolPreview,
     toastID;
   window.pgNotify = (text) => {
     clearTimeout(toastID);
@@ -125,9 +127,18 @@ window.mountPaymentGo = () => {
     if (id !== "decisions" && route === "decisions") decisions.clearLink();
     const backToForm =
       id === "issues" && localPages.includes(route) && desk.current() === "issues" && $("fw-iTitle");
+    if (route === "tools" && id !== "tools") {
+      toolPreview?.dispose();
+      toolPreview = undefined;
+    }
     route = id;
     if (id === "super" || id === "brain" || id === "decisions") historyID = 0;
-    if (localPages.includes(id)) {
+    if (id === "tools") {
+      if (!toolPreview) {
+        extra.innerHTML = '<div class="pgt-shell"><h1>工具选择</h1><div id="tool-plan"></div></div>';
+        toolPreview = window.PaymentGoToolPlan.mount($("tool-plan"), { task: goal.replace(/^\/tools\s*/i, "") });
+      }
+    } else if (localPages.includes(id)) {
       paintExtra();
     } else if (!backToForm && (!init || desk.current() !== id)) {
       work.hidden = false;
@@ -710,9 +721,24 @@ window.mountPaymentGo = () => {
     info.textContent =
       "验收演练 · " + runKey(r) + " · " + (r.Decisions ? decisions.describe(r) : states[r.State]);
   }
+  function toolGoal() {
+    if (/^\/tools(?:\s|$)/i.test(goal.trim())) return true;
+    if (!goal.trim() || /ST-482|R218|领券|发券/i.test(goal) || Object.values(prompts).includes(goal)) return false;
+    const routing = window.PaymentGoRouting;
+    return routing.plan(goal, routing.demoOptions()).steps.length > 0;
+  }
+  function goalLabels() {
+    if (toolGoal()) return ["本地预演　·　不执行操作", "查看工具选择"];
+    return ["ST-482　·　跨业务联合验收样例", "查看计划"];
+  }
   function proposal(key) {
     const request = goal.trim();
     if (!key) {
+      if (toolGoal()) {
+        warnGoal = "";
+        go("tools");
+        return;
+      }
       if (
         request &&
         !/领券|发券|ST-482|弱网|鸿蒙|回执|上报|埋点|R218|运营|日报|USB|成功页|重试/i.test(request)
@@ -745,10 +771,11 @@ window.mountPaymentGo = () => {
       ? `<div class="notice warn">${esc(offlineHint)} ${goTo("lab", "运行中心", "activity", "flat")}</div>`
       : "";
     if ((!r || (done(r) && newGoal)) && !planning) {
+      const [caption, action] = goalLabels();
       return `<div class="assistant landing">${hint}<div class="goal-top"><span class="sign">${icon("sparkles")}</span><h1>这次想确认什么？</h1>
   <p>${area.unit.topics ? area.unit.name + " · " + area.unit.title + "。可从会话专家树继续核验。" : "交代一个目标，遇到需要你判断的步骤再停下来。"}</p></div>
   <div class="composer"><textarea id="goal" aria-label="任务目标" maxlength="180" rows="3" placeholder="${prompts.repeat}">${esc(goal)}</textarea>
-  <div class="line"><span>ST-482　·　跨业务联合验收样例</span>${button("plan", "查看计划", "arrow-right", "primary")}</div></div>
+  <div class="line"><span id="goal-caption">${caption}</span>${button("plan", '<span id="plan-label">' + action + "</span>", "arrow-right", "primary")}</div></div>
   ${warnGoal ? `<p class="notice">${warnGoal} ${button("other", "创建 Issue", "plus", "flat")}</p>` : ""}
   <div class="suggestions">${[
     ["repeat", "区分重复上报和重复发券", "scan-search"],
@@ -944,7 +971,10 @@ window.mountPaymentGo = () => {
   }
   document.addEventListener("input", (e) => {
     if (e.target.id === "note") remark = e.target.value;
-    if (e.target.id === "goal") goal = e.target.value;
+    if (e.target.id === "goal") {
+      goal = e.target.value;
+      [$("goal-caption").textContent, $("plan-label").textContent] = goalLabels();
+    }
   });
   document.addEventListener("change", (e) => {
     if (e.target.id === "scenario") {
@@ -1266,6 +1296,9 @@ window.mountPaymentGo = () => {
   if (openImporter && !observing) importEntry();
   else go(route, route === desk.current() || observing);
   window.addEventListener("hashchange", () => {
-    if (location.hash === "#browser-import" && !document.querySelector("dialog[open]")) importEntry();
+    if (document.querySelector("dialog[open]") || desk.modal()) return;
+    if (location.hash === "#browser-import") importEntry();
+    else if (location.hash === "#tools") go("tools");
+    else if (location.hash === "#super" && route === "tools") go("super");
   });
 };

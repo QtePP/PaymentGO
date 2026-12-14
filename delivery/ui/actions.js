@@ -361,6 +361,7 @@ document.addEventListener("click", async (e) => {
       case "scene": {
         const u = new URL(location.href);
         u.search = "";
+        u.hash = "";
         u.searchParams.set("scene", arg);
         window.open(u.href, "_blank", "noopener");
         break;
@@ -509,5 +510,9 @@ if (live) {
     }
   }
 }
+if (location.hash === "#tools" || (!location.hash && document.documentElement.dataset.entry === "tools")) page = "tools";
+window.addEventListener("hashchange", () => {
+  if (location.hash === "#tools") go("tools");
+});
 render();
 wmInit();

@@ -9,7 +9,18 @@
 <style>/*STYLE*/</style>
 </head>
 <body>
-<div id="root"></div>
+<div id="root">
+  <div id="workspace-nav"></div>
+  <div class="canvas">
+    <header id="workspace-header"></header>
+    <main>
+      <div id="workspace-heading"></div>
+      <section id="tool-plan" aria-label="工具选择" hidden></section>
+      <div id="workspace-view"></div>
+      <footer id="workspace-footer"></footer>
+    </main>
+  </div>
+</div>
 <dialog id="modal" aria-labelledby="dialogTitle"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <noscript>请在开启 JavaScript 的浏览器中查看演练。</noscript>

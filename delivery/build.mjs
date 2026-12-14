@@ -61,6 +61,8 @@ const scripts = [
   "cases.mjs",
   "memory/core.mjs",
   "memory/recording.mjs",
+  "../web/tool-routing.js",
+  "../web/tool-plan.js",
   "ui/shell.js",
   "memory/audio-ui.js",
   "memory/workspace.js",
@@ -88,7 +90,9 @@ const html = read("ui/base.html")
       "\n" +
       read("ui/tracking.css") +
       "\n" +
-      read("memory/workspace.css"),
+      read("memory/workspace.css") +
+      "\n" +
+      read("../web/tool-plan.css"),
   )
   .replace(
     "/*SCRIPT*/",
@@ -104,6 +108,10 @@ const html = read("ui/base.html")
   );
 mkdirSync(dest, { recursive: true });
 writeFileSync(join(dest, "PaymentGo-负一屏.html"), html);
+writeFileSync(
+  join(dest, "PaymentGo-工具选择.html"),
+  html.replace('<html lang="zh-CN">', '<html lang="zh-CN" data-entry="tools">'),
+);
 writeFileSync(
   join(dest, "PaymentGo-工作记忆.html"),
   html.replace('<html lang="zh-CN">', '<html lang="zh-CN" data-scene="memory">'),

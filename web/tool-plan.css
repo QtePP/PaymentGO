@@ -1,0 +1,152 @@
+/* Both workbenches mount the planner in a region of variable width. */
+.pgt-shell {
+  max-width: 940px;
+  margin-inline: auto;
+}
+.pgt-shell > h1 { margin: 8px 0 16px; }
+.pgt-plan {
+  --pgt-ink: #19283e;
+  --pgt-blue: #174fb9;
+  --pgt-soft: #edf4ff;
+  --pgt-sub: #50627b;
+  --pgt-line: #dce4ee;
+  container: pgt / inline-size;
+  width: 100%;
+  max-width: 940px;
+  min-width: 0;
+  margin-inline: auto;
+  text-align: left;
+  color: var(--pgt-ink);
+  font: 14px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+  overflow-wrap: anywhere;
+}
+.pgt-plan *, .pgt-plan *::before { box-sizing: border-box; min-width: 0; }
+.pgt-plan .pgt-top, .pgt-plan label, .pgt-plan .pgt-samples, .pgt-plan .pgt-tools,
+.pgt-plan .pgt-summary, .pgt-plan .pgt-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 9px;
+}
+.pgt-plan .pgt-top {
+  justify-content: space-between;
+  color: var(--pgt-sub);
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+.pgt-plan .pgt-top > span { display: inline-flex; align-items: center; gap: 8px; }
+.pgt-plan .pgt-top > span::before {
+  content: ""; width: 9px; height: 9px;
+  border-radius: 50%;
+  border: 2px solid var(--pgt-blue);
+}
+.pgt-plan select, .pgt-plan button {
+  font: inherit;
+  color: var(--pgt-ink);
+  background: white;
+  padding: 4px 9px;
+  border: 1px solid var(--pgt-line);
+  border-radius: 6px;
+  min-height: 32px;
+  cursor: pointer;
+}
+.pgt-plan :is(button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--pgt-blue);
+  outline-offset: 2px;
+}
+.pgt-plan .pgt-editor {
+  border: 1px solid #c9d6e7;
+  border-radius: 11px;
+  background: white;
+  padding: 12px 14px 10px;
+}
+.pgt-plan textarea {
+  display: block;
+  padding: 0;
+  margin: 0 0 10px;
+  width: 100%;
+  min-height: 46px;
+  max-height: 12em;
+  resize: vertical;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.55;
+  border: 0;
+  color: var(--pgt-ink);
+  background: transparent;
+  box-shadow: none;
+}
+.pgt-plan .pgt-editor:has(textarea:focus) { border-color: var(--pgt-blue); box-shadow: 0 0 0 3px var(--pgt-soft); }
+.pgt-plan .pgt-editor:has(textarea:focus) textarea:focus { outline: none; }
+.pgt-plan .pgt-samples { gap: 5px; color: var(--pgt-sub); font-size: 13px; }
+.pgt-plan .pgt-samples span { margin-right: 3px; }
+.pgt-plan .pgt-samples button { color: var(--pgt-sub); border-color: transparent; background: #f4f6fa; }
+.pgt-plan .pgt-samples button:hover, .pgt-plan .pgt-samples button[aria-pressed=true] {
+  color: var(--pgt-blue); background: var(--pgt-soft); border-color: #c7daf9;
+}
+.pgt-plan .pgt-tools {
+  padding-block: 11px;
+  border-bottom: 1px solid var(--pgt-line);
+  font-size: 13px;
+  gap: 0 17px;
+}
+.pgt-plan .pgt-tools b { font-weight: 600; }
+.pgt-plan .pgt-tools label { min-height: 34px; gap: 6px; cursor: pointer; flex-wrap: nowrap; }
+.pgt-plan .pgt-tools input {
+  accent-color: var(--pgt-blue);
+  width: 15px; height: 15px; flex: none;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.pgt-plan .pgt-summary { margin: 16px 0 8px; gap: 9px; }
+.pgt-plan .pgt-summary strong { font-size: 16px; }
+.pgt-plan [data-pgt=count] { font-size: 12px; color: var(--pgt-sub); }
+.pgt-plan [data-pgt=note] { font-size: 13px; color: var(--pgt-sub); margin-bottom: 8px; }
+.pgt-plan[data-status=blocked] [data-pgt=note] { color: #99500b; }
+.pgt-plan ol { list-style: none; padding: 0; margin: 0; }
+.pgt-plan li {
+  position: relative;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 12px;
+  padding: 6px 0 13px;
+}
+.pgt-plan li:last-child { padding-bottom: 0; }
+.pgt-plan li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 35px; bottom: -3px; left: 12px;
+  border-left: 1px solid #c5d5ee;
+}
+.pgt-plan .pgt-marker {
+  width: 26px; height: 26px;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--pgt-blue);
+  background: var(--pgt-soft);
+  border-radius: 50%;
+}
+.pgt-plan .pgt-heading { min-height: 26px; gap: 4px 10px; }
+.pgt-plan .pgt-heading strong { font-size: 15px; }
+.pgt-plan .pgt-heading code { color: var(--pgt-blue); font: 12px/1.5 ui-monospace, Consolas, monospace; white-space: normal; }
+.pgt-plan .pgt-reason, .pgt-plan .pgt-check { margin-top: 3px; font-size: 13px; color: var(--pgt-sub); }
+.pgt-plan .pgt-check b { font-weight: 500; color: #06705c; margin-right: 8px; }
+.pgt-plan .pgt-blocked .pgt-marker, .pgt-plan .pgt-block { color: #944a09; background: #fff1dc; }
+.pgt-plan .pgt-block { padding: 1px 6px; border-radius: 5px; font-size: 12px; }
+@container pgt (max-width: 550px) {
+  .pgt-plan .pgt-tools { display: grid; grid-template-columns: auto auto; gap: 0 10px; justify-content: start; }
+  .pgt-plan .pgt-tools b { grid-column: 1/-1; margin-bottom: 2px; }
+  .pgt-plan .pgt-top label { gap: 5px; }
+  .pgt-plan .pgt-editor { padding: 10px; }
+  .pgt-plan textarea { min-height: 72px; }
+  .pgt-plan .pgt-samples button { padding: 5px 7px; }
+  .pgt-plan li { gap: 9px; }
+}
+@container pgt (max-width: 335px) {
+  .pgt-plan .pgt-samples span { flex-basis: 100%; }
+  .pgt-plan .pgt-samples button { flex: 1 0 auto; }
+}

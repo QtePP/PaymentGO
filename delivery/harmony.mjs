@@ -1,4 +1,4 @@
-/** Local integration for Harmony Device 0.2.0. Only offline checks and fixed dry-run plans. */
+/** Local integration for Harmony Device 0.2.0 and 0.4.0. Only offline checks and fixed dry-run plans. */
 import { spawn } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { isDeepStrictEqual } from "node:util";
@@ -7,6 +7,48 @@ import { fileURLToPath } from "node:url";
 import { trackExamples, trackCases, gesturePlan } from "./harmony-fixtures.mjs";
 import { trackChecks } from "./harmony-records.mjs";
 import { caseNumber } from "./case-design.mjs";
+
+const versions = new Set(["0.2.0", "0.4.0"]);
+const counters = ["expected", "logical_reports", "physical_reports", "matched", "missing", "duplicate", "unexpected", "invalid_params"];
+const count = (v) => Number.isSafeInteger(v) && v >= 0;
+const isObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
+function checkData(version, data) {
+  if (!["FAIL", "PASS", "UNVERIFIED"].includes(data.verdict) || !counters.every((k) => count(data[k])) ||
+      !isObject(data.evidence) || !count(data.skipped_by_threshold) || !Array.isArray(data.instances) ||
+      !Array.isArray(data.issues) || !Array.isArray(data.needs_review) || !Object.hasOwn(data, "match_percent"))
+    throw Error();
+  if (version === "0.4.0" && (!isObject(data.context) || !isObject(data.by_channel) ||
+      !Array.isArray(data.by_step) || !Array.isArray(data.excluded) || !Object.hasOwn(data, "count_coverage_percent") ||
+      !["count_matched", "time_window", "out_of_order", "review", "deduplicated"].every((k) => count(data[k]))))
+    throw Error();
+}
+
+// Only the ten fixed samples are compared against the 0.2.0 archive. They do not
+// use timing, sequence or deduplication rules. Keep all fields on local reviews.
+function fixtureView({ version, data }) {
+  if (version === "0.2.0") return data;
+  const { count_matched, count_coverage_percent, time_window, out_of_order, review, by_channel, by_step,
+    context, deduplicated, excluded, ...original } = data;
+  if (![...Object.values(by_channel), ...by_step, ...excluded].every(isObject) ||
+      by_step.some((row) => !Object.hasOwn(by_channel, row.channel) || typeof row.step !== "string"))
+    throw Error("插件分组明细不完整。");
+  const channelEvidence = Object.fromEntries(Object.entries(by_channel).map(([k, row]) => [k, row.evidence]));
+  const summaryKeys = [...counters, "count_matched", "time_window", "out_of_order", "review"];
+  const agrees = (rows) => {
+    const statuses = new Set(rows.map((row) => row.verdict));
+    const combined = statuses.has("FAIL") ? "FAIL" : statuses.has("UNVERIFIED") ? "UNVERIFIED" : "PASS";
+    return combined === original.verdict && rows.every((row) => ["FAIL", "UNVERIFIED", "PASS"].includes(row.verdict)) &&
+      summaryKeys.every((key) => rows.every((row) => count(row[key])) &&
+        rows.reduce((sum, row) => sum + row[key], 0) === data[key]);
+  };
+  if (time_window || out_of_order || deduplicated || Object.keys(context).length ||
+      count_matched !== original.matched + original.invalid_params || count_coverage_percent !== original.match_percent ||
+      review !== original.needs_review.length || excluded.length !== original.skipped_by_threshold ||
+      excluded.some((item) => item.reason !== "BELOW_THRESHOLD") ||
+      !isDeepStrictEqual(channelEvidence, original.evidence) || !agrees(Object.values(by_channel)) || !agrees(by_step))
+    throw Error("插件扩展明细和固定样例不符。");
+  return original;
+}
 
 function callPlugin(op, payload) {
   const script = process.env.PAYMENTGO_HARMONY_PY;
@@ -34,12 +76,12 @@ function callPlugin(op, payload) {
     sub.on("close", (code) => {
       try {
         const result = JSON.parse(text);
-        if (code !== 0 || result.op !== op || result.ok !== true || result.version !== "0.2.0" || !result.data)
+        if (code !== 0 || result.op !== op || result.ok !== true || !versions.has(result.version) || !result.data)
           throw Error();
         if (op === "run" && (result.data.preview !== true || result.data.device_contacted !== false))
           throw Error();
-        if (op === "check" && !["FAIL", "PASS", "UNVERIFIED"].includes(result.data.verdict)) throw Error();
-        done(result.data);
+        if (op === "check") checkData(result.version, result.data);
+        done(result);
       } catch {
         fail(Error("插件回执不完整、版本不匹配或执行异常，未采信结果。"));
       }
@@ -49,13 +91,13 @@ function callPlugin(op, payload) {
 }
 export async function checkFixture(key) {
   if (!Object.hasOwn(trackExamples, key)) throw Error("未知核验样例。");
-  const fresh = await callPlugin("check", trackExamples[key].input);
+  const fresh = fixtureView(await callPlugin("check", trackExamples[key].input));
   if (!isDeepStrictEqual(fresh, trackChecks[key])) throw Error("插件返回与留存样例不一致，请核对契约与版本。");
   return fresh;
 }
 export async function previewPlan(id) {
   const plan = gesturePlan(id);
-  const data = await callPlugin("run", plan);
+  const { data } = await callPlugin("run", plan);
   if (
     !isDeepStrictEqual(
       plan.steps.map((step) => step.op),
@@ -90,7 +132,7 @@ export async function localReview(id, record) {
   const downgraded = Object.fromEntries(
     Object.entries(sources).map(([k, v]) => [k, ["ha_verified", "cloud_verified"].includes(v) ? "partial" : v]),
   );
-  const data = await callPlugin("check", { rules, facts, reports, sources: downgraded });
+  const { data } = await callPlugin("check", { rules, facts, reports, sources: downgraded });
   return {
     traceId: id,
     caseNo: record.caseNo,
