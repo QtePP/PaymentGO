@@ -188,7 +188,7 @@ test(
     const old = record("equal"),
       next = record("batch");
     const reviewed = await localReview("TC-41", old, out);
-    assert.equal(reviewed.engine, "Harmony Device 0.4.0");
+    assert.match(reviewed.engine, /^Harmony Device 0\.[45]\.0$/);
     assert.equal(reviewed.data.by_step[0].matched, 6);
     const pair = await compareRecords("TC-41", old, next, out);
     assert.equal(pair.automationAccepted, false);

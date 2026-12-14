@@ -2832,6 +2832,90 @@ summary {
 .hd-warning {
   color: #885116;
 }
+.seq-steps {
+  margin: 11px 0 16px;
+  color: var(--blue);
+}
+.seq-steps summary {
+  cursor: pointer;
+}
+.seq-message {
+  background: var(--wash);
+  color: var(--blue);
+  border-radius: 9px;
+  padding: 12px 14px;
+  margin: 12px 0;
+  line-height: 1.6;
+}
+.seq-message b {
+  display: block;
+  font-size: 15px;
+}
+.seq-message span,
+.seq-message li {
+  font-size: 13px;
+}
+.seq-message ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+.seq-message.green {
+  background: #e8f6ef;
+  color: #076644;
+}
+.seq-message.amber {
+  background: #fff5dd;
+  color: #805218;
+}
+.seq-message.red,
+.seq-warn {
+  background: #fff0ed;
+  color: #992d19;
+}
+.seq-list {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  overflow: hidden;
+  margin: 14px 0;
+}
+.seq-row {
+  display: grid;
+  grid-template-columns: 36px repeat(2, minmax(0, 1fr));
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.seq-row + .seq-row {
+  border-top: 1px solid var(--line);
+}
+.seq-row :is(span, div) {
+  padding: 6px 10px;
+}
+.seq-row > span {
+  text-align: center;
+  color: var(--dim);
+}
+.seq-row small {
+  display: block;
+  color: var(--dim);
+  font-size: 11px;
+  margin-top: 3px;
+}
+.seq-header {
+  background: #f0f4fa;
+  font-weight: 600;
+}
+.seq-warn {
+  font-weight: 600;
+}
+@media (max-width: 460px) {
+  .seq-row {
+    grid-template-columns: 26px repeat(2, minmax(0, 1fr));
+    font-size: 12px;
+  }
+  .seq-row :is(span, div) {
+    padding: 7px 5px;
+  }
+}
 
 [hidden] {
   display: none !important;
@@ -6049,6 +6133,82 @@ const harmony04 = {
     "TC-31": {"branches":[{"name":"首次达标","expected":1,"channels":{"OPERATION":1},"review":0},{"name":"曝光未达标","expected":0,"channels":{},"review":0}],"before":{"name":"刷新重报","verdict":"FAIL","expected":1,"logical":2,"physical":2,"matched":1,"percent":100},"after":{"name":"同次刷新去重","verdict":"PASS","expected":1,"logical":1,"physical":1,"matched":1,"percent":100},"comparable":true,"reasons":[],"introduced":[],"resolved":[{"channel":"OPERATION","step":"visit1","event":"demo_commute_visible","page":"P001","module":"commute","object":"commute_card","slot":"1","issue":"duplicate","fields":[],"count":1}],"persistent":[]},
     "TC-32": {"branches":[{"name":"退出后重入","expected":2,"channels":{"OPERATION":2},"review":0},{"name":"未重入","expected":1,"channels":{"OPERATION":1},"review":0}],"before":{"name":"缺少重入曝光","verdict":"FAIL","expected":2,"logical":1,"physical":1,"matched":1,"percent":50},"after":{"name":"重入后达标","verdict":"PASS","expected":2,"logical":2,"physical":2,"matched":2,"percent":100},"comparable":true,"reasons":[],"introduced":[],"resolved":[{"channel":"OPERATION","step":"visit2","event":"demo_commute_visible","page":"P001","module":"commute","object":"commute_card","slot":"1","issue":"missing","fields":[],"count":1}],"persistent":[]},
   },
+};
+
+/** Only the planned gestures and independent fixture observations determine predictions. */
+
+
+const observationSteps = {
+  "TC-41": [
+    ["observe", "grid_root", "entry"],
+    ["tap", "service_3", "tap3"],
+  ],
+  "TC-42": [
+    ["mark", "核对请求结束事实", "feed"],
+    ["wait_for", "gift_root", "open"],
+  ],
+  "TC-31": [["observe", "commute_card", "visit1"]],
+  "TC-32": [
+    ["observe", "commute_card", "visit1"],
+    ["observe", "commute_card", "visit2"],
+  ],
+};
+
+function sequenceInput(key) {
+  if (!Object.hasOwn(trackExamples, key)) throw Error("未知序列样例。");
+  const {
+    traceId,
+    input: { rules, facts },
+  } = trackExamples[key];
+  const anchors = [...observationSteps[traceId]];
+  const operations = [],
+    bindings = [];
+  for (const [i, step] of gesturePlan(traceId).steps.entries()) {
+    const anchor = anchors[0];
+    const matches =
+      anchor && step.op === anchor[0] && (step.id === "REPLACE_" + anchor[1] || step.label === anchor[1]);
+    const name = matches ? anchors.shift()[2] : "op" + (i + 1);
+    operations.push({ ...step, step: name });
+    const when = { op: step.op, step: name };
+    for (const k of ["id", "label", "direction", "container_id"]) if (step[k]) when[k] = step[k];
+    bindings.push({ when, facts: facts.filter((f) => f.step === name).map(({ step, ...rest }) => rest) });
+  }
+  if (anchors.length || bindings.flatMap((b) => b.facts).length !== facts.length)
+    throw Error("动作与业务观测未能逐项关联。");
+  return { operations, bindings, rules, order_scope: "global" };
+}
+
+// Order-only fault injection starts from a separate, successful physical batch.
+function sequenceActual(key, variant, predictionId) {
+  if (!Object.hasOwn(trackExamples, key)) throw Error("未知序列样例。");
+  const { traceId, input } = trackExamples[key];
+  if (variant === "sample")
+    return { prediction_id: predictionId, ordered: true, sources: input.sources, reports: input.reports };
+  if (traceId !== "TC-41" || key !== "equal" || !["normal", "swapped"].includes(variant))
+    throw Error("此用例未提供所选实报样例。");
+  const baseline = trackExamples.batch.input;
+  const reports = baseline.reports.flatMap(({ instances, ...head }) =>
+    instances ? instances.map((item) => ({ ...head, ...item })) : [head],
+  );
+  if (variant === "swapped") {
+    const n = reports.length;
+    [reports[n - 1], reports[n - 2]] = [reports[n - 2], reports[n - 1]];
+  }
+  return { prediction_id: predictionId, ordered: true, sources: baseline.sources, reports };
+}
+
+/** Offline synthetic captures from Harmony Device 0.5.0. Verified independently by node harmony.mjs verify. */
+const sequenceRecords = {
+  "equal": {"forecast":{"prediction_id":"2eec77ba424673ee88e1bff92c7fe32778780a53a169c7dcfc68241f3b0d281c","order_scope":"global","steps":[{"operation":1,"step":"op1","op":"mark","expected":0},{"operation":2,"step":"op2","op":"wait_for","expected":0},{"operation":3,"step":"op3","op":"swipe","expected":0},{"operation":4,"step":"op4","op":"wait_for","expected":0},{"operation":5,"step":"op5","op":"swipe_until","expected":0},{"operation":6,"step":"op6","op":"wait_for","expected":0},{"operation":7,"step":"entry","op":"observe","expected":7},{"operation":8,"step":"op8","op":"wait_for","expected":0},{"operation":9,"step":"tap3","op":"tap","expected":1},{"operation":10,"step":"op10","op":"wait_for","expected":0},{"operation":11,"step":"op11","op":"back","expected":0},{"operation":12,"step":"op12","op":"wait_for","expected":0},{"operation":13,"step":"op13","op":"swipe","expected":0},{"operation":14,"step":"op14","op":"wait_for","expected":0},{"operation":15,"step":"op15","op":"mark","expected":0}],"expected":8,"predicted":[{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"showcase","object":"card_a","slot":"1","position":1,"operation":7},{"channel":"OPERATION","step":"entry","event":"S002","page":"P001","module":"grid_module","object":"grid_root","slot":"1","position":2,"operation":7},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_1","slot":"1","position":3,"operation":7},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_2","slot":"2","position":4,"operation":7},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_3","slot":"3","position":5,"operation":7},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_4","slot":"4","position":6,"operation":7},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_5","slot":"5","position":7,"operation":7},{"channel":"OPERATION","step":"tap3","event":"C001","page":"P001","module":"grid","object":"svc_3","slot":"3","position":8,"operation":9}],"needs_review":[],"excluded":[{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_6","slot":"6","reason":"BELOW_THRESHOLD"}],"phase":"forecast","verdict":"PREDICTED","alert":false,"alerts":[],"first_difference":null},"sample":{"needs_review":[],"phase":"comparison","alert":true,"alerts":[{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_2","slot":"2","issue":"duplicate","actual_pos":6,"expected_pos":4,"report":6},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_4","slot":"4","expected_pos":6,"operation":7,"issue":"missing"}],"verdict":"FAIL","physical_reports":8,"logical_reports":8,"observed":[{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"showcase","object":"card_a","slot":"1","position":1,"report":1,"step_inferred":false},{"channel":"OPERATION","step":"entry","event":"S002","page":"P001","module":"grid_module","object":"grid_root","slot":"1","position":2,"report":2,"step_inferred":false},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_1","slot":"1","position":3,"report":3,"step_inferred":false},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_2","slot":"2","position":4,"report":4,"step_inferred":false},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_3","slot":"3","position":5,"report":5,"step_inferred":false},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_2","slot":"2","position":6,"report":6,"step_inferred":false},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_5","slot":"5","position":7,"report":7,"step_inferred":false},{"channel":"OPERATION","step":"tap3","event":"C001","page":"P001","module":"grid","object":"svc_3","slot":"3","position":8,"report":8,"step_inferred":false}],"counts":{"duplicate":1,"missing":1},"first_difference":{"expected_pos":6,"actual_pos":6},"ordered":true,"evidence":{"OPERATION":"FIXTURE"}},"normal":{"needs_review":[],"phase":"comparison","alert":false,"alerts":[],"verdict":"PASS","physical_reports":8,"logical_reports":8,"observed":[{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"showcase","object":"card_a","slot":"1","position":1,"report":1,"step_inferred":false},{"channel":"OPERATION","step":"entry","event":"S002","page":"P001","module":"grid_module","object":"grid_root","slot":"1","position":2,"report":2,"step_inferred":false},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_1","slot":"1","position":3,"report":3,"step_inferred":false},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_2","slot":"2","position":4,"report":4,"step_inferred":false},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_3","slot":"3","position":5,"report":5,"step_inferred":false},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_4","slot":"4","position":6,"report":6,"step_inferred":false},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_5","slot":"5","position":7,"report":7,"step_inferred":false},{"channel":"OPERATION","step":"tap3","event":"C001","page":"P001","module":"grid","object":"svc_3","slot":"3","position":8,"report":8,"step_inferred":false}],"counts":{},"first_difference":null,"ordered":true,"evidence":{"OPERATION":"FIXTURE"}},"swapped":{"needs_review":[],"phase":"comparison","alert":true,"alerts":[{"channel":"OPERATION","step":"tap3","event":"C001","page":"P001","module":"grid","object":"svc_3","slot":"3","expected_pos":8,"operation":9,"actual_pos":7,"report":7,"issue":"out_of_order"}],"verdict":"FAIL","physical_reports":8,"logical_reports":8,"observed":[{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"showcase","object":"card_a","slot":"1","position":1,"report":1,"step_inferred":false},{"channel":"OPERATION","step":"entry","event":"S002","page":"P001","module":"grid_module","object":"grid_root","slot":"1","position":2,"report":2,"step_inferred":false},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_1","slot":"1","position":3,"report":3,"step_inferred":false},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_2","slot":"2","position":4,"report":4,"step_inferred":false},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_3","slot":"3","position":5,"report":5,"step_inferred":false},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_4","slot":"4","position":6,"report":6,"step_inferred":false},{"channel":"OPERATION","step":"tap3","event":"C001","page":"P001","module":"grid","object":"svc_3","slot":"3","position":7,"report":7,"step_inferred":false},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_5","slot":"5","position":8,"report":8,"step_inferred":false}],"counts":{"out_of_order":1},"first_difference":{"expected_pos":7,"actual_pos":7},"ordered":true,"evidence":{"OPERATION":"FIXTURE"}}},
+  "batch": {"forecast":{"prediction_id":"2eec77ba424673ee88e1bff92c7fe32778780a53a169c7dcfc68241f3b0d281c","order_scope":"global","steps":[{"operation":1,"step":"op1","op":"mark","expected":0},{"operation":2,"step":"op2","op":"wait_for","expected":0},{"operation":3,"step":"op3","op":"swipe","expected":0},{"operation":4,"step":"op4","op":"wait_for","expected":0},{"operation":5,"step":"op5","op":"swipe_until","expected":0},{"operation":6,"step":"op6","op":"wait_for","expected":0},{"operation":7,"step":"entry","op":"observe","expected":7},{"operation":8,"step":"op8","op":"wait_for","expected":0},{"operation":9,"step":"tap3","op":"tap","expected":1},{"operation":10,"step":"op10","op":"wait_for","expected":0},{"operation":11,"step":"op11","op":"back","expected":0},{"operation":12,"step":"op12","op":"wait_for","expected":0},{"operation":13,"step":"op13","op":"swipe","expected":0},{"operation":14,"step":"op14","op":"wait_for","expected":0},{"operation":15,"step":"op15","op":"mark","expected":0}],"expected":8,"predicted":[{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"showcase","object":"card_a","slot":"1","position":1,"operation":7},{"channel":"OPERATION","step":"entry","event":"S002","page":"P001","module":"grid_module","object":"grid_root","slot":"1","position":2,"operation":7},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_1","slot":"1","position":3,"operation":7},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_2","slot":"2","position":4,"operation":7},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_3","slot":"3","position":5,"operation":7},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_4","slot":"4","position":6,"operation":7},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_5","slot":"5","position":7,"operation":7},{"channel":"OPERATION","step":"tap3","event":"C001","page":"P001","module":"grid","object":"svc_3","slot":"3","position":8,"operation":9}],"needs_review":[],"excluded":[{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_6","slot":"6","reason":"BELOW_THRESHOLD"}],"phase":"forecast","verdict":"PREDICTED","alert":false,"alerts":[],"first_difference":null},"sample":{"needs_review":[],"phase":"comparison","alert":false,"alerts":[],"verdict":"PASS","physical_reports":4,"logical_reports":8,"observed":[{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"showcase","object":"card_a","slot":"1","position":1,"report":1,"step_inferred":false},{"channel":"OPERATION","step":"entry","event":"S002","page":"P001","module":"grid_module","object":"grid_root","slot":"1","position":2,"report":2,"step_inferred":false},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_1","slot":"1","position":3,"report":3,"step_inferred":false},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_2","slot":"2","position":4,"report":3,"step_inferred":false},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_3","slot":"3","position":5,"report":3,"step_inferred":false},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_4","slot":"4","position":6,"report":3,"step_inferred":false},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_5","slot":"5","position":7,"report":3,"step_inferred":false},{"channel":"OPERATION","step":"tap3","event":"C001","page":"P001","module":"grid","object":"svc_3","slot":"3","position":8,"report":4,"step_inferred":false}],"counts":{},"first_difference":null,"ordered":true,"evidence":{"OPERATION":"FIXTURE"}}},
+  "exposure": {"forecast":{"prediction_id":"b962c58bc24c7d692c03be1c10a7e4d76daa7b7c4c68c394ac5ffa2f73cb9086","order_scope":"global","steps":[{"operation":1,"step":"op1","op":"mark","expected":0},{"operation":2,"step":"op2","op":"wait_for","expected":0},{"operation":3,"step":"op3","op":"swipe","expected":0},{"operation":4,"step":"op4","op":"wait_for","expected":0},{"operation":5,"step":"op5","op":"swipe_until","expected":0},{"operation":6,"step":"op6","op":"wait_for","expected":0},{"operation":7,"step":"entry","op":"observe","expected":6},{"operation":8,"step":"op8","op":"wait_for","expected":0},{"operation":9,"step":"tap3","op":"tap","expected":1},{"operation":10,"step":"op10","op":"wait_for","expected":0},{"operation":11,"step":"op11","op":"back","expected":0},{"operation":12,"step":"op12","op":"wait_for","expected":0},{"operation":13,"step":"op13","op":"swipe","expected":0},{"operation":14,"step":"op14","op":"wait_for","expected":0},{"operation":15,"step":"op15","op":"mark","expected":0}],"expected":7,"predicted":[{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"showcase","object":"card_a","slot":"1","position":1,"operation":7},{"channel":"OPERATION","step":"entry","event":"S002","page":"P001","module":"grid_module","object":"grid_root","slot":"1","position":2,"operation":7},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_2","slot":"2","position":3,"operation":7},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_3","slot":"3","position":4,"operation":7},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_4","slot":"4","position":5,"operation":7},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_5","slot":"5","position":6,"operation":7},{"channel":"OPERATION","step":"tap3","event":"C001","page":"P001","module":"grid","object":"svc_3","slot":"3","position":7,"operation":9}],"needs_review":[{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_1","slot":"1","reason":"EXPOSURE_UNVERIFIED"}],"excluded":[{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_6","slot":"6","reason":"BELOW_THRESHOLD"}],"phase":"forecast","verdict":"UNVERIFIED","alert":false,"alerts":[],"first_difference":null},"sample":{"needs_review":[{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_1","slot":"1","reason":"EXPOSURE_UNVERIFIED"}],"phase":"comparison","alert":false,"alerts":[],"verdict":"UNVERIFIED","physical_reports":8,"logical_reports":8,"observed":[{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"showcase","object":"card_a","slot":"1","position":1,"report":1,"step_inferred":false},{"channel":"OPERATION","step":"entry","event":"S002","page":"P001","module":"grid_module","object":"grid_root","slot":"1","position":2,"report":2,"step_inferred":false},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_1","slot":"1","position":3,"report":3,"step_inferred":false},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_2","slot":"2","position":4,"report":4,"step_inferred":false},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_3","slot":"3","position":5,"report":5,"step_inferred":false},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_4","slot":"4","position":6,"report":6,"step_inferred":false},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_5","slot":"5","position":7,"report":7,"step_inferred":false},{"channel":"OPERATION","step":"tap3","event":"C001","page":"P001","module":"grid","object":"svc_3","slot":"3","position":8,"report":8,"step_inferred":false}],"counts":{},"first_difference":null,"ordered":true,"evidence":{"OPERATION":"FIXTURE"}}},
+  "hilog": {"forecast":{"prediction_id":"2eec77ba424673ee88e1bff92c7fe32778780a53a169c7dcfc68241f3b0d281c","order_scope":"global","steps":[{"operation":1,"step":"op1","op":"mark","expected":0},{"operation":2,"step":"op2","op":"wait_for","expected":0},{"operation":3,"step":"op3","op":"swipe","expected":0},{"operation":4,"step":"op4","op":"wait_for","expected":0},{"operation":5,"step":"op5","op":"swipe_until","expected":0},{"operation":6,"step":"op6","op":"wait_for","expected":0},{"operation":7,"step":"entry","op":"observe","expected":7},{"operation":8,"step":"op8","op":"wait_for","expected":0},{"operation":9,"step":"tap3","op":"tap","expected":1},{"operation":10,"step":"op10","op":"wait_for","expected":0},{"operation":11,"step":"op11","op":"back","expected":0},{"operation":12,"step":"op12","op":"wait_for","expected":0},{"operation":13,"step":"op13","op":"swipe","expected":0},{"operation":14,"step":"op14","op":"wait_for","expected":0},{"operation":15,"step":"op15","op":"mark","expected":0}],"expected":8,"predicted":[{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"showcase","object":"card_a","slot":"1","position":1,"operation":7},{"channel":"OPERATION","step":"entry","event":"S002","page":"P001","module":"grid_module","object":"grid_root","slot":"1","position":2,"operation":7},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_1","slot":"1","position":3,"operation":7},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_2","slot":"2","position":4,"operation":7},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_3","slot":"3","position":5,"operation":7},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_4","slot":"4","position":6,"operation":7},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_5","slot":"5","position":7,"operation":7},{"channel":"OPERATION","step":"tap3","event":"C001","page":"P001","module":"grid","object":"svc_3","slot":"3","position":8,"operation":9}],"needs_review":[],"excluded":[{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_6","slot":"6","reason":"BELOW_THRESHOLD"}],"phase":"forecast","verdict":"PREDICTED","alert":false,"alerts":[],"first_difference":null},"sample":{"needs_review":[{"channel":"OPERATION","reason":"INSUFFICIENT_EVIDENCE"}],"phase":"comparison","alert":false,"alerts":[],"verdict":"UNVERIFIED","physical_reports":8,"logical_reports":8,"observed":[{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"showcase","object":"card_a","slot":"1","position":1,"report":1,"step_inferred":false},{"channel":"OPERATION","step":"entry","event":"S002","page":"P001","module":"grid_module","object":"grid_root","slot":"1","position":2,"report":2,"step_inferred":false},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_1","slot":"1","position":3,"report":3,"step_inferred":false},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_2","slot":"2","position":4,"report":4,"step_inferred":false},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_3","slot":"3","position":5,"report":5,"step_inferred":false},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_4","slot":"4","position":6,"report":6,"step_inferred":false},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_5","slot":"5","position":7,"report":7,"step_inferred":false},{"channel":"OPERATION","step":"tap3","event":"C001","page":"P001","module":"grid","object":"svc_3","slot":"3","position":8,"report":8,"step_inferred":false}],"counts":{},"first_difference":null,"ordered":true,"evidence":{"OPERATION":"INSUFFICIENT_EVIDENCE"}}},
+  "extra": {"forecast":{"prediction_id":"2eec77ba424673ee88e1bff92c7fe32778780a53a169c7dcfc68241f3b0d281c","order_scope":"global","steps":[{"operation":1,"step":"op1","op":"mark","expected":0},{"operation":2,"step":"op2","op":"wait_for","expected":0},{"operation":3,"step":"op3","op":"swipe","expected":0},{"operation":4,"step":"op4","op":"wait_for","expected":0},{"operation":5,"step":"op5","op":"swipe_until","expected":0},{"operation":6,"step":"op6","op":"wait_for","expected":0},{"operation":7,"step":"entry","op":"observe","expected":7},{"operation":8,"step":"op8","op":"wait_for","expected":0},{"operation":9,"step":"tap3","op":"tap","expected":1},{"operation":10,"step":"op10","op":"wait_for","expected":0},{"operation":11,"step":"op11","op":"back","expected":0},{"operation":12,"step":"op12","op":"wait_for","expected":0},{"operation":13,"step":"op13","op":"swipe","expected":0},{"operation":14,"step":"op14","op":"wait_for","expected":0},{"operation":15,"step":"op15","op":"mark","expected":0}],"expected":8,"predicted":[{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"showcase","object":"card_a","slot":"1","position":1,"operation":7},{"channel":"OPERATION","step":"entry","event":"S002","page":"P001","module":"grid_module","object":"grid_root","slot":"1","position":2,"operation":7},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_1","slot":"1","position":3,"operation":7},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_2","slot":"2","position":4,"operation":7},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_3","slot":"3","position":5,"operation":7},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_4","slot":"4","position":6,"operation":7},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_5","slot":"5","position":7,"operation":7},{"channel":"OPERATION","step":"tap3","event":"C001","page":"P001","module":"grid","object":"svc_3","slot":"3","position":8,"operation":9}],"needs_review":[],"excluded":[{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_6","slot":"6","reason":"BELOW_THRESHOLD"}],"phase":"forecast","verdict":"PREDICTED","alert":false,"alerts":[],"first_difference":null},"sample":{"needs_review":[],"phase":"comparison","alert":true,"alerts":[{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_6","slot":"6","issue":"unexpected","actual_pos":9,"report":9}],"verdict":"FAIL","physical_reports":9,"logical_reports":9,"observed":[{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"showcase","object":"card_a","slot":"1","position":1,"report":1,"step_inferred":false},{"channel":"OPERATION","step":"entry","event":"S002","page":"P001","module":"grid_module","object":"grid_root","slot":"1","position":2,"report":2,"step_inferred":false},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_1","slot":"1","position":3,"report":3,"step_inferred":false},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_2","slot":"2","position":4,"report":4,"step_inferred":false},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_3","slot":"3","position":5,"report":5,"step_inferred":false},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_4","slot":"4","position":6,"report":6,"step_inferred":false},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_5","slot":"5","position":7,"report":7,"step_inferred":false},{"channel":"OPERATION","step":"tap3","event":"C001","page":"P001","module":"grid","object":"svc_3","slot":"3","position":8,"report":8,"step_inferred":false},{"channel":"OPERATION","step":"entry","event":"S003","page":"P001","module":"grid","object":"svc_6","slot":"6","position":9,"report":9,"step_inferred":false}],"counts":{"unexpected":1},"first_difference":{"expected_pos":null,"actual_pos":9},"ordered":true,"evidence":{"OPERATION":"FIXTURE"}}},
+  "h5": {"forecast":{"prediction_id":"02106a83404a3a586e1cf369f28f72bc0dba2fd932725809cb8406a0bda28aac","order_scope":"global","steps":[{"operation":1,"step":"op1","op":"mark","expected":0},{"operation":2,"step":"op2","op":"wait_for","expected":0},{"operation":3,"step":"op3","op":"swipe","expected":0},{"operation":4,"step":"op4","op":"wait_for","expected":0},{"operation":5,"step":"op5","op":"swipe_until","expected":0},{"operation":6,"step":"op6","op":"wait_for","expected":0},{"operation":7,"step":"feed","op":"mark","expected":1},{"operation":8,"step":"op8","op":"wait_for","expected":0},{"operation":9,"step":"op9","op":"tap","expected":0},{"operation":10,"step":"open","op":"wait_for","expected":1},{"operation":11,"step":"op11","op":"back","expected":0},{"operation":12,"step":"op12","op":"wait_for","expected":0},{"operation":13,"step":"op13","op":"swipe","expected":0},{"operation":14,"step":"op14","op":"wait_for","expected":0},{"operation":15,"step":"op15","op":"mark","expected":0}],"expected":2,"predicted":[{"channel":"MAINTENANCE","step":"feed","event":"demo_result","page":"P001","module":"grid","object":"grid_root","slot":"1","position":1,"operation":7},{"channel":"H5","step":"open","event":"demo_gift_open","page":"H5_page","module":"gift","object":"gift_home","slot":"1","position":2,"operation":10}],"needs_review":[],"excluded":[],"phase":"forecast","verdict":"PREDICTED","alert":false,"alerts":[],"first_difference":null},"sample":{"needs_review":[{"channel":"H5","reason":"CLOUD_REQUIRED"}],"phase":"comparison","alert":false,"alerts":[],"verdict":"UNVERIFIED","physical_reports":1,"logical_reports":1,"observed":[{"channel":"MAINTENANCE","step":"feed","event":"demo_result","page":"P001","module":"grid","object":"grid_root","slot":"1","position":1,"report":1,"step_inferred":false}],"counts":{},"first_difference":null,"ordered":true,"evidence":{"H5":"CLOUD_REQUIRED","MAINTENANCE":"FIXTURE"}}},
+  "param": {"forecast":{"prediction_id":"02106a83404a3a586e1cf369f28f72bc0dba2fd932725809cb8406a0bda28aac","order_scope":"global","steps":[{"operation":1,"step":"op1","op":"mark","expected":0},{"operation":2,"step":"op2","op":"wait_for","expected":0},{"operation":3,"step":"op3","op":"swipe","expected":0},{"operation":4,"step":"op4","op":"wait_for","expected":0},{"operation":5,"step":"op5","op":"swipe_until","expected":0},{"operation":6,"step":"op6","op":"wait_for","expected":0},{"operation":7,"step":"feed","op":"mark","expected":1},{"operation":8,"step":"op8","op":"wait_for","expected":0},{"operation":9,"step":"op9","op":"tap","expected":0},{"operation":10,"step":"open","op":"wait_for","expected":1},{"operation":11,"step":"op11","op":"back","expected":0},{"operation":12,"step":"op12","op":"wait_for","expected":0},{"operation":13,"step":"op13","op":"swipe","expected":0},{"operation":14,"step":"op14","op":"wait_for","expected":0},{"operation":15,"step":"op15","op":"mark","expected":0}],"expected":2,"predicted":[{"channel":"MAINTENANCE","step":"feed","event":"demo_result","page":"P001","module":"grid","object":"grid_root","slot":"1","position":1,"operation":7},{"channel":"H5","step":"open","event":"demo_gift_open","page":"H5_page","module":"gift","object":"gift_home","slot":"1","position":2,"operation":10}],"needs_review":[],"excluded":[],"phase":"forecast","verdict":"PREDICTED","alert":false,"alerts":[],"first_difference":null},"sample":{"needs_review":[{"channel":"H5","reason":"CLOUD_REQUIRED"}],"phase":"comparison","alert":true,"alerts":[{"channel":"MAINTENANCE","step":"feed","event":"demo_result","page":"P001","module":"grid","object":"grid_root","slot":"1","expected_pos":1,"operation":7,"actual_pos":1,"report":1,"issue":"invalid_params","fields":["requestId"]}],"verdict":"FAIL","physical_reports":1,"logical_reports":1,"observed":[{"channel":"MAINTENANCE","step":"feed","event":"demo_result","page":"P001","module":"grid","object":"grid_root","slot":"1","position":1,"report":1,"step_inferred":false}],"counts":{"invalid_params":1},"first_difference":{"expected_pos":1,"actual_pos":1},"ordered":true,"evidence":{"H5":"CLOUD_REQUIRED","MAINTENANCE":"FIXTURE"}}},
+  "refresh": {"forecast":{"prediction_id":"4b1dc9b62c573f7357b103a741edce8e8e7f00b6cc727d1eba4e059bd5565191","order_scope":"global","steps":[{"operation":1,"step":"op1","op":"mark","expected":0},{"operation":2,"step":"op2","op":"wait_for","expected":0},{"operation":3,"step":"op3","op":"swipe","expected":0},{"operation":4,"step":"op4","op":"wait_for","expected":0},{"operation":5,"step":"op5","op":"wait_for","expected":0},{"operation":6,"step":"visit1","op":"observe","expected":1},{"operation":7,"step":"op7","op":"swipe","expected":0},{"operation":8,"step":"op8","op":"wait_for","expected":0},{"operation":9,"step":"op9","op":"swipe","expected":0},{"operation":10,"step":"op10","op":"wait_for","expected":0},{"operation":11,"step":"op11","op":"swipe","expected":0},{"operation":12,"step":"op12","op":"wait_for","expected":0},{"operation":13,"step":"op13","op":"mark","expected":0},{"operation":14,"step":"op14","op":"swipe","expected":0},{"operation":15,"step":"op15","op":"wait_for","expected":0},{"operation":16,"step":"op16","op":"mark","expected":0}],"expected":1,"predicted":[{"channel":"OPERATION","step":"visit1","event":"demo_commute_visible","page":"P001","module":"commute","object":"commute_card","slot":"1","position":1,"operation":6}],"needs_review":[],"excluded":[],"phase":"forecast","verdict":"PREDICTED","alert":false,"alerts":[],"first_difference":null},"sample":{"needs_review":[],"phase":"comparison","alert":false,"alerts":[],"verdict":"PASS","physical_reports":1,"logical_reports":1,"observed":[{"channel":"OPERATION","step":"visit1","event":"demo_commute_visible","page":"P001","module":"commute","object":"commute_card","slot":"1","position":1,"report":1,"step_inferred":false}],"counts":{},"first_difference":null,"ordered":true,"evidence":{"OPERATION":"FIXTURE"}}},
+  "repeated": {"forecast":{"prediction_id":"4b1dc9b62c573f7357b103a741edce8e8e7f00b6cc727d1eba4e059bd5565191","order_scope":"global","steps":[{"operation":1,"step":"op1","op":"mark","expected":0},{"operation":2,"step":"op2","op":"wait_for","expected":0},{"operation":3,"step":"op3","op":"swipe","expected":0},{"operation":4,"step":"op4","op":"wait_for","expected":0},{"operation":5,"step":"op5","op":"wait_for","expected":0},{"operation":6,"step":"visit1","op":"observe","expected":1},{"operation":7,"step":"op7","op":"swipe","expected":0},{"operation":8,"step":"op8","op":"wait_for","expected":0},{"operation":9,"step":"op9","op":"swipe","expected":0},{"operation":10,"step":"op10","op":"wait_for","expected":0},{"operation":11,"step":"op11","op":"swipe","expected":0},{"operation":12,"step":"op12","op":"wait_for","expected":0},{"operation":13,"step":"op13","op":"mark","expected":0},{"operation":14,"step":"op14","op":"swipe","expected":0},{"operation":15,"step":"op15","op":"wait_for","expected":0},{"operation":16,"step":"op16","op":"mark","expected":0}],"expected":1,"predicted":[{"channel":"OPERATION","step":"visit1","event":"demo_commute_visible","page":"P001","module":"commute","object":"commute_card","slot":"1","position":1,"operation":6}],"needs_review":[],"excluded":[],"phase":"forecast","verdict":"PREDICTED","alert":false,"alerts":[],"first_difference":null},"sample":{"needs_review":[],"phase":"comparison","alert":true,"alerts":[{"channel":"OPERATION","step":"visit1","event":"demo_commute_visible","page":"P001","module":"commute","object":"commute_card","slot":"1","issue":"duplicate","actual_pos":2,"expected_pos":1,"report":2}],"verdict":"FAIL","physical_reports":2,"logical_reports":2,"observed":[{"channel":"OPERATION","step":"visit1","event":"demo_commute_visible","page":"P001","module":"commute","object":"commute_card","slot":"1","position":1,"report":1,"step_inferred":false},{"channel":"OPERATION","step":"visit1","event":"demo_commute_visible","page":"P001","module":"commute","object":"commute_card","slot":"1","position":2,"report":2,"step_inferred":false}],"counts":{"duplicate":1},"first_difference":{"expected_pos":null,"actual_pos":2},"ordered":true,"evidence":{"OPERATION":"FIXTURE"}}},
+  "reenter": {"forecast":{"prediction_id":"1ed5727534603cfc8a7935c1e6e0aa5d88aa057723c834bf1897c012635c58ff","order_scope":"global","steps":[{"operation":1,"step":"op1","op":"mark","expected":0},{"operation":2,"step":"op2","op":"wait_for","expected":0},{"operation":3,"step":"op3","op":"swipe","expected":0},{"operation":4,"step":"op4","op":"wait_for","expected":0},{"operation":5,"step":"op5","op":"wait_for","expected":0},{"operation":6,"step":"visit1","op":"observe","expected":1},{"operation":7,"step":"op7","op":"swipe","expected":0},{"operation":8,"step":"op8","op":"wait_for","expected":0},{"operation":9,"step":"op9","op":"mark","expected":0},{"operation":10,"step":"op10","op":"mark","expected":0},{"operation":11,"step":"op11","op":"wait_for","expected":0},{"operation":12,"step":"op12","op":"swipe","expected":0},{"operation":13,"step":"op13","op":"wait_for","expected":0},{"operation":14,"step":"op14","op":"wait_for","expected":0},{"operation":15,"step":"visit2","op":"observe","expected":1},{"operation":16,"step":"op16","op":"swipe","expected":0},{"operation":17,"step":"op17","op":"wait_for","expected":0},{"operation":18,"step":"op18","op":"mark","expected":0}],"expected":2,"predicted":[{"channel":"OPERATION","step":"visit1","event":"demo_commute_visible","page":"P001","module":"commute","object":"commute_card","slot":"1","position":1,"operation":6},{"channel":"OPERATION","step":"visit2","event":"demo_commute_visible","page":"P001","module":"commute","object":"commute_card","slot":"1","position":2,"operation":15}],"needs_review":[],"excluded":[],"phase":"forecast","verdict":"PREDICTED","alert":false,"alerts":[],"first_difference":null},"sample":{"needs_review":[],"phase":"comparison","alert":false,"alerts":[],"verdict":"PASS","physical_reports":2,"logical_reports":2,"observed":[{"channel":"OPERATION","step":"visit1","event":"demo_commute_visible","page":"P001","module":"commute","object":"commute_card","slot":"1","position":1,"report":1,"step_inferred":false},{"channel":"OPERATION","step":"visit2","event":"demo_commute_visible","page":"P001","module":"commute","object":"commute_card","slot":"1","position":2,"report":2,"step_inferred":false}],"counts":{},"first_difference":null,"ordered":true,"evidence":{"OPERATION":"FIXTURE"}}},
 };
 
 /** The offline view only replays reviewed synthetic plugin data. No device pass or delivery approval. */
@@ -9896,8 +10056,9 @@ function trackingView() {
   const problems = t.rows.filter((x) => x.state !== "match").length;
   return `<div class="tracking-desk">
  <div class="segmented">${trackCases.map((id) => selectButton(trackTitle[id], "trackcase:" + id, t.traceId === id)).join("")}</div>
- <div class="track-lead">${btn(t.caseNo + " · " + t.traceId, "testcase:" + t.traceId, "link", "ListChecks")}<span class="spacer"></span><small>Harmony Device 0.4.0 样例 · ${replayMode ? "本机复核模式" : "离线回放"}</small></div>
+ <div class="track-lead">${btn(t.caseNo + " · " + t.traceId, "testcase:" + t.traceId, "link", "ListChecks")}<span class="spacer"></span><small>Harmony Device · 序列 0.5.0 · ${replayMode ? "本机复核模式" : "离线回放"}</small></div>
  <div class="hd-controls">
+ ${btn("预测打点序列", "trackseq:forecast", "primary", "Route")}
  ${btn("分支预估", "trackbranches", "outline", "GitBranch")}
  ${btn("版本对比", "trackdiff", "outline", "GitCompareArrows")}
  ${btn("离线报告", "trackhtml", "outline", "FileDown")}
@@ -9978,6 +10139,12 @@ function trackingAction(act, arg) {
   const t = trackingDetails(sampleKey),
     id = t.traceId;
   switch (act) {
+    case "trackseq":
+      void showSequence(t, arg);
+      break;
+    case "trackseqexport":
+      exportSequence(t, arg);
+      break;
     case "trackbranches":
     case "trackdiff":
     case "trackhtml":
@@ -10179,12 +10346,12 @@ function hdReport(t, view) {
   <h2>分支预估</h2>${hdBranches(view)}<h2>固定版本对比样例</h2>${hdComparison(view)}</html>`;
 }
 
-async function hdRequest(op, t, confirmation) {
+async function hdRequest(op, t, confirmation, extra = {}) {
   const expected = token(s, "tracking");
   const response = await fetch("/demo/harmony", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ op, traceId: t.traceId, role: who, expected, confirmation }),
+    body: JSON.stringify({ op, traceId: t.traceId, role: who, expected, confirmation, ...extra }),
   });
   const data = await response.json();
   if (!response.ok) throw Error(data.error || "本机插件未返回结果。");
@@ -10286,6 +10453,19 @@ document.addEventListener("change", async (event) => {
     if (page !== "tracking" || sampleKey !== key) return;
     const t = trackingDetails(key);
     const data = value?.data;
+    if (value?.mode === "local-sequence") {
+      if (
+        !s.ark ||
+        value.traceId !== t.traceId ||
+        value.caseNo !== t.caseNo ||
+        value.arkBuild !== s.ark.ref ||
+        value.revision !== s.version ||
+        value.automationAccepted !== false
+      )
+        throw Error("核验结果归属不符。");
+      showImportedSequence(t, data);
+      return;
+    }
     const slots = [
       "expected",
       "logical_reports",
@@ -10380,6 +10560,196 @@ document.addEventListener("change", async (event) => {
     );
   }
 });
+
+/** Compare only after a separate forecast has been produced for this case and revision. */
+let activeSequence = null;
+const seqOpLabels = {
+  mark: "标记",
+  wait_for: "等待控件",
+  swipe: "滑动",
+  swipe_until: "滑动查找",
+  observe: "观察控件",
+  tap: "点击",
+  back: "返回",
+};
+function seqEvent(row) {
+  if (!row) return "—";
+  return (
+    safe(row.event) +
+    " · " +
+    safe(trackName(row.object)) +
+    "<small>" +
+    safe(channelNames[row.channel] || row.channel) +
+    " / " +
+    safe(moduleNames[row.module] || row.module) +
+    " · " +
+    safe(row.step) +
+    "</small>"
+  );
+}
+function seqMessage(data) {
+  if (data.phase === "forecast")
+    return `<div class="seq-message">已生成 ${data.expected} 个预期事件。尚未读取实际打点。${data.needs_review.length ? "有待复核的触发条件。" : ""}</div>`;
+  const first = data.first_difference;
+  const why = data.alert ? "序列异常告警" : data.verdict === "PASS" ? "打点序列一致" : "证据不足，暂不判定";
+  const expected = first?.expected_pos,
+    actual = first?.actual_pos;
+  const position = first ? " · 首处分歧 #" + (actual || expected) : "";
+  const lines = data.alerts
+    .map((item) => {
+      const desc = [
+        issueLabels[item.issue] || "差异",
+        item.event,
+        trackName(item.object),
+        item.expected_pos ? "预期 #" + item.expected_pos : "",
+        item.actual_pos ? "实报 #" + item.actual_pos : "",
+      ];
+      return "<li>" + safe(desc.filter(Boolean).join(" · ")) + "</li>";
+    })
+    .join("");
+  const review = data.needs_review.length
+    ? "<p>有 " + data.needs_review.length + " 项待复核，需确认采集完整性、触发条件或事件顺序。</p>"
+    : "";
+  return `<div role="${data.alert ? "alert" : "status"}" class="seq-message ${labelTone(data)}">
+    <b>${why}${position}</b><span>应打 ${data.expected} · 实打 ${data.logical_reports} · 物理上报 ${data.physical_reports}</span>
+    ${lines ? "<ul>" + lines + "</ul>" : ""}${review}</div>`;
+}
+function renderSequence(t, data, source, imported = false) {
+  const waiting = data.phase === "forecast";
+  const actual = waiting ? [] : data.observed;
+  const first = data.first_difference;
+  const rows = Array.from({ length: Math.max(data.predicted.length, actual.length) }, (_, index) => {
+    const n = index + 1;
+    return `<div class="seq-row"><span>${n}</span><div class="${n === first?.expected_pos ? "seq-warn" : ""}">${seqEvent(data.predicted[index])}</div><div class="${n === first?.actual_pos ? "seq-warn" : ""}">${waiting ? "待比对" : seqEvent(actual[index])}</div></div>`;
+  }).join("");
+  const gestures = imported ? [] : gesturePlan(t.traceId).steps;
+  const operationText = (step) => {
+    const target = gestures[step.operation - 1];
+    if (!target) return step.step;
+    const directions = { up: "向上", down: "向下", right: "向右", left: "向左" };
+    const detail = [directions[target.direction], target.id?.replace(/^REPLACE_/, ""), target.label]
+      .filter(Boolean)
+      .join(" ");
+    return detail || step.step;
+  };
+  const moves = data.steps
+    .map(
+      (step) =>
+        `<div><small>${step.operation}</small><b>${safe(seqOpLabels[step.op] || step.op)}</b><span>${safe(operationText(step))} · 应打 ${step.expected}</span></div>`,
+    )
+    .join("");
+  const choices = imported
+    ? ""
+    : '<div class="hd-controls">' +
+      btn("比对本例实报", "trackseq:sample", "primary", "ListChecks") +
+      (sampleKey === "equal"
+        ? btn("仅交换顺序", "trackseq:swapped", "outline", "ArrowRight") +
+          btn("正常顺序", "trackseq:normal", "outline", "Check")
+        : "") +
+      "</div>";
+  const actions = imported
+    ? btn("关闭", "close", "outline")
+    : btn("导出预测输入", "trackseqexport:plan", "outline", "Download") +
+      (waiting ? "" : btn("导出实报样例", "trackseqexport:actual", "outline", "FileDown")) +
+      btn(waiting ? "导出预测清单" : "导出比对结果", "trackseqexport:result", "outline", "FileDown");
+  openPanel(
+    "打点序列 · " + t.traceId,
+    `<p class="meta">${safe(source)} · 预测编号 ${safe(data.prediction_id.slice(0, 12))}</p>
+    <details class="seq-steps"><summary>${data.steps.length} 步操作，${data.steps.filter((step) => step.expected).length} 步触发打点</summary>
+    <div class="op-list">${moves}</div></details>
+    ${choices}${seqMessage(data)}
+    <div class="seq-list"><div class="seq-row seq-header"><span>#</span><div>预测序列</div><div>实际序列</div></div>${rows}</div>
+    <p class="meta">按原始位置展示，标色为首处分歧。对齐后再判断漏报、重报与错序。此结果不参与自动签收。</p>`,
+    actions,
+    "wide",
+  );
+}
+async function showSequence(t, variant) {
+  const key = sampleKey,
+    scope = token(s, "tracking"),
+    stored = sequenceRecords[key];
+  if (variant === "forecast") activeSequence = null;
+  else if (!activeSequence || activeSequence.scope !== scope || activeSequence.key !== key) {
+    openPanel("请重新预测", "<p>当前用例或端包已变化。</p>", btn("重新预测", "trackseq:forecast", "primary"));
+    return;
+  }
+  const prediction_id = activeSequence?.data.prediction_id;
+  openPanel("打点序列 · " + t.traceId, "<p>正在计算…</p>");
+  const panel = dialog.querySelector(".dbody");
+  const current = () => dialog.open && panel === dialog.querySelector(".dbody") && sampleKey === key;
+  try {
+    const data = replayMode
+      ? await hdRequest("sequence", t, undefined, { key, variant, prediction_id })
+      : variant === "forecast"
+        ? stored.forecast
+        : { ...stored.forecast, ...stored[variant] };
+    if (!current()) return;
+    if (scope !== token(s, "tracking") || (prediction_id && data.prediction_id !== prediction_id))
+      throw Error("预测编号或端包已变化，请重新预测。");
+    activeSequence = { key, scope, data, variant };
+    const variantLabel = { forecast: "操作预测", sample: t.label, normal: "正常顺序", swapped: "仅交换顺序" }[
+      variant
+    ];
+    renderSequence(t, data, (replayMode ? "本机插件" : "离线回放") + " · 模拟数据 · " + variantLabel);
+  } catch (err) {
+    if (current())
+      openPanel(
+        "未完成序列核验",
+        "<p>" + safe(err.message) + " 请确认已安装 Harmony Device 0.5.0。</p>",
+        btn("关闭", "close", "outline"),
+      );
+  }
+}
+function exportSequence(t, kind) {
+  if (!activeSequence || activeSequence.key !== sampleKey || activeSequence.scope !== token(s, "tracking"))
+    throw Error("用例已变化，请重新预测。");
+  if (kind === "actual") {
+    if (activeSequence.data.phase !== "comparison") throw Error("请先执行比对。");
+    const actual = sequenceActual(sampleKey, activeSequence.variant, activeSequence.data.prediction_id);
+    saveAs(t.traceId + "-sequence-actual.json", JSON.stringify(actual, null, 2));
+    return;
+  }
+  const record = {
+    traceId: t.traceId,
+    caseNo: t.caseNo,
+    revision: s.version,
+    arkBuild: s.ark?.ref || null,
+    runRef: "sequence-" + sampleKey,
+    ruleRef: "demo-0.2.0",
+  };
+  if (kind === "plan") record.input = sequenceInput(sampleKey);
+  else
+    Object.assign(record, {
+      mode: "local-sequence",
+      automationAccepted: false,
+      simulation: true,
+      data: activeSequence.data,
+    });
+  saveAs(t.traceId + "-sequence-" + kind + ".json", JSON.stringify(record, null, 2));
+}
+function showImportedSequence(t, data) {
+  const list = (k) => Array.isArray(data[k]) && data[k].length <= 1000;
+  const count = (n) => Number.isSafeInteger(n) && n >= 0;
+  if (
+    !data ||
+    !["comparison", "forecast"].includes(data.phase) ||
+    !/^[a-f0-9]{64}$/.test(data.prediction_id) ||
+    !["PREDICTED", "PASS", "FAIL", "UNVERIFIED"].includes(data.verdict) ||
+    !["alerts", "predicted", "needs_review", "steps"].every(list) ||
+    data.predicted.length !== data.expected ||
+    data.alert !== Boolean(data.alerts.length) ||
+    data.alert !== (data.verdict === "FAIL") ||
+    data.steps.some((row) => !count(row.operation) || !count(row.expected)) ||
+    (data.first_difference &&
+      [data.first_difference.expected_pos, data.first_difference.actual_pos].some(
+        (n) => n !== null && !count(n),
+      )) ||
+    (data.phase === "comparison" &&
+      (!list("observed") || data.observed.length !== data.logical_reports || !count(data.physical_reports)))
+  )
+    throw Error();
+  renderSequence(t, data, "本地回执 · 来源未经核实", true);
+}
 
 /** 本地测试设计和来源适配视图。切换查看范围不触发企业读写。 */
 let activeBranch = "MGMT",

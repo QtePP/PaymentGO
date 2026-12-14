@@ -1,7 +1,7 @@
 /** Optional single-memory review fixture on IPv4 loopback. No company services or real identities. */
-import { checkFixture, sampleAnalysis } from "./harmony.mjs";
+import { checkFixture, sampleAnalysis, sampleSequence } from "./harmony.mjs";
 import { deviceRunner } from "./harmony-runner.mjs";
-import { trackCases } from "./harmony-fixtures.mjs";
+import { trackCases, trackExamples } from "./harmony-fixtures.mjs";
 import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -57,6 +57,22 @@ export function demo(html, scene = "intro", harmony = false, profile = null) {
       }
       const cmd = JSON.parse(body);
       if (analysis) {
+        if (cmd?.op === "sequence") {
+          if (
+            typeof cmd.key !== "string" ||
+            !Object.hasOwn(trackExamples, cmd.key) ||
+            trackExamples[cmd.key].traceId !== cmd.traceId ||
+            cmd.expected !== token(state, "tracking") ||
+            !["forecast", "sample", "swapped", "normal"].includes(cmd.variant) ||
+            Object.keys(cmd).some(
+              (k) => !["op", "role", "traceId", "expected", "key", "variant", "prediction_id"].includes(k),
+            )
+          )
+            return send(400, { error: "序列请求与当前用例不匹配。" });
+          const data = await sampleSequence(cmd.key, cmd.variant, cmd.prediction_id);
+          if (cmd.expected !== token(state, "tracking")) throw Error("端包或需求已变化。");
+          return send(200, data);
+        }
         if (
           !cmd ||
           !trackCases.includes(cmd.traceId) ||

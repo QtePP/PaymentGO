@@ -11,6 +11,19 @@ document.addEventListener("change", async (event) => {
     if (page !== "tracking" || sampleKey !== key) return;
     const t = trackingDetails(key);
     const data = value?.data;
+    if (value?.mode === "local-sequence") {
+      if (
+        !s.ark ||
+        value.traceId !== t.traceId ||
+        value.caseNo !== t.caseNo ||
+        value.arkBuild !== s.ark.ref ||
+        value.revision !== s.version ||
+        value.automationAccepted !== false
+      )
+        throw Error("核验结果归属不符。");
+      showImportedSequence(t, data);
+      return;
+    }
     const slots = [
       "expected",
       "logical_reports",

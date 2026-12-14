@@ -83,8 +83,9 @@ function trackingView() {
   const problems = t.rows.filter((x) => x.state !== "match").length;
   return `<div class="tracking-desk">
  <div class="segmented">${trackCases.map((id) => selectButton(trackTitle[id], "trackcase:" + id, t.traceId === id)).join("")}</div>
- <div class="track-lead">${btn(t.caseNo + " · " + t.traceId, "testcase:" + t.traceId, "link", "ListChecks")}<span class="spacer"></span><small>Harmony Device 0.4.0 样例 · ${replayMode ? "本机复核模式" : "离线回放"}</small></div>
+ <div class="track-lead">${btn(t.caseNo + " · " + t.traceId, "testcase:" + t.traceId, "link", "ListChecks")}<span class="spacer"></span><small>Harmony Device · 序列 0.5.0 · ${replayMode ? "本机复核模式" : "离线回放"}</small></div>
  <div class="hd-controls">
+ ${btn("预测打点序列", "trackseq:forecast", "primary", "Route")}
  ${btn("分支预估", "trackbranches", "outline", "GitBranch")}
  ${btn("版本对比", "trackdiff", "outline", "GitCompareArrows")}
  ${btn("离线报告", "trackhtml", "outline", "FileDown")}
@@ -165,6 +166,12 @@ function trackingAction(act, arg) {
   const t = trackingDetails(sampleKey),
     id = t.traceId;
   switch (act) {
+    case "trackseq":
+      void showSequence(t, arg);
+      break;
+    case "trackseqexport":
+      exportSequence(t, arg);
+      break;
     case "trackbranches":
     case "trackdiff":
     case "trackhtml":
@@ -366,12 +373,12 @@ function hdReport(t, view) {
   <h2>分支预估</h2>${hdBranches(view)}<h2>固定版本对比样例</h2>${hdComparison(view)}</html>`;
 }
 
-async function hdRequest(op, t, confirmation) {
+async function hdRequest(op, t, confirmation, extra = {}) {
   const expected = token(s, "tracking");
   const response = await fetch("/demo/harmony", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ op, traceId: t.traceId, role: who, expected, confirmation }),
+    body: JSON.stringify({ op, traceId: t.traceId, role: who, expected, confirmation, ...extra }),
   });
   const data = await response.json();
   if (!response.ok) throw Error(data.error || "本机插件未返回结果。");

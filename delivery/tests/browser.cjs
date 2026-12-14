@@ -110,6 +110,30 @@ const act = async (p, k, value = "") => {
     const entry = pathToFileURL(path.resolve(path.dirname(html), "PaymentGo-端侧核验.html")).href;
     await tracking.goto(entry);
     await text(tracking, "87.5%");
+    await click(tracking, "trackseq:forecast");
+    await tracking.locator("dialog .seq-message").filter({ hasText: "尚未读取实际打点" }).waitFor();
+    assert.equal(await tracking.locator(".seq-list .seq-row").count(), 9);
+    await click(tracking, "trackseq:swapped");
+    await tracking.locator('dialog [role="alert"]').filter({ hasText: "首处分歧 #7" }).waitFor();
+    assert.match(await tracking.locator("dialog .seq-message").innerText(), /预期 #8.*实报 #7/);
+    await checkPage(tracking, "sequence-alert");
+    await shot(tracking, "sequence-alert");
+    const actualFile = tracking.waitForEvent("download");
+    await click(tracking, "trackseqexport:actual");
+    const actual = JSON.parse(fs.readFileSync(await (await actualFile).path(), "utf8"));
+    assert.equal(actual.reports[6].event, "C001");
+    assert.equal(actual.prediction_id.length, 64);
+    const seqFile = tracking.waitForEvent("download");
+    await click(tracking, "trackseqexport:result");
+    const seqPath = await (await seqFile).path();
+    await click(tracking, "trackseq:normal");
+    await text(tracking, "打点序列一致");
+    await click(tracking, "trackseq:sample");
+    assert.match(await tracking.locator("dialog .seq-message").innerText(), /重报/);
+    await click(tracking, "close");
+    await tracking.locator("#local-result").setInputFiles(seqPath);
+    await tracking.locator('dialog [role="alert"]').filter({ hasText: "首处分歧 #7" }).waitFor();
+    await click(tracking, "close");
     await click(tracking, "trackbranches");
     await text(tracking, "仅填充三个服务");
     await checkPage(tracking, "branch projection");
@@ -292,6 +316,13 @@ const act = async (p, k, value = "") => {
         if (width < 1121) await click(pg, "nav");
         await click(pg, "page:" + to);
         await checkPage(pg, width + "-" + to);
+        if (to === "tracking") {
+          await click(pg, "trackcase:TC-41");
+          await click(pg, "trackseq:forecast");
+          await click(pg, "trackseq:swapped");
+          await checkPage(pg, "sequence-" + width);
+          await click(pg, "close");
+        }
         if (width === 1440 && ["helper", "sources"].includes(to)) await shot(pg, "inspect-" + to);
       }
       await pg.goto(url + "?scene=joint");
@@ -357,6 +388,12 @@ const act = async (p, k, value = "") => {
     await act(qa, "materials");
     await text(pm, "端侧判据待确认");
     await click(qa, "page:tracking");
+    if (process.env.PAYMENTGO_TEST_SEQUENCE === "1") {
+      await click(qa, "trackseq:forecast");
+      await click(qa, "trackseq:swapped");
+      await qa.locator('dialog [role="alert"]').filter({ hasText: "首处分歧 #7" }).waitFor();
+      await click(qa, "close");
+    }
     await click(qa, "trackbranches");
     await text(qa, "曝光并点击");
     if (process.env.PAYMENTGO_TEST_HARMONY === "1")

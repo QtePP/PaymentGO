@@ -354,3 +354,87 @@
 .hd-warning {
   color: #885116;
 }
+.seq-steps {
+  margin: 11px 0 16px;
+  color: var(--blue);
+}
+.seq-steps summary {
+  cursor: pointer;
+}
+.seq-message {
+  background: var(--wash);
+  color: var(--blue);
+  border-radius: 9px;
+  padding: 12px 14px;
+  margin: 12px 0;
+  line-height: 1.6;
+}
+.seq-message b {
+  display: block;
+  font-size: 15px;
+}
+.seq-message span,
+.seq-message li {
+  font-size: 13px;
+}
+.seq-message ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+.seq-message.green {
+  background: #e8f6ef;
+  color: #076644;
+}
+.seq-message.amber {
+  background: #fff5dd;
+  color: #805218;
+}
+.seq-message.red,
+.seq-warn {
+  background: #fff0ed;
+  color: #992d19;
+}
+.seq-list {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  overflow: hidden;
+  margin: 14px 0;
+}
+.seq-row {
+  display: grid;
+  grid-template-columns: 36px repeat(2, minmax(0, 1fr));
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.seq-row + .seq-row {
+  border-top: 1px solid var(--line);
+}
+.seq-row :is(span, div) {
+  padding: 6px 10px;
+}
+.seq-row > span {
+  text-align: center;
+  color: var(--dim);
+}
+.seq-row small {
+  display: block;
+  color: var(--dim);
+  font-size: 11px;
+  margin-top: 3px;
+}
+.seq-header {
+  background: #f0f4fa;
+  font-weight: 600;
+}
+.seq-warn {
+  font-weight: 600;
+}
+@media (max-width: 460px) {
+  .seq-row {
+    grid-template-columns: 26px repeat(2, minmax(0, 1fr));
+    font-size: 12px;
+  }
+  .seq-row :is(span, div) {
+    padding: 7px 5px;
+  }
+}
