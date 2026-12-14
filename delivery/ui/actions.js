@@ -186,7 +186,9 @@ function download(which) {
 function saveAs(name, body) {
   const objectURL = URL.createObjectURL(
     new Blob([body], {
-      type: name.endsWith(".xlsx")
+      type: name.endsWith(".html")
+        ? "text/html;charset=utf-8"
+        : name.endsWith(".xlsx")
         ? "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
         : name.endsWith(".xmind")
           ? "application/octet-stream"

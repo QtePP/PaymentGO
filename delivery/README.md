@@ -1,6 +1,6 @@
 # PaymentGo 鸿蒙负一屏协作原型
 
-这是供终端云服务团队做产品评审和 PC 适配的独立原型。界面和流程可离线操作。所有单号、成员、时间、构建、回调和设备结果均为样例。代码未读取公司平台、DSH 数据或用户的浏览器资料。未实现企业身份验证、跨机器持久化、实际消息发送、自动化执行及发布。
+这是供终端云服务团队做产品评审和 PC 适配的独立原型。界面和流程可离线操作。所有单号、成员、时间、构建、回调和设备结果均为样例。代码未读取公司平台、DSH 数据或用户的浏览器资料。未实现企业身份验证、跨机器持久化、实际消息发送、企业自动调度及发布。
 
 ## 工具选择
 
@@ -22,7 +22,7 @@
 
 打开 `PaymentGo-端侧核验.html`，或从用例详情点「核对端侧打点」。内置 4 条用例、10 组可复核样例和 4 套动作模板。先看 TC-41 漏重相抵，再切换合并上报。点开宫格的服务 2 可以定位对应的两条物理记录。TC-42 可复核运维缺参与 H5 的云端证据缺口。TC-31、TC-32 复用原有的刷新和重入编号。
 
-本机核验支持获准安装的 Harmony Device 0.2.0 和 0.4.0。该仓库只含对接代码和合成输入，独立 HTML 直接展示留存的插件结果。详细用法与限制见 [端侧接入说明](端侧接入.md)。
+本机核验按需调用 Harmony Device 0.4.0 CLI，兼容 0.2.0 的基础核验与预演。工作台支持分支预估、版本对比和离线报告。单文件 HTML 只展示留存的模拟结果。实际操作设备需另行提供本机配置、预演和确认。详细用法与限制见 [端侧接入说明](端侧接入.md)。
 
 ## 测试设计
 
@@ -84,7 +84,7 @@ console.log(review.contentOK, review.outcomeOK, review.issue)
 
 ```sh
 node build.mjs
-node --test tests/tracking.test.mjs tests/design.test.mjs tests/flow.test.mjs tests/evidence.test.mjs validation/receipts.test.mjs
+node --test tests/tracking.test.mjs tests/harmony-compat.test.mjs tests/harmony-v04.test.mjs tests/design.test.mjs tests/flow.test.mjs tests/evidence.test.mjs validation/receipts.test.mjs
 node demo.mjs
 ```
 

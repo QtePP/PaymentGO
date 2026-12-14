@@ -63,6 +63,7 @@ const scripts = [
   "case-design.mjs",
   "harmony-fixtures.mjs",
   "harmony-records.mjs",
+  "harmony-v04.mjs",
   "tracking.mjs",
   "sources.mjs",
   "test-plan.mjs",

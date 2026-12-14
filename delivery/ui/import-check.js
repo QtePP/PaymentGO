@@ -55,6 +55,33 @@ document.addEventListener("change", async (event) => {
       ["漏报 / 重报", data.missing + " / " + data.duplicate],
       ["多报 / 参数错", data.unexpected + " / " + data.invalid_params],
     ];
+    if (Object.hasOwn(data, "by_step")) {
+      if (
+        !Array.isArray(data.by_step) ||
+        ![data.count_matched, data.time_window, data.out_of_order, data.deduplicated].every(
+          (v) => Number.isSafeInteger(v) && v >= 0,
+        )
+      )
+        throw Error();
+      counts.push(
+        ["按实例计数匹配", String(data.count_matched)],
+        ["时间越界 / 顺序错", data.time_window + " / " + data.out_of_order],
+        ["去重排除", String(data.deduplicated)],
+      );
+      for (const step of data.by_step.slice(0, 40)) {
+        if (
+          typeof step.step !== "string" ||
+          typeof step.channel !== "string" ||
+          !Object.hasOwn(channelNames, step.channel) ||
+          ![step.expected, step.logical_reports, step.matched].every((v) => Number.isSafeInteger(v) && v >= 0)
+        )
+          throw Error();
+        counts.push([
+          channelNames[step.channel] + " · " + safe(step.step.slice(0, 72)),
+          "应报 " + step.expected + "　实报 " + step.logical_reports + "　符合 " + step.matched,
+        ]);
+      }
+    }
     const issues = data.issues
       .slice(0, 40)
       .map((i) => [

@@ -110,6 +110,22 @@ const act = async (p, k, value = "") => {
     const entry = pathToFileURL(path.resolve(path.dirname(html), "PaymentGo-端侧核验.html")).href;
     await tracking.goto(entry);
     await text(tracking, "87.5%");
+    await click(tracking, "trackbranches");
+    await text(tracking, "仅填充三个服务");
+    await checkPage(tracking, "branch projection");
+    await click(tracking, "close");
+    await click(tracking, "trackdiff");
+    await text(tracking, "已解决");
+    const htmlResult = tracking.waitForEvent("download");
+    await click(tracking, "trackhtml");
+    const downloaded = await htmlResult;
+    assert.match(downloaded.suggestedFilename(), /-report\.html$/);
+    const reportText = fs.readFileSync(await downloaded.path(), "utf8");
+    assert.match(reportText, /固定版本对比样例/);
+    assert.match(reportText, /服务 4/);
+    assert.doesNotMatch(reportText, /<script|<iframe/i);
+    await click(tracking, "close");
+    assert.equal(await tracking.locator('[data-do="trackdevice"]').count(), 0);
     await click(tracking, "trackfilter:gaps");
     assert.equal(await tracking.locator(".track-row").count(), 2);
     await click(tracking, "trackslot:1");
@@ -124,15 +140,24 @@ const act = async (p, k, value = "") => {
     await text(tracking, "本端包已登记");
     await click(tracking, "trackplan");
     await text(tracking, "swipe_until");
+    const downloadMap = tracking.waitForEvent("download");
+    await click(tracking, "trackmap");
+    const config = JSON.parse(fs.readFileSync(await (await downloadMap).path(), "utf8"));
+    assert.equal(config.traceId, "TC-41");
+    assert.equal(config.controls.service_3, "REPLACE_service_3");
     await click(tracking, "close");
     const report = tracking.waitForEvent("download");
     await click(tracking, "trackresult");
     const fn = await (await report).path();
     await tracking.locator("#local-result").setInputFiles(fn);
     await text(tracking, "本地摘要 · 只读预览");
+    assert.match(await tracking.locator("dialog").innerText(), /时间越界/);
     await click(tracking, "close");
     await click(tracking, "trackcase:TC-42");
     await text(tracking, "缺云端凭证");
+    await click(tracking, "trackdiff");
+    assert.match(await tracking.locator("dialog").innerText(), /暂不判断版本回归/);
+    await click(tracking, "close");
     await tracking.locator("#local-result").setInputFiles(fn);
     await text(tracking, "摘要归属不符");
     await click(tracking, "close");
@@ -142,6 +167,25 @@ const act = async (p, k, value = "") => {
     await click(tracking, "trackcase:TC-31");
     await text(tracking, "同次刷新");
     await tracking.close();
+    if (process.env.PAYMENTGO_TEST_HARMONY === "1") {
+      config.device = "dev-000000000000";
+      for (const id of Object.keys(config.controls)) config.controls[id] = "test_" + id;
+      const previewServer = demo(fs.readFileSync(html), "tracking", true, config);
+      await new Promise((ready) => previewServer.listen(0, "127.0.0.1", ready));
+      try {
+        const previewTab = await tab();
+        await previewTab.goto("http://127.0.0.1:" + previewServer.address().port + "/?room&role=qa");
+        await click(previewTab, "page:tracking");
+        await click(previewTab, "trackdevice");
+        await text(previewTab, "确认在测试机执行");
+        assert.match(await previewTab.locator("dialog").innerText(), /test_service_3/);
+        await click(previewTab, "close");
+        await previewTab.close();
+      } finally {
+        previewServer.closeAllConnections();
+        previewServer.close();
+      }
+    }
     console.log("Tracking details, batch, persistence, local file isolation, H5 and test-case links passed");
     const special = await tab();
     await special.goto(pathToFileURL(path.resolve(path.dirname(html), "PaymentGo-云龙APITest.html")).href);
@@ -313,6 +357,11 @@ const act = async (p, k, value = "") => {
     await act(qa, "materials");
     await text(pm, "端侧判据待确认");
     await click(qa, "page:tracking");
+    await click(qa, "trackbranches");
+    await text(qa, "曝光并点击");
+    if (process.env.PAYMENTGO_TEST_HARMONY === "1")
+      assert.match(await qa.locator("dialog").innerText(), /本机插件复核/);
+    await click(qa, "close");
     await click(qa, "trackrecord");
     await click(qa, "submit:equal");
     await text(qa, "本端包已登记");

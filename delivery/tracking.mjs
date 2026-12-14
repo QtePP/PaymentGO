@@ -1,6 +1,7 @@
 /** The offline view only replays reviewed synthetic plugin data. No device pass or delivery approval. */
 import { trackExamples, trackCases, gesturePlan } from "./harmony-fixtures.mjs";
 import { trackChecks } from "./harmony-records.mjs";
+import { harmony04 } from "./harmony-v04.mjs";
 import { caseNumber } from "./case-design.mjs";
 export const trackLabels = { PASS: "样例匹配", FAIL: "发现差异", UNVERIFIED: "待核对" };
 export const issueLabels = {
@@ -8,13 +9,15 @@ export const issueLabels = {
   duplicate: "重报",
   unexpected: "多报",
   invalid_params: "参数不符",
+  time_window:"时间越界",
+  out_of_order:"顺序错误",
 };
 export const trackIdentity = ["channel", "step", "event", "page", "module", "object", "slot"];
 const trackKey = (obj) => JSON.stringify(trackIdentity.map((k) => obj[k]));
 export function trackingDetails(key) {
   if (!Object.hasOwn(trackExamples, key)) throw Error("找不到对应打点演练。");
   const { traceId, label, input } = trackExamples[key],
-    data = trackChecks[key];
+    data = trackChecks[key] && {...trackChecks[key], ...harmony04.extra[key]};
   if (!data) throw Error("没有对应插件回执。");
   const instances = new Map();
   const ensure = (item) => {
@@ -60,7 +63,7 @@ export function trackingSnapshot(s, key) {
     variant: key,
     revision: s.version,
     arkBuild: s.ark?.ref || null,
-    engine: "Harmony Device 0.2.0",
+    engine: "Harmony Device 0.4.0",
     data,
     simulation: true,
     deviceContacted: false,

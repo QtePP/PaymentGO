@@ -6,10 +6,11 @@ import subprocess
 
 
 def review_recording(recording, normalize_reports, *, trace_id, case_no, revision,
-                     ark_build, run_ref, rule_ref, rules):
+                     ark_build, run_ref, rule_ref, rules, context=None, report_dir=None):
     """Call after the original case assertions. This hook never sends device commands."""
     facts = deepcopy(recording.facts)
     approved_rules = deepcopy(rules)
+    conditions = deepcopy(context)
     reports, sources = normalize_reports(recording)
     request = {
         "traceId": trace_id, "caseNo": case_no, "revision": revision,
@@ -18,8 +19,13 @@ def review_recording(recording, normalize_reports, *, trace_id, case_no, revisio
             "rules": approved_rules, "facts": facts, "reports": reports, "sources": sources
         },
     }
+    if conditions is not None:
+        request["input"]["context"] = conditions
+    args = ["node", str(Path(__file__).with_name("harmony.mjs")), "check", trace_id, "-"]
+    if report_dir is not None:
+        args.extend(["--out", str(Path(report_dir).resolve())])
     run = subprocess.run(
-        ["node", str(Path(__file__).with_name("harmony.mjs")), "check", trace_id, "-"],
+        args,
         input=json.dumps(request, ensure_ascii=False, allow_nan=False),
         encoding="utf-8", capture_output=True, timeout=25, check=False,
     )
