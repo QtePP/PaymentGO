@@ -7,6 +7,7 @@ function openPanel(title, content, foot = "", extra = "") {
 }
 function closePanel() {
   dialog.close();
+  if (dialogCtx?.flow) dialog.replaceChildren();
   dialogCtx = null;
 }
 const back = () => btn("取消", "close", "outline");
@@ -308,6 +309,7 @@ document.addEventListener("click", async (e) => {
       await wmAction(act, arg);
       return;
     }
+    if (act.startsWith("flow-")) return flowAction(act, arg);
     if (trackingAction(act, arg) || designAction(act, arg)) return;
     switch (act) {
       case "nav":
@@ -516,6 +518,7 @@ if (live) {
 }
 if (location.hash === "#prototype" || document.documentElement.dataset.entry === "prototype") page = "helper";
 if (location.hash === "#tools" || (!location.hash && document.documentElement.dataset.entry === "tools")) page = "tools";
+if (document.documentElement.dataset.entry === "department" && !location.hash) page = "department";
 window.addEventListener("hashchange", () => {
   if (location.hash === "#prototype") go("helper");
   else if (location.hash === "#tools") go("tools");

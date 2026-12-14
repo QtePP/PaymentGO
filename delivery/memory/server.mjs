@@ -26,7 +26,7 @@ async function body(req, binary = false) {
     throw new ArchiveError(400, "请提交有效的 JSON。");
   }
 }
-export function createMemoryServer({ html, home, port = 0, now, free }) {
+export function createMemoryServer({ html, home, port = 0, now, free, readWiseDevOps }) {
   let archive, state, base, timer;
   const key = randomUUID();
   const server = createServer(async (req, res) => {
@@ -55,6 +55,12 @@ export function createMemoryServer({ html, home, port = 0, now, free }) {
         return;
       }
       if (req.headers["x-paymentgo"] !== key) return send(403, { error: "请从 PaymentGo 窗口打开。" });
+      if (method === "GET" && path === "/v1/wisedevops/board") {
+        // The standalone Memory package has no enterprise reader or realflow dependencies.
+        if (!readWiseDevOps) return send(200, { state: "unconfigured" });
+        const { readBoard } = await import("../realflow/read.mjs");
+        return send(200, await readBoard(readWiseDevOps, { now }));
+      }
       if (method === "GET" && path === "/v1/state") return send(200, memoryView(state));
       if (method === "GET" && path === "/v1/audio")
         return send(200, { recordings: archive.list(false), freeBytes: archive.free() });
@@ -133,7 +139,11 @@ export function createMemoryServer({ html, home, port = 0, now, free }) {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const html = readFileSync(
     new URL(
-      process.argv.includes("--desktop") ? "./index.html" : "../dist/PaymentGo-工作记忆.html",
+      process.argv.includes("--desktop")
+        ? "./index.html"
+        : process.argv.includes("--workbench")
+          ? "../dist/PaymentGo-终端云服务.html"
+          : "../dist/PaymentGo-工作记忆.html",
       import.meta.url,
     ),
     "utf8",

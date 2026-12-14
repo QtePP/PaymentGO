@@ -1,11 +1,14 @@
 # PaymentGo
 
-当前评审场景是鸿蒙负一屏通勤卡片。产品、SE、ArkTS、Java 和测试通过同一条验收条件追溯需求变更。云龙 APITest 分别核对推送内容和实际执行结果。端侧暂时只登记材料，通过判据待确认。
+从[终端云服务工作台](delivery/PaymentGo-终端云服务.html)进入。按**服务**查看端侧组件、Java 微服务和关联需求，按**需求**追踪每条 SR / AR 的 PRD、SE 方案、开发、测试和基线。打开需求可以反查所有关联服务。各岗位共用同一套入口。
+
+工作台演练包含鸿蒙负一屏通勤卡片。云龙 APITest 分别核对推送内容和实际执行结果。端侧暂时只登记材料，通过判据待确认。
 
 下载仓库并解压后，直接用浏览器打开下列单文件原型。所有演练均使用模拟数据。
 
 | 入口 | 内容 |
 | --- | --- |
+| [服务目录与需求看板](delivery/PaymentGo-终端云服务.html) | 双向查看服务与需求，按业务、阻塞和评审状态筛选。见 [Windows 接入回执与只读接口](docs/终端云服务工作台.md) |
 | [工具选择](delivery/PaymentGo-工具选择.html) | 输入任务并切换可用工具，预演网页、设备、原生窗口和本地处理的分工。见 [DSH 与 Windows 宿主接入](native-host/工具选择.md) |
 | [对话内交互原型](delivery/PaymentGo-交互原型.html) | 在助手回复中试用通勤卡片或支付结果，编辑、引用或导入 DSH 原型，详见[使用与接入](docs/对话内原型.md) |
 | [工作记忆](delivery/PaymentGo-工作记忆.html) | 离线浏览时间线、决策、承诺、主动发现与隐私。见 [Windows 保存方案](delivery/memory/README.md) 和 [本机接口](delivery/memory/openapi.json) |
@@ -22,7 +25,7 @@
 
 **首选验证 C# WinForms + WebView2，保留现有 HTML、CSS 和 JavaScript。** 每个主窗口常驻一个工作台视图，内部功能在页面内切换。企业门户按标签独立承载，用户与 DSH 在同一个可见页面上交接控制。
 
-[Windows 前端适配指南](docs/Windows前端适配.md) 包含页面入口、宿主分工、业界参考和同机验收方法。当前仓库提供的是浏览器及独立 Edge 窗口演练，WinForms 宿主与 Windows 性能仍待验证。
+[Windows 前端适配指南](docs/Windows前端适配.md) 包含宿主分工、业界参考和同机验收方法。Windows 侧已反馈工作记忆单页试运行。新版工作台的真实门户、SSO、数据读取与原生性能仍待 Windows 联调。
 
 ## 早期支付工作台演练
 

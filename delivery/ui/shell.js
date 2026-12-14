@@ -79,6 +79,7 @@ function renderTools() {
   }
 }
 function render() {
+  if (page === "department") return renderDepartment();
   const menu = (names) =>
     names
       .map((p) =>
@@ -98,7 +99,8 @@ function render() {
  <aside class="${mobileNav ? "reveal" : ""}">
  <div class="brand">${brand}</div>
  <nav aria-label="工作台">
- <div class="workspace">${icon("FolderOpen", 17)} 鸿蒙负一屏</div>${menu(slice(0, 6))}
+ ${btn("终端云服务" + icon("ChevronsUpDown", 15), "flow-home", "workspace", "Network")}
+ <span class="label flow-demo-label">鸿蒙负一屏 · 演练</span>${menu(slice(0, 6))}
  <span class="label">交付物</span>${menu(slice(6))}
  <span class="label">模拟角色</span>
  <div class="members">${Object.keys(roles)
@@ -145,6 +147,7 @@ function render() {
   wmPaintBar();
 }
 function go(to) {
+  if (page === "department" && to !== page) leaveDepartment();
   if (page === "helper" && to !== "helper") helperPrototype?.collapse();
   if ((location.hash === "#prototype" && to !== "helper") || (location.hash === "#tools" && to !== "tools")) {
     history.replaceState(history.state, "", location.href.split("#")[0]);

@@ -19,7 +19,7 @@ const dest = process.argv[2] || join(root, "dist");
 const read = (p) => readFileSync(join(root, p), "utf8");
 const { icons } = createRequire(import.meta.url)("./vendor/lucide.js");
 const names =
-  "LayoutDashboard Inbox FileText Layers PanelsTopLeft ListChecks GitBranch History RotateCcw Download Monitor Smartphone ChevronsUpDown ChevronDown ChevronRight ChevronLeft ChevronUp ArrowRight ArrowUpRight Check Clock CheckCheck FileCheck2 ClipboardList CircleHelp Workflow CodeXml Database CircleCheck CircleDashed X Menu Copy MessageCircle Send WifiOff Wifi CloudSun Cloud CheckCircle2 MapPin RefreshCw Eye CircleAlert FlaskConical SquareCheckBig Link2 ListFilter Waypoints NotebookText SmartphoneNfc CircleDot ExternalLink Archive CircleX Split UserRound MessageSquare Wind CornerDownRight PanelLeft MousePointer2 FileDown CalendarDays CirclePause ShieldCheck ArrowLeft Satellite Building2 Plus FileDiff Footprints Info Radio Users SlidersHorizontal Route ScanLine GitCompareArrows Box History Play Package UserRoundCheck Braces BookOpen Scale TextQuote ListTree FolderOpen Map Navigation Compass GitPullRequest ArrowDownToLine UserCheck".split(
+  "LayoutDashboard Inbox FileText Layers PanelsTopLeft ListChecks GitBranch History RotateCcw Download Monitor Smartphone ChevronsUpDown ChevronDown ChevronRight ChevronLeft ChevronUp ArrowRight ArrowUpRight Check Clock CheckCheck FileCheck2 ClipboardList CircleHelp Workflow CodeXml Database CircleCheck CircleDashed X Menu Copy MessageCircle Send WifiOff Wifi CloudSun Cloud CheckCircle2 MapPin RefreshCw Eye CircleAlert FlaskConical SquareCheckBig Link2 ListFilter Waypoints NotebookText SmartphoneNfc CircleDot ExternalLink Archive CircleX Split UserRound MessageSquare Wind CornerDownRight PanelLeft MousePointer2 FileDown CalendarDays CirclePause ShieldCheck ArrowLeft Satellite Building2 Plus FileDiff Footprints Info Radio Users SlidersHorizontal Route ScanLine GitCompareArrows Box History Play Package UserRoundCheck Braces BookOpen Scale TextQuote ListTree FolderOpen Map Navigation Compass GitPullRequest ArrowDownToLine UserCheck Network Server Search Files".split(
     " ",
   );
 const paths = {};
@@ -81,6 +81,9 @@ const scripts = [
   "../web/tool-routing.js",
   "../web/tool-plan.js",
   "ui/shell.js",
+  "realflow/board.mjs",
+  "realflow/sample.mjs",
+  "realflow/workbench.js",
   "memory/audio-ui.js",
   "memory/workspace.js",
   "ui/extras.js",
@@ -103,6 +106,8 @@ const html = read("ui/base.html")
     "/*STYLE*/",
     () =>
       read("ui/style.css") +
+      "\n" +
+      read("realflow/workbench.css") +
       "\n" +
       read("ui/design.css") +
       "\n" +
@@ -129,6 +134,10 @@ const html = read("ui/base.html")
   .replace("<!--PROTOTYPE-->", () => prototypeScripts);
 mkdirSync(dest, { recursive: true });
 writeFileSync(join(dest, "PaymentGo-负一屏.html"), html);
+writeFileSync(
+  join(dest, "PaymentGo-终端云服务.html"),
+  html.replace('<html lang="zh-CN">', '<html lang="zh-CN" data-entry="department">'),
+);
 writeFileSync(
   join(dest, "PaymentGo-工具选择.html"),
   html.replace('<html lang="zh-CN">', '<html lang="zh-CN" data-entry="tools">'),

@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "PaymentGo 工作记忆本机接口",
-    "version": "1.0.0",
-    "description": "单用户演练。只允许由本机 UI 发起调用。来源与身份字段是模拟值，企业环境由已鉴权的宿主或员工助手适配器赋值。没有远程启动麦克风或抓取会话的接口。"
+    "version": "1.1.0",
+    "description": "单窗口演练。企业身份须由宿主另行核验。服务和需求使用可选的企业只读数据源，其他协作事件使用模拟身份。没有远程启动麦克风或抓取会话的接口。"
   },
   "servers": [
     {
@@ -1201,6 +1201,41 @@
           }
         }
       }
+    },
+    "/v1/wisedevops/board": {
+      "get": {
+        "summary": "读取当前授权范围的服务、SR / AR 和交付物",
+        "description": "宿主将只读数据源绑定到当前身份。整批数据的失效时间不晚于最早读取时间后五分钟。只有 state 为 ok 时可以展示。未接入时返回 unconfigured。无查询参数。",
+        "responses": {
+          "200": {
+            "description": "有效快照或明确的不可用状态",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/WiseBoard"
+                    },
+                    {
+                      "$ref": "#/components/schemas/WiseUnavailable"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "本机请求失败，不推测企业登录状态",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -1503,6 +1538,265 @@
         "properties": {
           "error": {
             "type": "string"
+          }
+        }
+      },
+      "WiseUtc": {
+        "type": "string",
+        "format": "date-time",
+        "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{3})?Z$"
+      },
+      "WiseService": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source",
+          "fetchedAt",
+          "id",
+          "name",
+          "area",
+          "type"
+        ],
+        "properties": {
+          "source": {
+            "const": "wisedevops"
+          },
+          "fetchedAt": {
+            "$ref": "#/components/schemas/WiseUtc"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 160,
+            "pattern": "^[^\\u0000-\\u001f]*\\S[^\\u0000-\\u001f]*$"
+          },
+          "area": {
+            "type": "string",
+            "maxLength": 160,
+            "pattern": "^[^\\u0000-\\u001f]*\\S[^\\u0000-\\u001f]*$"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "ark",
+              "java",
+              "shared"
+            ]
+          }
+        }
+      },
+      "WiseArtifact": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source",
+          "fetchedAt",
+          "kind",
+          "ref",
+          "status",
+          "updatedAt"
+        ],
+        "properties": {
+          "source": {
+            "const": "wisedevops"
+          },
+          "fetchedAt": {
+            "$ref": "#/components/schemas/WiseUtc"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "proposal",
+              "design",
+              "api",
+              "spec",
+              "ark",
+              "java",
+              "appTest",
+              "apiTest",
+              "report",
+              "baseline"
+            ]
+          },
+          "ref": {
+            "type": "string",
+            "maxLength": 160,
+            "pattern": "^[^\\u0000-\\u001f]*\\S[^\\u0000-\\u001f]*$"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "blocked",
+              "review",
+              "working",
+              "pending",
+              "unknown",
+              "ready"
+            ]
+          },
+          "updatedAt": {
+            "$ref": "#/components/schemas/WiseUtc"
+          }
+        }
+      },
+      "WiseRequirement": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source",
+          "fetchedAt",
+          "id",
+          "title",
+          "serviceIds",
+          "stage",
+          "artifacts"
+        ],
+        "properties": {
+          "source": {
+            "const": "wisedevops"
+          },
+          "fetchedAt": {
+            "$ref": "#/components/schemas/WiseUtc"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^(SR|AR)[A-Z0-9][A-Za-z0-9_.-]{0,77}$"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 160,
+            "pattern": "^[^\\u0000-\\u001f]*\\S[^\\u0000-\\u001f]*$"
+          },
+          "serviceIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+            },
+            "uniqueItems": true
+          },
+          "stage": {
+            "enum": [
+              "requirement",
+              "design",
+              "development",
+              "test",
+              "baseline",
+              null
+            ]
+          },
+          "artifacts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WiseArtifact"
+            }
+          },
+          "receiptRef": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+          }
+        }
+      },
+      "WiseBoard": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source",
+          "fetchedAt",
+          "state",
+          "mode",
+          "expiresAt",
+          "scope",
+          "todoCount",
+          "services",
+          "items"
+        ],
+        "properties": {
+          "source": {
+            "const": "wisedevops"
+          },
+          "fetchedAt": {
+            "$ref": "#/components/schemas/WiseUtc"
+          },
+          "state": {
+            "const": "ok"
+          },
+          "mode": {
+            "const": "company"
+          },
+          "expiresAt": {
+            "$ref": "#/components/schemas/WiseUtc"
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "todo",
+              "department"
+            ]
+          },
+          "todoCount": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "services": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WiseService"
+            }
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WiseRequirement"
+            }
+          }
+        },
+        "if": {
+          "properties": {
+            "scope": {
+              "const": "todo"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "todoCount": {
+              "type": "integer"
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "todoCount": {
+              "type": "null"
+            }
+          }
+        }
+      },
+      "WiseUnavailable": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "state"
+        ],
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "unconfigured",
+              "unauthenticated",
+              "stale",
+              "blocked",
+              "expired",
+              "unavailable",
+              "invalid"
+            ]
           }
         }
       }

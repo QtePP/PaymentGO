@@ -6,6 +6,8 @@
 
 ## 1. 复用已有页面
 
+**当前首载选用[终端云服务工作台](终端云服务工作台.md)。** 服务目录和需求看板共用一个主文档。原有 13 个视图在同一文档中保留作演练。Windows 侧反馈已运行工作记忆单页，以下新版入口仍需联调。
+
 [构建脚本](../delivery/build.mjs) 把各个入口从同一份工作台生成，入口参数只决定初始场景或页面。[页面导航](../delivery/ui/shell.js) 已经在同一文档内切换视图。选择一个入口加载一次即可。新增内部功能时扩展导航和视图，不为每个 HTML 创建一个浏览器实例。React 迁移不作为本期前置工作。
 
 | 页面或能力 | 承载位置 | 切换时保留什么 |
@@ -43,11 +45,12 @@ node demo.mjs
 
 | 验证目的 | 入口 | 注意事项 |
 | --- | --- | --- |
-| 纯页面与布局 | [负一屏工作台](../delivery/PaymentGo-负一屏.html) 或构建后的 `dist/PaymentGo-负一屏.html` | 单文件用于离线演练，不代表本机 API 或原生门户已接通 |
+| Windows 工作台首载 | 构建后使用 `node memory/server.mjs --workbench`，现有服务则加载 `dist/PaymentGo-终端云服务.html` | 保留窗口标识与相对 API 路由。未配置只读数据源时展示未接入 |
+| 纯页面与布局 | [服务与需求](../delivery/PaymentGo-终端云服务.html) 或[负一屏流程演练](../delivery/PaymentGo-负一屏.html) | 单文件用于离线演练，不代表本机 API 或原生门户已接通 |
 | 多窗口协作 | [demo.mjs](../delivery/demo.mjs) 输出的回环地址 | 使用 `/demo/events` 和 `/demo/commands`，保留不同窗口各自的模拟角色 |
 | 工作记忆本机接口 | 单独运行 [memory/server.mjs](../delivery/memory/server.mjs)，打开服务打印的地址 | 由服务注入窗口标识并提供 `/v1/` 接口。用独立测试配置，性能基准保持采集关闭 |
 
-以上两个服务是独立演练入口。正式宿主管理服务生命周期，等所需服务就绪后再导航。保留工作台的稳定来源与相对 API 地址，避免把一个服务的 HTML 直接指向另一个服务。当前 [Windows 演练启动器](../delivery/memory/launcher/main_windows.go) 使用独立 Edge 应用窗口，可用于页面对照。
+多人演练与本机服务各自独立。工作台和工作记忆是同一服务的两种首载选择，同一实例只启动一次。正式宿主管理服务生命周期，等所需服务就绪后再导航。保留工作台的稳定来源与相对 API 地址，避免把一个服务的 HTML 直接指向另一个服务。当前 [Windows 演练启动器](../delivery/memory/launcher/main_windows.go) 使用独立 Edge 应用窗口，可用于页面对照。
 
 ### 控件生命周期
 
