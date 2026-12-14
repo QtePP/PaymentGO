@@ -1,0 +1,12 @@
+PREFIX pg: <https://paymentgo.example/ontology/delivery#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?node ?case ?revision ?history ?condition ?exception ?index ?step ?tool ?toolName
+WHERE {
+  ?node pg:reusesCase ?version ; pg:suggestsTool ?suggested .
+  ?version pg:versionOf/pg:identifier ?case ; pg:revision ?revision ;
+           pg:basedOn/pg:identifier ?history ; pg:hasStep ?action ;
+           pg:condition ?condition ; pg:exception ?exception .
+  ?action pg:position ?index ; rdfs:label ?step ; pg:usesTool ?suggested .
+  ?suggested pg:identifier ?tool ; rdfs:label ?toolName .
+}
+ORDER BY ?case ?index

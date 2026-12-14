@@ -1,0 +1,179 @@
+{
+  "format": "pg.tablet.layout/1",
+  "source": "HDC · UiTest · API 26",
+  "traceKind": "manual-sequence",
+  "notes": "仅保留屏幕类型、布局和数量。入口动作独立记录，无法从落地快照单独推断。",
+  "frames": [
+    {
+      "action": "负一屏顶部",
+      "layout": {
+        "screenKind": "HIBOARD",
+        "accepted": false,
+        "telemetry": "UNVERIFIED",
+        "viewport": [
+          1600,
+          2560
+        ],
+        "partial": true,
+        "shortcuts": 4,
+        "serviceZone": [
+          251,
+          1053,
+          1349,
+          1518
+        ],
+        "header": [
+          251,
+          920,
+          1349,
+          1053
+        ],
+        "serviceSlots": 8,
+        "rows": 2,
+        "columns": 4,
+        "cardColumns": 2
+      }
+    },
+    {
+      "action": "向上滑动",
+      "layout": {
+        "screenKind": "HIBOARD",
+        "accepted": false,
+        "telemetry": "UNVERIFIED",
+        "viewport": [
+          1600,
+          2560
+        ],
+        "partial": true,
+        "shortcuts": 4,
+        "serviceZone": [
+          251,
+          473,
+          1349,
+          938
+        ],
+        "header": [
+          251,
+          340,
+          1349,
+          473
+        ],
+        "serviceSlots": 8,
+        "rows": 2,
+        "columns": 4,
+        "cardColumns": 2
+      }
+    },
+    {
+      "action": "服务 · 更多",
+      "layout": {
+        "screenKind": "SERVICE_MARKET",
+        "accepted": false,
+        "telemetry": "UNVERIFIED",
+        "viewport": [
+          1600,
+          2560
+        ],
+        "partial": false,
+        "banner": [
+          0,
+          256,
+          1600,
+          837
+        ],
+        "categories": [
+          57,
+          879,
+          1600,
+          954
+        ],
+        "observedActions": 5,
+        "actionColumns": 2
+      }
+    },
+    {
+      "action": "选择小游戏",
+      "layout": {
+        "screenKind": "SERVICE_MARKET",
+        "accepted": false,
+        "telemetry": "UNVERIFIED",
+        "viewport": [
+          1600,
+          2560
+        ],
+        "partial": true,
+        "banner": [
+          0,
+          256,
+          1600,
+          837
+        ],
+        "categories": [
+          21,
+          879,
+          1579,
+          954
+        ],
+        "observedActions": 15,
+        "actionColumns": 2
+      }
+    },
+    {
+      "action": "返回顶部后选择元服务",
+      "layout": {
+        "screenKind": "SERVICE_MARKET",
+        "accepted": false,
+        "telemetry": "UNVERIFIED",
+        "viewport": [
+          1600,
+          2560
+        ],
+        "partial": true,
+        "banner": [
+          0,
+          256,
+          1600,
+          837
+        ],
+        "categories": [
+          57,
+          879,
+          1600,
+          954
+        ],
+        "observedActions": 5,
+        "actionColumns": 2
+      }
+    },
+    {
+      "action": "返回负一屏",
+      "layout": {
+        "screenKind": "HIBOARD",
+        "accepted": false,
+        "telemetry": "UNVERIFIED",
+        "viewport": [
+          1600,
+          2560
+        ],
+        "partial": true,
+        "shortcuts": 4,
+        "serviceZone": [
+          251,
+          1053,
+          1349,
+          1518
+        ],
+        "header": [
+          251,
+          920,
+          1349,
+          1053
+        ],
+        "serviceSlots": 8,
+        "rows": 2,
+        "columns": 4,
+        "cardColumns": 2
+      }
+    }
+  ]
+}

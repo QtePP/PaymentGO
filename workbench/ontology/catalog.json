@@ -1,0 +1,263 @@
+{
+  "iri": "https://paymentgo.example/ontology/delivery",
+  "version": "1.0.0",
+  "versionIRI": "https://paymentgo.example/ontology/delivery/1.0.0",
+  "label": "PaymentGo 交付与领券核验",
+  "classes": [
+    {
+      "id": "Case",
+      "label": "案例",
+      "description": "跨版本保持稳定的团队经验编号。"
+    },
+    {
+      "id": "CaseVersion",
+      "label": "已复核案例版本",
+      "description": "按编号和版本固定适用条件、检查步骤及例外。"
+    },
+    {
+      "id": "Claim",
+      "label": "领取",
+      "description": "单次业务领取。相同领取编号下可以出现多次请求。"
+    },
+    {
+      "id": "CountEvidence",
+      "label": "计数凭证",
+      "description": "只记录工具实际返回的计数。未提供的事实保持未知。"
+    },
+    {
+      "id": "Evidence",
+      "label": "证据",
+      "description": "可追踪到活动和数据来源的核验材料。"
+    },
+    {
+      "id": "ExpertNode",
+      "label": "专家节点",
+      "description": "可拆分、可复核的子问题，引用已评审方法或新的本地草稿。"
+    },
+    {
+      "id": "HistoricalRun",
+      "label": "历史成功执行",
+      "description": "提供过可复用方法的执行记录。不能替当前任务签收。"
+    },
+    {
+      "id": "Issuance",
+      "label": "发券流水",
+      "description": "一次实际权益发放，应按业务系统的流水标识去重。"
+    },
+    {
+      "id": "MethodStep",
+      "label": "核验步骤",
+      "description": "描述应查哪类证据和如何判断的可执行检查项。"
+    },
+    {
+      "id": "Request",
+      "label": "请求",
+      "description": "端侧发起的一次请求，包含初次调用或重试。"
+    },
+    {
+      "id": "Requirement",
+      "label": "需求",
+      "description": "带稳定编号和当前版本的验收范围。"
+    },
+    {
+      "id": "Run",
+      "label": "本轮核验",
+      "description": "由一个工作区、会话与请求共同定位的核验活动。"
+    },
+    {
+      "id": "SuccessEvent",
+      "label": "成功事件",
+      "description": "采集窗口内的一条原始成功上报。汇总表另有去重口径。"
+    },
+    {
+      "id": "Tool",
+      "label": "工具",
+      "description": "经登记的只读能力名称，权限由实际宿主独立检查。"
+    },
+    {
+      "id": "ToolReceipt",
+      "label": "工具回执",
+      "description": "工具返回记录，包括失败时的错误码。"
+    }
+  ],
+  "relations": [
+    {
+      "id": "basedOn",
+      "label": "历史成功记录",
+      "from": "CaseVersion",
+      "to": "HistoricalRun"
+    },
+    {
+      "id": "calledTool",
+      "label": "实际调用",
+      "from": "ToolReceipt",
+      "to": "Tool"
+    },
+    {
+      "id": "checksClaim",
+      "label": "核对领取",
+      "from": "Run",
+      "to": "Claim"
+    },
+    {
+      "id": "consults",
+      "label": "演练引用",
+      "from": "Run",
+      "to": "ExpertNode"
+    },
+    {
+      "id": "evidenceFor",
+      "label": "来自本轮",
+      "from": "ToolReceipt",
+      "to": "Run"
+    },
+    {
+      "id": "hasEvidence",
+      "label": "取得回执",
+      "from": "Run",
+      "to": "ToolReceipt"
+    },
+    {
+      "id": "hasIssuance",
+      "label": "对应流水",
+      "from": "Claim",
+      "to": "Issuance"
+    },
+    {
+      "id": "hasRequest",
+      "label": "发起请求",
+      "from": "Claim",
+      "to": "Request"
+    },
+    {
+      "id": "hasStep",
+      "label": "列出步骤",
+      "from": "CaseVersion",
+      "to": "MethodStep"
+    },
+    {
+      "id": "hasSuccessEvent",
+      "label": "关联成功事件",
+      "from": "Claim",
+      "to": "SuccessEvent"
+    },
+    {
+      "id": "inScope",
+      "label": "核对需求",
+      "from": "Run",
+      "to": "Requirement"
+    },
+    {
+      "id": "parentNode",
+      "label": "向上回传",
+      "from": "ExpertNode",
+      "to": "ExpertNode"
+    },
+    {
+      "id": "reusesCase",
+      "label": "引用方法",
+      "from": "ExpertNode",
+      "to": "CaseVersion"
+    },
+    {
+      "id": "suggestsTool",
+      "label": "建议核验工具",
+      "from": "ExpertNode",
+      "to": "Tool"
+    },
+    {
+      "id": "usesTool",
+      "label": "指定工具",
+      "from": "MethodStep",
+      "to": "Tool"
+    },
+    {
+      "id": "versionOf",
+      "label": "所属案例",
+      "from": "CaseVersion",
+      "to": "Case"
+    }
+  ],
+  "attributes": [
+    {
+      "id": "accepted",
+      "label": "验收确认",
+      "datatype": "boolean"
+    },
+    {
+      "id": "callId",
+      "label": "工具调用编号",
+      "datatype": "string"
+    },
+    {
+      "id": "condition",
+      "label": "适用条件",
+      "datatype": "string"
+    },
+    {
+      "id": "errorCode",
+      "label": "失败码",
+      "datatype": "string"
+    },
+    {
+      "id": "eventCount",
+      "label": "原始成功事件数",
+      "datatype": "integer"
+    },
+    {
+      "id": "exception",
+      "label": "例外",
+      "datatype": "string"
+    },
+    {
+      "id": "identifier",
+      "label": "稳定编号",
+      "datatype": "string"
+    },
+    {
+      "id": "issuanceCount",
+      "label": "实际发券数",
+      "datatype": "integer"
+    },
+    {
+      "id": "ok",
+      "label": "工具调用成功",
+      "datatype": "boolean"
+    },
+    {
+      "id": "position",
+      "label": "检查顺序",
+      "datatype": "integer"
+    },
+    {
+      "id": "requestCount",
+      "label": "请求数",
+      "datatype": "integer"
+    },
+    {
+      "id": "revision",
+      "label": "版本号",
+      "datatype": "string"
+    },
+    {
+      "id": "sequence",
+      "label": "回执序号",
+      "datatype": "integer"
+    },
+    {
+      "id": "sessionId",
+      "label": "会话标识",
+      "datatype": "string"
+    },
+    {
+      "id": "turn",
+      "label": "对话轮次",
+      "datatype": "integer"
+    },
+    {
+      "id": "workspace",
+      "label": "工作区",
+      "datatype": "string"
+    }
+  ]
+}

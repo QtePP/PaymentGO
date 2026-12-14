@@ -1,0 +1,43 @@
+@prefix pg:   <https://paymentgo.example/ontology/delivery#> .
+@prefix ex:   <https://paymentgo.example/demo/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Synthetic case and scope mapping. This is not a claim that DSH selected these cases.
+ex:fixture a prov:Entity ; rdfs:label "PaymentGo 内置演练案例与核验范围"@zh .
+ex:PG-242 a pg:Requirement ; pg:identifier "PG-242" ; pg:revision "v1.9" ;
+    rdfs:label "支付结果页 · 领券失败重试引导"@zh ; prov:wasDerivedFrom ex:fixture .
+ex:oneClaim a pg:Claim ; rdfs:label "约定每轮只核对同一次领取，预期发券一张"@zh ;
+    prov:wasDerivedFrom ex:fixture .
+ex:main a pg:ExpertNode ; rdfs:label "重复发生在哪一环？"@zh .
+ex:ledgerNode a pg:ExpertNode ; rdfs:label "实际发了几张券？"@zh ;
+    pg:parentNode ex:main ; pg:reusesCase ex:C42-v2 .
+ex:eventNode a pg:ExpertNode ; rdfs:label "成功事件重复了吗？"@zh ;
+    pg:parentNode ex:main ; pg:reusesCase ex:C86-v1 .
+
+ex:C42 a pg:Case ; pg:identifier "C42" .
+ex:H-736 a pg:HistoricalRun ; pg:identifier "H-736" .
+ex:C42-v2 a pg:CaseVersion ; pg:versionOf ex:C42 ; pg:revision "v2" ; pg:basedOn ex:H-736 ;
+    pg:condition "同一领取编号且后一次调用属于重试" ;
+    pg:exception "编号或关联键不清晰时，不能认定为同一领取" ;
+    pg:hasStep ex:associate, ex:verifyLedger ; prov:wasDerivedFrom ex:fixture .
+ex:associate a pg:MethodStep ; pg:position 1 ; pg:usesTool ex:logs ;
+    rdfs:label "按领取编号关联重试"@zh .
+ex:verifyLedger a pg:MethodStep ; pg:position 2 ; pg:usesTool ex:ledger ;
+    rdfs:label "核对实际发券流水，区分请求数和权益数"@zh .
+ex:logs a pg:Tool ; pg:identifier "logs" ; rdfs:label "日志检索"@zh .
+ex:ledger a pg:Tool ; pg:identifier "ledger" ; rdfs:label "流水核对"@zh .
+
+ex:C86 a pg:Case ; pg:identifier "C86" .
+ex:H-612 a pg:HistoricalRun ; pg:identifier "H-612" .
+ex:C86-v1 a pg:CaseVersion ; pg:versionOf ex:C86 ; pg:revision "v1" ; pg:basedOn ex:H-612 ;
+    pg:condition "同一领取、同一事件名，且采集窗口已结束" ;
+    pg:exception "缺少运营汇总回执时，报表影响保持未知" ;
+    pg:hasStep ex:checkWindow, ex:checkEvents ; prov:wasDerivedFrom ex:fixture .
+ex:checkWindow a pg:MethodStep ; pg:position 1 ; pg:usesTool ex:events ;
+    rdfs:label "核对采集窗口是否结束"@zh .
+ex:checkEvents a pg:MethodStep ; pg:position 2 ; pg:usesTool ex:report ;
+    rdfs:label "统计成功事件的原始条数，标记待关联项"@zh .
+ex:events a pg:Tool ; pg:identifier "events" ; rdfs:label "打点序列比对"@zh .
+ex:report a pg:Tool ; pg:identifier "report" ; rdfs:label "报表回执查询"@zh .
+ex:pg_coupon_check a pg:Tool ; pg:identifier "pg_coupon_check" ; rdfs:label "演练发券核对"@zh .

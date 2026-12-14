@@ -1,0 +1,166 @@
+.dc-root {
+  container: decision / inline-size;
+  margin: 0 auto;
+  max-width: 1120px;
+  width: 100%;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.dc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(330px, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+.dc-root .dc-entry {
+  margin: clamp(24px, 6vh, 84px) auto 0;
+  max-width: 1080px;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1.4fr) minmax(300px, 0.93fr);
+}
+.dc-layout > * {
+  min-width: 0;
+}
+.dc-root .dc-intro {
+  padding: 30px;
+  gap: 16px;
+}
+.dc-root .dc-hero {
+  font-size: 22px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+.dc-root .dc-guide {
+  padding: 25px;
+  gap: 0;
+}
+.dc-guide .dc-guide-row {
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: flex-start;
+}
+.dc-guide-row svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+.dc-guide .dc-guide-row:last-child {
+  border: none;
+  padding-bottom: 0;
+}
+.dc-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 8px 0;
+}
+.dc-metrics > div {
+  min-width: 0;
+  padding: 14px;
+  background: #f6f8fc;
+  border-radius: 9px;
+}
+.dc-root .dc-value {
+  color: #233b64;
+  font-size: clamp(16px, 2.3cqw, 22px);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.dc-root .dc-value.amber {
+  color: #99511a;
+}
+.dc-root .dc-card {
+  border: 1px solid #d9e4f4;
+  box-shadow: 0 2px 10px rgb(34 76 137 / 5%);
+}
+.dc-card input {
+  width: 100%;
+  min-width: 0;
+}
+.dc-list .dc-ticket,
+.dc-card .dc-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+  text-align: left;
+  width: 100%;
+  min-width: 0;
+  padding: 13px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  white-space: normal;
+  background: #fff;
+}
+.dc-list .dc-ticket svg,
+.dc-option svg {
+  flex-shrink: 0;
+}
+.dc-card .dc-option {
+  border-color: var(--line);
+}
+.dc-list .dc-ticket:hover,
+.dc-card .dc-option:hover {
+  background: #f5f8fc;
+}
+.dc-root .dc-list {
+  gap: 6px;
+}
+.dc-list .dc-ticket.dc-on,
+.dc-card .dc-option.dc-on {
+  color: var(--blue);
+  background: var(--soft);
+  border-color: #d3e2ff;
+}
+.dc-ticket .dc-state {
+  max-width: 35%;
+  text-align: right;
+}
+.dc-root .dc-note {
+  border-radius: 10px;
+  padding: 12px;
+  background: #f4f8ff;
+}
+.dc-root .dc-log {
+  max-height: 360px;
+  overflow: auto;
+  padding-left: 10px;
+  border-left: 1px solid var(--line);
+}
+.dc-root .dc-history-toggle {
+  align-self: flex-start;
+}
+@container decision (max-width:740px) {
+  .dc-root .dc-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .dc-root .dc-entry {
+    margin-top: 0;
+  }
+  .dc-root .dc-card {
+    grid-row: 1;
+  }
+}
+@container decision (max-width:470px) {
+  .dc-root .panel {
+    padding: 15px;
+  }
+  .dc-root .dc-hero {
+    font-size: 19px;
+  }
+  .dc-root .dc-metrics {
+    gap: 6px;
+  }
+  .dc-metrics > div {
+    padding: 10px 7px;
+  }
+  .dc-list .dc-ticket,
+  .dc-card .dc-option {
+    padding: 10px;
+    gap: 8px;
+  }
+  .dc-root .btn {
+    white-space: normal;
+  }
+}

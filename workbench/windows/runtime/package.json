@@ -1,0 +1,7 @@
+{
+  "name": "paymentgo-sdk-preview",
+  "private": true,
+  "dependencies": {
+    "@deepseek-ai/dsh-sdk-client": "0.3.0-rc.2"
+  }
+}

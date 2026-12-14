@@ -1,0 +1,29 @@
+PREFIX a: <https://paymentgo.example/ontology/acceptance#>
+# 仅在 SHACL 已确认同一修订和完整性后执行。每个快照按步骤、断言各自核对。
+SELECT DISTINCT ?code ?reason
+WHERE {
+  ?review a a:Review ; a:revision ?revision ; a:revisionTag ?tag ; a:expiresAfterSec ?expires ;
+          a:observed ?sample ; a:execution ?task ; a:device ?phone .
+  ?sample a:tcId ?id ; a:number ?number ; a:stepCount ?steps ; a:pointCount ?points ;
+          a:step ?step ; a:checkpoint ?point .
+  ?step a:action ?action ; a:reqId ?stepReq .
+  ?point a:position ?at ; a:property ?field ; a:comparison ?comparison ; a:value ?value .
+  ?task a:result ?result ; a:failureCause ?cause ; a:logCount ?logs .
+  ?phone a:baseline ?baseline ; a:expected ?expected ; a:actual ?actual .
+
+  BIND(?id != "YL-PG-248-01" || ?number != "PG-248_API_001" AS ?wrongId)
+  BIND(?steps != 1 || ?action != "获取通勤卡片" || ?stepReq != "PG-248" AS ?wrongStep)
+  BIND(?points != IF(?revision = 1, 1, 2) || ?comparison != "eq" ||
+       !( (?at = 1 && ?field = "expiresAfterSec" && sameTerm(?value, ?expires)) ||
+          (?at = 2 && ?field = "criteriaRevision" && sameTerm(?value, ?tag)) ) AS ?wrongPoint)
+  BIND(!(sameTerm(?result, 0) || sameTerm(?result, "0")) || ?cause != "" || ?logs < 1 AS ?failed)
+  BIND(IF(?wrongId || ?wrongStep || ?wrongPoint || ?failed, "CLOUD_MISMATCH",
+          IF(?expected != ?baseline || ?actual != ?baseline, "DEVICE_MISMATCH", "REVIEW")) AS ?code)
+  BIND(IF(?wrongId, "云侧用例身份与目标不符，需排除参考用例。",
+       IF(?wrongStep, "步骤与已评审动作不符。",
+       IF(?wrongPoint, "断言与当前 PRD 或修订不符。",
+       IF(?failed, "执行结果、失败原因或日志不满足要求。",
+       IF(?expected != ?baseline, "事前预测与已评审序列不符。",
+       IF(?actual != ?baseline, "实报顺序、次数或内容与预测不符。", "待人工复核。")))))) AS ?reason)
+}
+ORDER BY ?code ?reason

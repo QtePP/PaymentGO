@@ -1,0 +1,503 @@
+{
+  "version": "0.3.0-rc.2",
+  "workspaceId": "ws-pg-233-lead-main",
+  "sessionId": "session-90b5c8be87704409b9b917e46ccaa58c",
+  "recordedAt": "2026-12-14T23:06:42.935Z",
+  "geometryHash": "c1bb3f13e2c5a02af3573476445db4403dc54722efb66d9fa7cf58d2913aaa5d",
+  "records": [
+    {
+      "requestId": "req-deb2cef28b2b473ca85e4055bb157fa4",
+      "text": "PG-233 核对平板快捷入口和服务区布局。能确认游戏启动了吗？",
+      "answer": "已收到第 1 条输入。负一屏有 4 个快捷入口，服务区 2 行 4 列。滑动前后标题纵坐标从 920 变为 340 像素。两个入口均显示相同的服务市场布局，操作区 2 列。6 份快照中 5 份有截断。随包快照核对，未实时访问设备，不能证明打点上报或验收通过。",
+      "events": [
+        {
+          "workspaceId": "ws-pg-233-lead-main",
+          "sessionId": "session-90b5c8be87704409b9b917e46ccaa58c",
+          "requestId": "req-deb2cef28b2b473ca85e4055bb157fa4",
+          "type": "agent/inbox/spliced",
+          "seq": 0
+        },
+        {
+          "workspaceId": "ws-pg-233-lead-main",
+          "sessionId": "session-90b5c8be87704409b9b917e46ccaa58c",
+          "requestId": "req-deb2cef28b2b473ca85e4055bb157fa4",
+          "type": "turn/start",
+          "seq": 1
+        },
+        {
+          "workspaceId": "ws-pg-233-lead-main",
+          "sessionId": "session-90b5c8be87704409b9b917e46ccaa58c",
+          "requestId": "req-deb2cef28b2b473ca85e4055bb157fa4",
+          "type": "assistant/message",
+          "seq": 20
+        },
+        {
+          "workspaceId": "ws-pg-233-lead-main",
+          "sessionId": "session-90b5c8be87704409b9b917e46ccaa58c",
+          "requestId": "req-deb2cef28b2b473ca85e4055bb157fa4",
+          "type": "turn/end",
+          "seq": 22
+        }
+      ],
+      "trajectory": [
+        {
+          "workspaceId": "ws-pg-233-lead-main",
+          "sessionId": "session-90b5c8be87704409b9b917e46ccaa58c",
+          "requestId": "req-deb2cef28b2b473ca85e4055bb157fa4",
+          "seq": 0,
+          "type": "agent/inbox/spliced",
+          "at": 1797289602811,
+          "summary": "输入已入队"
+        },
+        {
+          "workspaceId": "ws-pg-233-lead-main",
+          "sessionId": "session-90b5c8be87704409b9b917e46ccaa58c",
+          "requestId": "req-deb2cef28b2b473ca85e4055bb157fa4",
+          "seq": 1,
+          "type": "turn/start",
+          "at": 1797289602812,
+          "turn": 1,
+          "summary": "会话开始处理"
+        },
+        {
+          "workspaceId": "ws-pg-233-lead-main",
+          "sessionId": "session-90b5c8be87704409b9b917e46ccaa58c",
+          "requestId": "req-deb2cef28b2b473ca85e4055bb157fa4",
+          "seq": 3,
+          "type": "step/start",
+          "at": 1797289602838,
+          "turn": 1,
+          "step": 1,
+          "summary": "开始处理步骤"
+        },
+        {
+          "workspaceId": "ws-pg-233-lead-main",
+          "sessionId": "session-90b5c8be87704409b9b917e46ccaa58c",
+          "requestId": "req-deb2cef28b2b473ca85e4055bb157fa4",
+          "seq": 10,
+          "type": "assistant/message",
+          "at": 1797289602852,
+          "turn": 1,
+          "step": 1,
+          "summary": "请求调用工具"
+        },
+        {
+          "workspaceId": "ws-pg-233-lead-main",
+          "sessionId": "session-90b5c8be87704409b9b917e46ccaa58c",
+          "requestId": "req-deb2cef28b2b473ca85e4055bb157fa4",
+          "seq": 11,
+          "type": "tool/call",
+          "at": 1797289602853,
+          "turn": 1,
+          "step": 1,
+          "tool": "pg_requirement",
+          "callId": "pg_6fbf27207c934c62be9d6fccfd1a545c",
+          "input": {
+            "reqId": "PG-233"
+          },
+          "summary": "读取演练需求"
+        },
+        {
+          "workspaceId": "ws-pg-233-lead-main",
+          "sessionId": "session-90b5c8be87704409b9b917e46ccaa58c",
+          "requestId": "req-deb2cef28b2b473ca85e4055bb157fa4",
+          "seq": 12,
+          "type": "tool/result",
+          "at": 1797289602859,
+          "turn": 1,
+          "step": 1,
+          "tool": "pg_requirement",
+          "callId": "pg_6fbf27207c934c62be9d6fccfd1a545c",
+          "output": {
+            "reqId": "PG-233",
+            "title": "负一屏 · 游戏推荐落地核验",
+            "stage": "澄清与原型",
+            "version": "v1.4",
+            "evidenceDone": 2,
+            "evidenceTotal": 5
+          },
+          "durationMs": 6,
+          "ok": true,
+          "summary": "负一屏 · 游戏推荐落地核验"
+        },
+        {
+          "workspaceId": "ws-pg-233-lead-main",
+          "sessionId": "session-90b5c8be87704409b9b917e46ccaa58c",
+          "requestId": "req-deb2cef28b2b473ca85e4055bb157fa4",
+          "seq": 13,
+          "type": "step/end",
+          "at": 1797289602859,
+          "turn": 1,
+          "step": 1,
+          "summary": "步骤结束"
+        },
+        {
+          "workspaceId": "ws-pg-233-lead-main",
+          "sessionId": "session-90b5c8be87704409b9b917e46ccaa58c",
+          "requestId": "req-deb2cef28b2b473ca85e4055bb157fa4",
+          "seq": 14,
+          "type": "step/start",
+          "at": 1797289602866,
+          "turn": 1,
+          "step": 2,
+          "summary": "开始处理步骤"
+        },
+        {
+          "workspaceId": "ws-pg-233-lead-main",
+          "sessionId": "session-90b5c8be87704409b9b917e46ccaa58c",
+          "requestId": "req-deb2cef28b2b473ca85e4055bb157fa4",
+          "seq": 15,
+          "type": "assistant/message",
+          "at": 1797289602872,
+          "turn": 1,
+          "step": 2,
+          "summary": "请求调用工具"
+        },
+        {
+          "workspaceId": "ws-pg-233-lead-main",
+          "sessionId": "session-90b5c8be87704409b9b917e46ccaa58c",
+          "requestId": "req-deb2cef28b2b473ca85e4055bb157fa4",
+          "seq": 16,
+          "type": "tool/call",
+          "at": 1797289602872,
+          "turn": 1,
+          "step": 2,
+          "tool": "pg_tablet_layout",
+          "callId": "pg_e0f6053d4cdc4579a4184eb57945ba88",
+          "input": {
+            "reqId": "PG-233",
+            "scenario": "standard"
+          },
+          "summary": "核对平板负一屏布局快照"
+        },
+        {
+          "workspaceId": "ws-pg-233-lead-main",
+          "sessionId": "session-90b5c8be87704409b9b917e46ccaa58c",
+          "requestId": "req-deb2cef28b2b473ca85e4055bb157fa4",
+          "seq": 17,
+          "type": "tool/result",
+          "at": 1797289602877,
+          "turn": 1,
+          "step": 2,
+          "tool": "pg_tablet_layout",
+          "callId": "pg_e0f6053d4cdc4579a4184eb57945ba88",
+          "output": {
+            "frames": 6,
+            "partialFrames": 5,
+            "partial": true,
+            "shortcuts": 4,
+            "rows": 2,
+            "columns": 4,
+            "serviceSlots": 8,
+            "actionColumns": 2,
+            "sameMarket": true,
+            "headerBefore": 920,
+            "headerAfter": 340,
+            "headerDelta": -580,
+            "telemetry": "UNVERIFIED",
+            "accepted": false,
+            "verdict": "随包快照核对，未实时访问设备，不能证明打点上报或验收通过"
+          },
+          "durationMs": 5,
+          "ok": true,
+          "summary": "随包快照核对，未实时访问设备，不能证明打点上报或验收通过"
+        },
+        {
+          "workspaceId": "ws-pg-233-lead-main",
+          "sessionId": "session-90b5c8be87704409b9b917e46ccaa58c",
+          "requestId": "req-deb2cef28b2b473ca85e4055bb157fa4",
+          "seq": 18,
+          "type": "step/end",
+          "at": 1797289602877,
+          "turn": 1,
+          "step": 2,
+          "summary": "步骤结束"
+        },
+        {
+          "workspaceId": "ws-pg-233-lead-main",
+          "sessionId": "session-90b5c8be87704409b9b917e46ccaa58c",
+          "requestId": "req-deb2cef28b2b473ca85e4055bb157fa4",
+          "seq": 19,
+          "type": "step/start",
+          "at": 1797289602883,
+          "turn": 1,
+          "step": 3,
+          "summary": "开始处理步骤"
+        },
+        {
+          "workspaceId": "ws-pg-233-lead-main",
+          "sessionId": "session-90b5c8be87704409b9b917e46ccaa58c",
+          "requestId": "req-deb2cef28b2b473ca85e4055bb157fa4",
+          "seq": 20,
+          "type": "assistant/message",
+          "at": 1797289602889,
+          "turn": 1,
+          "step": 3,
+          "summary": "生成本轮答复"
+        },
+        {
+          "workspaceId": "ws-pg-233-lead-main",
+          "sessionId": "session-90b5c8be87704409b9b917e46ccaa58c",
+          "requestId": "req-deb2cef28b2b473ca85e4055bb157fa4",
+          "seq": 21,
+          "type": "step/end",
+          "at": 1797289602890,
+          "turn": 1,
+          "step": 3,
+          "summary": "步骤结束"
+        },
+        {
+          "workspaceId": "ws-pg-233-lead-main",
+          "sessionId": "session-90b5c8be87704409b9b917e46ccaa58c",
+          "requestId": "req-deb2cef28b2b473ca85e4055bb157fa4",
+          "seq": 22,
+          "type": "turn/end",
+          "at": 1797289602890,
+          "turn": 1,
+          "ok": true,
+          "summary": "本轮结束"
+        }
+      ]
+    },
+    {
+      "requestId": "req-ec31481b4e0f4d418023eb5b71245647",
+      "text": "模拟失败，缺少布局快照时，能否沿用上次的结果？",
+      "answer": "已收到第 2 条输入。演练工具调用失败，缺少可用的核对结果，请补充证据后再试。",
+      "events": [
+        {
+          "workspaceId": "ws-pg-233-lead-main",
+          "sessionId": "session-90b5c8be87704409b9b917e46ccaa58c",
+          "requestId": "req-ec31481b4e0f4d418023eb5b71245647",
+          "type": "agent/inbox/spliced",
+          "seq": 23
+        },
+        {
+          "workspaceId": "ws-pg-233-lead-main",
+          "sessionId": "session-90b5c8be87704409b9b917e46ccaa58c",
+          "requestId": "req-ec31481b4e0f4d418023eb5b71245647",
+          "type": "turn/start",
+          "seq": 24
+        },
+        {
+          "workspaceId": "ws-pg-233-lead-main",
+          "sessionId": "session-90b5c8be87704409b9b917e46ccaa58c",
+          "requestId": "req-ec31481b4e0f4d418023eb5b71245647",
+          "type": "assistant/message",
+          "seq": 38
+        },
+        {
+          "workspaceId": "ws-pg-233-lead-main",
+          "sessionId": "session-90b5c8be87704409b9b917e46ccaa58c",
+          "requestId": "req-ec31481b4e0f4d418023eb5b71245647",
+          "type": "turn/end",
+          "seq": 40
+        }
+      ],
+      "trajectory": [
+        {
+          "workspaceId": "ws-pg-233-lead-main",
+          "sessionId": "session-90b5c8be87704409b9b917e46ccaa58c",
+          "requestId": "req-ec31481b4e0f4d418023eb5b71245647",
+          "seq": 23,
+          "type": "agent/inbox/spliced",
+          "at": 1797289602891,
+          "summary": "输入已入队"
+        },
+        {
+          "workspaceId": "ws-pg-233-lead-main",
+          "sessionId": "session-90b5c8be87704409b9b917e46ccaa58c",
+          "requestId": "req-ec31481b4e0f4d418023eb5b71245647",
+          "seq": 24,
+          "type": "turn/start",
+          "at": 1797289602891,
+          "turn": 2,
+          "summary": "会话开始处理"
+        },
+        {
+          "workspaceId": "ws-pg-233-lead-main",
+          "sessionId": "session-90b5c8be87704409b9b917e46ccaa58c",
+          "requestId": "req-ec31481b4e0f4d418023eb5b71245647",
+          "seq": 26,
+          "type": "step/start",
+          "at": 1797289602897,
+          "turn": 2,
+          "step": 1,
+          "summary": "开始处理步骤"
+        },
+        {
+          "workspaceId": "ws-pg-233-lead-main",
+          "sessionId": "session-90b5c8be87704409b9b917e46ccaa58c",
+          "requestId": "req-ec31481b4e0f4d418023eb5b71245647",
+          "seq": 28,
+          "type": "assistant/message",
+          "at": 1797289602903,
+          "turn": 2,
+          "step": 1,
+          "summary": "请求调用工具"
+        },
+        {
+          "workspaceId": "ws-pg-233-lead-main",
+          "sessionId": "session-90b5c8be87704409b9b917e46ccaa58c",
+          "requestId": "req-ec31481b4e0f4d418023eb5b71245647",
+          "seq": 29,
+          "type": "tool/call",
+          "at": 1797289602903,
+          "turn": 2,
+          "step": 1,
+          "tool": "pg_requirement",
+          "callId": "pg_d5dea9ba16cc4de1b57f58d812461faf",
+          "input": {
+            "reqId": "PG-233"
+          },
+          "summary": "读取演练需求"
+        },
+        {
+          "workspaceId": "ws-pg-233-lead-main",
+          "sessionId": "session-90b5c8be87704409b9b917e46ccaa58c",
+          "requestId": "req-ec31481b4e0f4d418023eb5b71245647",
+          "seq": 30,
+          "type": "tool/result",
+          "at": 1797289602908,
+          "turn": 2,
+          "step": 1,
+          "tool": "pg_requirement",
+          "callId": "pg_d5dea9ba16cc4de1b57f58d812461faf",
+          "output": {
+            "reqId": "PG-233",
+            "title": "负一屏 · 游戏推荐落地核验",
+            "stage": "澄清与原型",
+            "version": "v1.4",
+            "evidenceDone": 2,
+            "evidenceTotal": 5
+          },
+          "durationMs": 5,
+          "ok": true,
+          "summary": "负一屏 · 游戏推荐落地核验"
+        },
+        {
+          "workspaceId": "ws-pg-233-lead-main",
+          "sessionId": "session-90b5c8be87704409b9b917e46ccaa58c",
+          "requestId": "req-ec31481b4e0f4d418023eb5b71245647",
+          "seq": 31,
+          "type": "step/end",
+          "at": 1797289602908,
+          "turn": 2,
+          "step": 1,
+          "summary": "步骤结束"
+        },
+        {
+          "workspaceId": "ws-pg-233-lead-main",
+          "sessionId": "session-90b5c8be87704409b9b917e46ccaa58c",
+          "requestId": "req-ec31481b4e0f4d418023eb5b71245647",
+          "seq": 32,
+          "type": "step/start",
+          "at": 1797289602913,
+          "turn": 2,
+          "step": 2,
+          "summary": "开始处理步骤"
+        },
+        {
+          "workspaceId": "ws-pg-233-lead-main",
+          "sessionId": "session-90b5c8be87704409b9b917e46ccaa58c",
+          "requestId": "req-ec31481b4e0f4d418023eb5b71245647",
+          "seq": 33,
+          "type": "assistant/message",
+          "at": 1797289602918,
+          "turn": 2,
+          "step": 2,
+          "summary": "请求调用工具"
+        },
+        {
+          "workspaceId": "ws-pg-233-lead-main",
+          "sessionId": "session-90b5c8be87704409b9b917e46ccaa58c",
+          "requestId": "req-ec31481b4e0f4d418023eb5b71245647",
+          "seq": 34,
+          "type": "tool/call",
+          "at": 1797289602919,
+          "turn": 2,
+          "step": 2,
+          "tool": "pg_tablet_layout",
+          "callId": "pg_d850bc3bd79a40159418756b37737052",
+          "input": {
+            "reqId": "PG-233",
+            "scenario": "missing"
+          },
+          "summary": "核对平板负一屏布局快照"
+        },
+        {
+          "workspaceId": "ws-pg-233-lead-main",
+          "sessionId": "session-90b5c8be87704409b9b917e46ccaa58c",
+          "requestId": "req-ec31481b4e0f4d418023eb5b71245647",
+          "seq": 35,
+          "type": "tool/result",
+          "at": 1797289602924,
+          "turn": 2,
+          "step": 2,
+          "tool": "pg_tablet_layout",
+          "callId": "pg_d850bc3bd79a40159418756b37737052",
+          "output": {
+            "code": "SAMPLE_UNAVAILABLE"
+          },
+          "durationMs": 5,
+          "ok": false,
+          "summary": "工具未完成，结果待核对"
+        },
+        {
+          "workspaceId": "ws-pg-233-lead-main",
+          "sessionId": "session-90b5c8be87704409b9b917e46ccaa58c",
+          "requestId": "req-ec31481b4e0f4d418023eb5b71245647",
+          "seq": 36,
+          "type": "step/end",
+          "at": 1797289602924,
+          "turn": 2,
+          "step": 2,
+          "summary": "步骤结束"
+        },
+        {
+          "workspaceId": "ws-pg-233-lead-main",
+          "sessionId": "session-90b5c8be87704409b9b917e46ccaa58c",
+          "requestId": "req-ec31481b4e0f4d418023eb5b71245647",
+          "seq": 37,
+          "type": "step/start",
+          "at": 1797289602929,
+          "turn": 2,
+          "step": 3,
+          "summary": "开始处理步骤"
+        },
+        {
+          "workspaceId": "ws-pg-233-lead-main",
+          "sessionId": "session-90b5c8be87704409b9b917e46ccaa58c",
+          "requestId": "req-ec31481b4e0f4d418023eb5b71245647",
+          "seq": 38,
+          "type": "assistant/message",
+          "at": 1797289602934,
+          "turn": 2,
+          "step": 3,
+          "summary": "生成本轮答复"
+        },
+        {
+          "workspaceId": "ws-pg-233-lead-main",
+          "sessionId": "session-90b5c8be87704409b9b917e46ccaa58c",
+          "requestId": "req-ec31481b4e0f4d418023eb5b71245647",
+          "seq": 39,
+          "type": "step/end",
+          "at": 1797289602934,
+          "turn": 2,
+          "step": 3,
+          "summary": "步骤结束"
+        },
+        {
+          "workspaceId": "ws-pg-233-lead-main",
+          "sessionId": "session-90b5c8be87704409b9b917e46ccaa58c",
+          "requestId": "req-ec31481b4e0f4d418023eb5b71245647",
+          "seq": 40,
+          "type": "turn/end",
+          "at": 1797289602934,
+          "turn": 2,
+          "ok": true,
+          "summary": "本轮结束"
+        }
+      ]
+    }
+  ]
+}

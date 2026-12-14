@@ -1,0 +1,49 @@
+@prefix hb: <https://paymentgo.example/ontology/hiboard#> .
+@prefix ex: <https://paymentgo.example/demo/hiboard/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:Scope a sh:NodeShape ; sh:targetClass hb:Run ;
+    sh:property [ sh:path hb:checks ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "请明确唯一的目标需求。"@zh ] ;
+    sh:property [ sh:path hb:sourceComplete ; sh:hasValue true ; sh:maxCount 1 ; sh:message "采集来源不完整，不能判定缺报或通过。"@zh ] ;
+    sh:property [ sh:path hb:accepted ; sh:maxCount 0 ; sh:message "演练不能自动签收。"@zh ] .
+
+ex:Game a sh:NodeShape ; sh:targetClass hb:GameRun ;
+    sh:property [ sh:path hb:checks ; sh:hasValue ex:PG-233 ; sh:message "游戏回执未归入 PG-233。"@zh ] ;
+    sh:property [ sh:path hb:gameId ; sh:hasValue "game-A" ; sh:maxCount 1 ; sh:message "需要目标游戏编号 game-A。"@zh ] ;
+    sh:property [ sh:path hb:visible ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "缺少独立的卡片可见证据。"@zh ] ;
+    sh:property [ sh:path hb:clicked ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "缺少独立的点击回执。"@zh ] ;
+    sh:property [ sh:path hb:landed ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "缺少游戏落地回执。"@zh ] .
+ex:CardEvent a sh:NodeShape ; sh:targetClass hb:Visibility, hb:Click ;
+    sh:property [ sh:path hb:gameId ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ; sh:message "可见或点击证据缺少游戏编号。"@zh ] .
+ex:Landing a sh:NodeShape ; sh:targetClass hb:GameLanding ;
+    sh:property [ sh:path hb:landingGameId ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ; sh:message "落地记录缺少游戏编号。"@zh ] .
+
+ex:Service a sh:NodeShape ; sh:targetClass hb:ServiceRun ;
+    sh:property [ sh:path hb:checks ; sh:hasValue ex:PG-222 ; sh:message "元服务回执未归入 PG-222。"@zh ] ;
+    sh:property [ sh:path hb:serviceId ; sh:hasValue "service-A" ; sh:maxCount 1 ; sh:message "需要目标元服务编号 service-A。"@zh ] ;
+    sh:property [ sh:path hb:attempted ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "缺少元服务打开回执。"@zh ] ;
+    sh:property [ sh:path hb:fallback ; sh:maxCount 1 ; sh:message "多份兜底回执需要单独核对。"@zh ] .
+ex:ServiceEvent a sh:NodeShape ; sh:targetClass hb:ServiceOpen ;
+    sh:property [ sh:path hb:opened ; sh:datatype xsd:boolean ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "缺少明确的打开结果。"@zh ] ;
+    sh:property [ sh:path hb:serviceId ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ; sh:message "回执缺少元服务编号。"@zh ] .
+ex:Fallback a sh:NodeShape ; sh:targetClass hb:Fallback ;
+    sh:property [ sh:path hb:fallbackAction ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ; sh:message "兜底入口缺少动作标识。"@zh ] .
+
+ex:Content a sh:NodeShape ; sh:targetClass hb:ContentRun ;
+    sh:property [ sh:path hb:checks ; sh:hasValue ex:PG-194 ; sh:message "内容回执未归入 PG-194。"@zh ] ;
+    sh:property [ sh:path hb:planned ; sh:minCount 1 ; sh:message "缺少冻结的展示计划。"@zh ] ;
+    sh:property [ sh:path hb:reported ; sh:minCount 1 ; sh:message "缺少原始曝光回执。"@zh ] .
+ex:Slot a sh:NodeShape ; sh:targetClass hb:Display, hb:Exposure ;
+    sh:property [ sh:path hb:contentId ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ; sh:message "缺少内容编号。"@zh ] ;
+    sh:property [ sh:path hb:slot ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ; sh:message "缺少卡位。"@zh ] ;
+    sh:property [ sh:path hb:instanceKey ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ; sh:message "缺少展示实例键。"@zh ] .
+
+ex:GameBinding a sh:NodeShape ; sh:targetClass hb:GameRun, hb:Visibility, hb:Click, hb:GameLanding ;
+    sh:property [ sh:path hb:deliveryId ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ; sh:message "缺少本次分发批次。"@zh ] ;
+    sh:property [ sh:path hb:slot ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ; sh:message "缺少目标推荐位。"@zh ] .
+ex:ServiceBinding a sh:NodeShape ; sh:targetClass hb:ServiceRun, hb:ServiceOpen, hb:Fallback ;
+    sh:property [ sh:path hb:attemptId ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ; sh:message "缺少本次服务尝试号。"@zh ] .
+ex:ContentBinding a sh:NodeShape ; sh:targetClass hb:ContentRun ;
+    sh:property [ sh:path hb:targetContentId ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ; sh:message "缺少点击内容标识。"@zh ] ;
+    sh:property [ sh:path hb:detailContentId ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ; sh:minLength 1 ; sh:message "缺少详情回执。"@zh ] .

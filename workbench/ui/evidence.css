@@ -1,0 +1,86 @@
+.ev-root {
+  container: evidence / inline-size;
+  min-width: 0;
+}
+.ev-root .ev-review {
+  gap: 16px;
+  padding: 15px 20px;
+}
+.ev-review .grow {
+  flex: 1 1 220px;
+}
+.ev-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 16px;
+}
+.ev-side {
+  min-width: 0;
+}
+.ev-root .ev-scene {
+  width: auto;
+  max-width: 100%;
+  font-size: 13px;
+}
+.ev-sequence {
+  font-size: 13px;
+}
+.ev-line {
+  display: grid;
+  grid-template-columns: 34px 1fr 1fr 16px;
+  gap: 6px;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--line);
+}
+.ev-caption {
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--paper);
+}
+.ev-mismatch {
+  background: #fff4f2;
+}
+.ev-details {
+  font-size: 13px;
+}
+.ev-pair {
+  display: grid;
+  grid-template-columns: 86px minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.ev-pair .mono {
+  font-size: 12px;
+}
+.ev-run {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+@container evidence (max-width: 750px) {
+  .ev-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ev-review .grow {
+    flex-basis: 100%;
+  }
+}
+@container evidence (max-width: 435px) {
+  .ev-root .ev-side,
+  .ev-root .ev-review {
+    padding: 14px;
+  }
+  .ev-line {
+    grid-template-columns: 24px 1fr 1fr 15px;
+    padding-inline: 0;
+  }
+  .ev-pair {
+    grid-template-columns: 78px minmax(0, 1fr);
+  }
+  .ev-review .btn {
+    flex-grow: 1;
+  }
+}

@@ -1,0 +1,51 @@
+@prefix hb: <https://paymentgo.example/ontology/hiboard#> .
+@prefix ex: <https://paymentgo.example/demo/hiboard/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Entirely synthetic. Separate experiment scopes and event identities.
+ex:PG-233 a hb:Requirement ; hb:caseId "C171 v1" ; hb:history "H-1101" ; rdfs:label "游戏推荐卡片"@zh .
+ex:PG-222 a hb:Requirement ; hb:caseId "C172 v1" ; hb:history "H-1102" ; rdfs:label "元服务入口"@zh .
+ex:PG-194 a hb:Requirement ; hb:caseId "C173 v1" ; hb:history "H-1103" ; rdfs:label "内容分发"@zh .
+
+ex:game-click a hb:GameRun ; hb:checks ex:PG-233 ; hb:sourceComplete true ;
+    rdfs:label "已点击，缺落地回执"@zh ; hb:deliveryId "G-01" ; hb:slot "推荐位" ; hb:gameId "game-A" ;
+    hb:visible [ hb:deliveryId "G-01" ; hb:slot "推荐位" ; hb:gameId "game-A" ] ; hb:clicked [ hb:deliveryId "G-01" ; hb:slot "推荐位" ; hb:gameId "game-A" ] .
+ex:game-open a hb:GameRun ; hb:checks ex:PG-233 ; hb:sourceComplete true ;
+    rdfs:label "进入目标游戏"@zh ; hb:deliveryId "G-02" ; hb:slot "推荐位" ; hb:gameId "game-A" ;
+    hb:visible [ hb:deliveryId "G-02" ; hb:slot "推荐位" ; hb:gameId "game-A" ] ; hb:clicked [ hb:deliveryId "G-02" ; hb:slot "推荐位" ; hb:gameId "game-A" ] ;
+    hb:landed [ hb:deliveryId "G-02" ; hb:slot "推荐位" ; hb:landingGameId "game-A" ] .
+ex:game-other a hb:GameRun ; hb:checks ex:PG-233 ; hb:sourceComplete true ;
+    rdfs:label "落地到了其他游戏"@zh ; hb:deliveryId "G-03" ; hb:slot "推荐位" ; hb:gameId "game-A" ;
+    hb:visible [ hb:deliveryId "G-03" ; hb:slot "推荐位" ; hb:gameId "game-A" ] ; hb:clicked [ hb:deliveryId "G-03" ; hb:slot "推荐位" ; hb:gameId "game-A" ] ;
+    hb:landed [ hb:deliveryId "G-03" ; hb:slot "推荐位" ; hb:landingGameId "game-B" ] .
+
+ex:service-retry a hb:ServiceRun ; hb:checks ex:PG-222 ; hb:sourceComplete true ;
+    rdfs:label "失败后出现重试入口"@zh ; hb:attemptId "S-01" ; hb:serviceId "service-A" ;
+    hb:attempted [ hb:attemptId "S-01" ; hb:serviceId "service-A" ; hb:opened false ] ; hb:fallback [ hb:attemptId "S-01" ; hb:fallbackAction "retry" ] .
+ex:service-open a hb:ServiceRun ; hb:checks ex:PG-222 ; hb:sourceComplete true ;
+    rdfs:label "直接打开服务"@zh ; hb:attemptId "S-02" ; hb:serviceId "service-A" ;
+    hb:attempted [ hb:attemptId "S-02" ; hb:serviceId "service-A" ; hb:opened true ] .
+ex:service-missing a hb:ServiceRun ; hb:checks ex:PG-222 ; hb:sourceComplete true ;
+    rdfs:label "只有兜底页回执"@zh ; hb:attemptId "S-03" ; hb:serviceId "service-A" ; hb:fallback [ hb:attemptId "S-03" ; hb:fallbackAction "retry" ] .
+
+# Two slots expose A, then a third position displays B. A record is keyed by slot and display instance.
+ex:p1 hb:contentId "content-A" ; hb:slot "位1" ; hb:instanceKey "01" .
+ex:p2 hb:contentId "content-A" ; hb:slot "位2" ; hb:instanceKey "01" .
+ex:p3 hb:contentId "content-B" ; hb:slot "位3" ; hb:instanceKey "02" .
+ex:content-duplicate a hb:ContentRun ; hb:checks ex:PG-194 ; hb:sourceComplete true ;
+    rdfs:label "总数相同，漏一重一"@zh ; hb:planned ex:p1, ex:p2, ex:p3 ;
+    hb:targetContentId "content-B" ; hb:detailContentId "content-B" ;
+    hb:reported [ hb:contentId "content-A" ; hb:slot "位1" ; hb:instanceKey "01" ],
+                [ hb:contentId "content-A" ; hb:slot "位1" ; hb:instanceKey "01" ],
+                [ hb:contentId "content-B" ; hb:slot "位3" ; hb:instanceKey "02" ] .
+ex:content-distinct a hb:ContentRun ; hb:checks ex:PG-194 ; hb:sourceComplete true ;
+    rdfs:label "A 两个卡位，再切换到 B"@zh ; hb:planned ex:p1, ex:p2, ex:p3 ;
+    hb:targetContentId "content-B" ; hb:detailContentId "content-B" ;
+    hb:reported [ hb:contentId "content-A" ; hb:slot "位1" ; hb:instanceKey "01" ],
+                [ hb:contentId "content-A" ; hb:slot "位2" ; hb:instanceKey "01" ],
+                [ hb:contentId "content-B" ; hb:slot "位3" ; hb:instanceKey "02" ] .
+ex:content-partial a hb:ContentRun ; hb:checks ex:PG-194 ; hb:sourceComplete false ;
+    rdfs:label "采集窗口不完整"@zh ; hb:planned ex:p1, ex:p2, ex:p3 ;
+    hb:targetContentId "content-B" ; hb:detailContentId "content-B" ;
+    hb:reported [ hb:contentId "content-A" ; hb:slot "位1" ; hb:instanceKey "01" ],
+                [ hb:contentId "content-B" ; hb:slot "位3" ; hb:instanceKey "02" ] .

@@ -1,0 +1,12 @@
+PREFIX pg: <https://paymentgo.example/ontology/delivery#>
+PREFIX ex: <https://paymentgo.example/demo/>
+# Run only after SHACL. The sample contract allows one coupon per claim.
+SELECT ?decision ?requests ?issuances ?events
+WHERE {
+  ?run a pg:Run ; pg:inScope ex:PG-242 ; pg:checksClaim ?scope ; pg:hasEvidence ?receipt .
+  ?receipt a pg:CountEvidence ; pg:evidenceFor ?run ; pg:calledTool ex:pg_coupon_check ;
+           pg:ok true ; pg:requestCount ?requests ; pg:issuanceCount ?issuances ; pg:eventCount ?events .
+  BIND(IF(?issuances > 1, "MULTIPLE_ISSUANCES",
+          IF(?issuances = 1 && ?events > 1, "DUPLICATE_EVENT",
+             IF(?issuances = 1 && ?events = 1, "COUNTS_ALIGNED", "EVIDENCE_REQUIRED"))) AS ?decision)
+}

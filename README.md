@@ -1,6 +1,8 @@
 # PaymentGo
 
-**[协作工作台新版](focus/PaymentGo-协作工作台.html)** 将 4 个版本、48 条演练需求放在一张交付看板里。支持 WiseDevOps 模拟导入、需求内原型对话、本机和服务器 Bot、Agent2 API 模型看板。见[演练路径与验证](focus/README.md)。
+当前第一入口为 **[统一交付概览 · 浅色 3b1b](workbench/PaymentGo-工作区版.html)**。下载后直接打开。[负一屏实机布局与分发核验](workbench/PaymentGo-负一屏分发.html) · [桌面操作演示](workbench/PaymentGo-演示.mp4) · [平板观察](workbench/tablet/README.md) · [验收记录](workbench/项目范围与验收.md) · [Windows 交接](workbench/Windows交接提示词.md)。另有 [门户库直达](workbench/PaymentGo-门户库.html)、[操作与开发说明](workbench/README.md)、[SE 技术方案](workbench/SE技术方案.md)、[OWL 与团队知识](workbench/本体与案例库.md) 和 [Windows 独立壳](workbench/windows/README.md)。后文保留较早的原型和专项交付物。
+
+**[早期协作工作台](focus/PaymentGo-协作工作台.html)** 将 4 个版本、48 条演练需求放在一张交付看板里。支持 WiseDevOps 模拟导入、需求内原型对话、本机和服务器 Bot、Agent2 API 模型看板。见[演练路径与验证](focus/README.md)。
 
 [终端云服务工作台](delivery/PaymentGo-终端云服务.html)默认打开原有的「交付概览」。顶部可选具体**服务**和**需求**。在 PRD、SE、Story 或测试页面切换时，当前模块和模拟角色保持不变，页面内容随所选需求更新。
 

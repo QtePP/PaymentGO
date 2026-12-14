@@ -1,0 +1,76 @@
+@prefix ex: <https://paymentgo.example/demo/> .
+@prefix pg: <https://paymentgo.example/ontology/delivery#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:pg_145f9caf1cc04784b1d72cca4534c76c a pg:CountEvidence ;
+    prov:wasDerivedFrom <urn:sha256:55186c017de9093770da70e6f1b7b772ed8c68068e27dec7ba433c075b1895e7> ;
+    pg:callId "pg_145f9caf1cc04784b1d72cca4534c76c" ;
+    pg:calledTool ex:pg_coupon_check ;
+    pg:errorCode "SAMPLE_UNAVAILABLE" ;
+    pg:evidenceFor ex:req-13d85889d6b64761a753eec7c5b75177 ;
+    pg:ok false ;
+    pg:sequence 35 .
+
+ex:pg_740f65a0a8c24e43a36d1301f1855464 a pg:CountEvidence ;
+    prov:wasDerivedFrom <urn:sha256:55186c017de9093770da70e6f1b7b772ed8c68068e27dec7ba433c075b1895e7> ;
+    pg:callId "pg_740f65a0a8c24e43a36d1301f1855464" ;
+    pg:calledTool ex:pg_coupon_check ;
+    pg:eventCount 2 ;
+    pg:evidenceFor ex:req-eca9be63b01840aab9ad63a6e0553144 ;
+    pg:issuanceCount 2 ;
+    pg:ok true ;
+    pg:requestCount 2 ;
+    pg:sequence 53 .
+
+ex:pg_ed76606e7e904df4b23014d1ad0847e3 a pg:CountEvidence ;
+    prov:wasDerivedFrom <urn:sha256:55186c017de9093770da70e6f1b7b772ed8c68068e27dec7ba433c075b1895e7> ;
+    pg:callId "pg_ed76606e7e904df4b23014d1ad0847e3" ;
+    pg:calledTool ex:pg_coupon_check ;
+    pg:eventCount 2 ;
+    pg:evidenceFor ex:req-c0488ef644314d1299f9089ada2bc81b ;
+    pg:issuanceCount 1 ;
+    pg:ok true ;
+    pg:requestCount 2 ;
+    pg:sequence 17 .
+
+ex:context-req-13d85889d6b64761a753eec7c5b75177 a pg:Claim ;
+    prov:wasDerivedFrom ex:oneClaim .
+
+ex:context-req-c0488ef644314d1299f9089ada2bc81b a pg:Claim ;
+    prov:wasDerivedFrom ex:oneClaim .
+
+ex:context-req-eca9be63b01840aab9ad63a6e0553144 a pg:Claim ;
+    prov:wasDerivedFrom ex:oneClaim .
+
+ex:req-13d85889d6b64761a753eec7c5b75177 a pg:Run ;
+    pg:checksClaim ex:context-req-13d85889d6b64761a753eec7c5b75177 ;
+    pg:consults ex:eventNode,
+        ex:ledgerNode ;
+    pg:identifier "req-13d85889d6b64761a753eec7c5b75177" ;
+    pg:inScope ex:PG-242 ;
+    pg:sessionId "session-a6a7b0c05a164380aab84cf2efb4ef45" ;
+    pg:turn 2 ;
+    pg:workspace "ws-pg-242-lead-main" .
+
+ex:req-c0488ef644314d1299f9089ada2bc81b a pg:Run ;
+    pg:checksClaim ex:context-req-c0488ef644314d1299f9089ada2bc81b ;
+    pg:consults ex:eventNode,
+        ex:ledgerNode ;
+    pg:identifier "req-c0488ef644314d1299f9089ada2bc81b" ;
+    pg:inScope ex:PG-242 ;
+    pg:sessionId "session-a6a7b0c05a164380aab84cf2efb4ef45" ;
+    pg:turn 1 ;
+    pg:workspace "ws-pg-242-lead-main" .
+
+ex:req-eca9be63b01840aab9ad63a6e0553144 a pg:Run ;
+    pg:checksClaim ex:context-req-eca9be63b01840aab9ad63a6e0553144 ;
+    pg:consults ex:eventNode,
+        ex:ledgerNode ;
+    pg:identifier "req-eca9be63b01840aab9ad63a6e0553144" ;
+    pg:inScope ex:PG-242 ;
+    pg:sessionId "session-a6a7b0c05a164380aab84cf2efb4ef45" ;
+    pg:turn 3 ;
+    pg:workspace "ws-pg-242-lead-main" .
+
+<urn:sha256:55186c017de9093770da70e6f1b7b772ed8c68068e27dec7ba433c075b1895e7> a prov:Entity .

@@ -1,0 +1,59 @@
+@prefix a: <https://paymentgo.example/ontology/acceptance#> .
+@prefix pg: <https://paymentgo.example/ontology/delivery#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://paymentgo.example/ontology/acceptance> a owl:Ontology ;
+    owl:versionIRI <https://paymentgo.example/ontology/acceptance/1.0.0> ;
+    owl:versionInfo "1.0.0" ;
+    rdfs:label "负一屏通勤卡片端云验收"@zh ;
+    rdfs:comment "分别核对云龙目标、回读、实跑和端侧实报。结论仅供当前修订人工复核。"@zh .
+
+a:Review a owl:Class ; rdfs:label "一轮验收材料"@zh ; rdfs:subClassOf pg:Evidence .
+a:Case a owl:Class ; rdfs:label "用例快照"@zh ; rdfs:subClassOf pg:Evidence .
+a:Step a owl:Class ; rdfs:label "用例操作步骤"@zh .
+a:Checkpoint a owl:Class ; rdfs:label "有序断言"@zh .
+a:Execution a owl:Class ; rdfs:label "云侧执行报告"@zh ; rdfs:subClassOf pg:ToolReceipt .
+a:Device a owl:Class ; rdfs:label "端侧序列记录"@zh ; rdfs:subClassOf pg:Evidence .
+
+a:observed a owl:ObjectProperty ; rdfs:label "待核对快照"@zh ; rdfs:domain a:Review ; rdfs:range a:Case .
+a:target a owl:ObjectProperty ; rdfs:label "目标用例"@zh ; rdfs:subPropertyOf a:observed .
+a:readback a owl:ObjectProperty ; rdfs:label "平台回读"@zh ; rdfs:subPropertyOf a:observed .
+a:execution a owl:ObjectProperty ; rdfs:label "本次执行"@zh ; rdfs:domain a:Review ; rdfs:range a:Execution .
+a:executed a owl:ObjectProperty ; rdfs:label "实际执行用例"@zh ; rdfs:domain a:Execution ; rdfs:range a:Case .
+a:actualCase a owl:ObjectProperty ; rdfs:label "由执行报告追溯实跑快照"@zh ;
+    rdfs:subPropertyOf a:observed ; owl:propertyChainAxiom ( a:execution a:executed ) .
+a:device a owl:ObjectProperty ; rdfs:label "端侧回执"@zh ; rdfs:domain a:Review ; rdfs:range a:Device .
+a:step a owl:ObjectProperty ; rdfs:label "包含步骤"@zh ; rdfs:domain a:Case ; rdfs:range a:Step .
+a:checkpoint a owl:ObjectProperty ; rdfs:label "包含断言"@zh ; rdfs:domain a:Case ; rdfs:range a:Checkpoint .
+
+a:reqId a owl:DatatypeProperty ; rdfs:label "需求编号"@zh ; rdfs:range xsd:string .
+a:workspaceId a owl:DatatypeProperty ; rdfs:label "工作区"@zh ; rdfs:range xsd:string .
+a:version a owl:DatatypeProperty ; rdfs:label "版本"@zh ; rdfs:range xsd:string .
+a:revision a owl:DatatypeProperty ; rdfs:label "修订序号"@zh ; rdfs:range xsd:integer .
+a:revisionTag a owl:DatatypeProperty ; rdfs:label "修订标记"@zh ; rdfs:range xsd:string .
+a:stale a owl:DatatypeProperty ; rdfs:label "凭证失效"@zh ; rdfs:range xsd:boolean .
+a:expiresAfterSec a owl:DatatypeProperty ; rdfs:label "缓存期限秒数"@zh ; rdfs:range xsd:integer .
+a:expectedReadback a owl:DatatypeProperty ; rdfs:label "本修订回读批次"@zh ; rdfs:range xsd:string .
+a:expectedTask a owl:DatatypeProperty ; rdfs:label "本修订执行批次"@zh ; rdfs:range xsd:string .
+a:id a owl:DatatypeProperty ; rdfs:label "回读批次"@zh ; rdfs:range xsd:string .
+a:tcId a owl:DatatypeProperty ; rdfs:label "平台用例 ID"@zh ; rdfs:range xsd:string .
+a:number a owl:DatatypeProperty ; rdfs:label "用例编号"@zh ; rdfs:range xsd:string .
+a:stepCount a owl:DatatypeProperty ; rdfs:label "步骤数"@zh ; rdfs:range xsd:integer .
+a:action a owl:DatatypeProperty ; rdfs:label "业务动作"@zh ; rdfs:range xsd:string .
+a:pointCount a owl:DatatypeProperty ; rdfs:label "断言数"@zh ; rdfs:range xsd:integer .
+a:position a owl:DatatypeProperty ; rdfs:label "断言顺序"@zh ; rdfs:range xsd:integer .
+a:property a owl:DatatypeProperty ; rdfs:label "检查字段"@zh ; rdfs:range xsd:string .
+a:comparison a owl:DatatypeProperty ; rdfs:label "比较方式"@zh ; rdfs:range xsd:string .
+a:value a owl:DatatypeProperty ; rdfs:label "有类型的目标值"@zh .
+a:taskId a owl:DatatypeProperty ; rdfs:label "执行任务编号"@zh ; rdfs:range xsd:string .
+a:readbackRef a owl:DatatypeProperty ; rdfs:label "执行所引用的回读批次"@zh ; rdfs:range xsd:string .
+a:result a owl:DatatypeProperty ; rdfs:label "目标结果码"@zh .
+a:failureCause a owl:DatatypeProperty ; rdfs:label "规范化失败原因"@zh ; rdfs:range xsd:string .
+a:logCount a owl:DatatypeProperty ; rdfs:label "非空日志数"@zh ; rdfs:range xsd:integer .
+a:baseline a owl:DatatypeProperty ; rdfs:label "已评审打点序列"@zh ; rdfs:range xsd:string .
+a:expected a owl:DatatypeProperty ; rdfs:label "操作前预测序列"@zh ; rdfs:range xsd:string .
+a:actual a owl:DatatypeProperty ; rdfs:label "实报序列"@zh ; rdfs:range xsd:string .
+a:deviceRevision a owl:DatatypeProperty ; rdfs:label "文件引用所属修订"@zh ; rdfs:range xsd:integer .
+a:cloudReqId a owl:DatatypeProperty ; rdfs:label "云侧报告需求编号"@zh ; rdfs:range xsd:string .

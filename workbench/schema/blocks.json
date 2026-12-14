@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:paymentgo:blocks:1",
+  "catalogId": "urn:paymentgo:blocks:1",
+  "protocolVersion": "1.0",
+  "title": "PaymentGo dynamic blocks",
+  "description": "Read-only layout for authored delivery panels. Local interactions use the workbench catalog.",
+  "components": {
+    "Blocks": {
+      "type": "object",
+      "properties": {
+        "component": { "const": "Blocks" },
+        "blocks": { "oneOf": [{ "$ref": "#/$defs/BlockList" }, { "$ref": "#/$defs/Binding" }] }
+      },
+      "required": ["component", "blocks"]
+    },
+    "Block": {
+      "type": "object",
+      "properties": {
+        "component": { "const": "Block" },
+        "block": { "oneOf": [{ "$ref": "#/$defs/BlockValue" }, { "$ref": "#/$defs/Binding" }] }
+      },
+      "required": ["component", "block"]
+    },
+    "Column": {
+      "type": "object",
+      "properties": { "component": { "const": "Column" }, "children": { "$ref": "#/$defs/Children" } },
+      "required": ["component", "children"]
+    },
+    "Row": {
+      "type": "object",
+      "properties": { "component": { "const": "Row" }, "children": { "$ref": "#/$defs/Children" } },
+      "required": ["component", "children"]
+    },
+    "Text": {
+      "type": "object",
+      "properties": { "component": { "const": "Text" }, "text": { "$ref": "#/$defs/Text" } },
+      "required": ["component", "text"]
+    },
+    "Heading": {
+      "type": "object",
+      "properties": { "component": { "const": "Heading" }, "text": { "$ref": "#/$defs/Text" } },
+      "required": ["component", "text"]
+    },
+    "Meter": {
+      "type": "object",
+      "properties": {
+        "component": { "const": "Meter" },
+        "label": { "$ref": "#/$defs/Text" },
+        "value": { "oneOf": [{ "$ref": "#/$defs/Percent" }, { "$ref": "#/$defs/Binding" }] }
+      },
+      "required": ["component", "value"]
+    }
+  },
+  "$defs": {
+    "anyComponent": {
+      "oneOf": [
+        { "$ref": "#/components/Blocks" },
+        { "$ref": "#/components/Block" },
+        { "$ref": "#/components/Column" },
+        { "$ref": "#/components/Row" },
+        { "$ref": "#/components/Text" },
+        { "$ref": "#/components/Heading" },
+        { "$ref": "#/components/Meter" }
+      ]
+    },
+    "anyFunction": { "not": {} },
+    "Binding": {
+      "$ref": "https://a2ui.org/specification/v1_0/common_types.json#/$defs/DataBinding",
+      "properties": { "@path": { "pattern": "^/(?:[^~]|~[01])*$" } }
+    },
+    "Children": {
+      "type": "array",
+      "items": { "$ref": "https://a2ui.org/specification/v1_0/common_types.json#/$defs/ComponentId" },
+      "minItems": 1,
+      "maxItems": 16
+    },
+    "Text": { "oneOf": [{ "type": "string" }, { "$ref": "#/$defs/Binding" }] },
+    "Percent": { "type": "number", "minimum": 0, "maximum": 100 },
+    "Item": {
+      "type": "object",
+      "properties": {
+        "label": { "type": "string", "maxLength": 600 },
+        "value": { "type": ["string", "number", "boolean"], "maxLength": 600 },
+        "sub": { "type": "string", "maxLength": 600 },
+        "detail": { "type": "string", "maxLength": 600 }
+      },
+      "required": ["label"],
+      "additionalProperties": false
+    },
+    "BlockList": { "type": "array", "items": { "$ref": "#/$defs/BlockValue" }, "minItems": 1, "maxItems": 16 },
+    "BlockValue": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "title": { "type": "string", "maxLength": 128 },
+        "tone": { "enum": ["plain", "blue", "green", "amber", "red", "purple", "teal", "slate"] }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "type": { "enum": ["heading", "note", "code"] },
+            "text": { "type": "string", "maxLength": 1600 },
+            "body": { "type": "string", "maxLength": 1600 }
+          }
+        },
+        {
+          "properties": {
+            "type": { "enum": ["metrics", "steps", "pairs", "people", "versions", "tool", "choice"] },
+            "items": { "type": "array", "items": { "$ref": "#/$defs/Item" }, "maxItems": 24 },
+            "body": { "type": "string", "maxLength": 600 },
+            "target": { "type": "string", "maxLength": 50 },
+            "selected": { "type": "integer", "minimum": 0, "maximum": 23 }
+          },
+          "required": ["items"]
+        },
+        {
+          "properties": {
+            "type": { "enum": ["checklist", "bullets", "chips"] },
+            "items": { "type": "array", "items": { "type": "string", "maxLength": 600 }, "maxItems": 24 },
+            "checked": {
+              "type": "array",
+              "items": { "type": "integer", "minimum": 0, "maximum": 23 },
+              "maxItems": 24
+            }
+          },
+          "required": ["items"]
+        },
+        {
+          "properties": {
+            "type": { "enum": ["table"] },
+            "columns": {
+              "type": "array",
+              "items": { "type": "string", "maxLength": 600 },
+              "minItems": 1,
+              "maxItems": 10
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": { "type": "string", "maxLength": 600 },
+                "minItems": 1,
+                "maxItems": 10
+              },
+              "maxItems": 24
+            }
+          },
+          "required": ["columns", "rows"]
+        },
+        {
+          "properties": {
+            "type": { "enum": ["chart"] },
+            "points": {
+              "type": "array",
+              "items": { "type": "number", "minimum": -100000000000000, "maximum": 100000000000000 },
+              "minItems": 2,
+              "maxItems": 60
+            },
+            "labels": { "type": "array", "items": { "type": "string", "maxLength": 600 }, "maxItems": 60 }
+          },
+          "required": ["points"]
+        },
+        {
+          "properties": {
+            "type": { "enum": ["hero"] },
+            "badge": { "type": "string", "maxLength": 60 },
+            "value": { "type": "string", "maxLength": 50 },
+            "caption": { "type": "string", "maxLength": 60 },
+            "tags": { "type": "array", "items": { "type": "string", "maxLength": 600 }, "maxItems": 7 },
+            "body": { "type": "string", "maxLength": 600 }
+          }
+        },
+        {
+          "properties": { "type": { "enum": ["progress"] }, "value": { "$ref": "#/$defs/Percent" } },
+          "required": ["value"]
+        },
+        {
+          "properties": {
+            "type": { "enum": ["split"] },
+            "cols": {
+              "type": "array",
+              "items": { "type": "array", "items": { "$ref": "#/$defs/BlockValue" }, "maxItems": 12 },
+              "minItems": 1,
+              "maxItems": 3
+            }
+          },
+          "required": ["cols"]
+        }
+      ],
+      "unevaluatedProperties": false
+    }
+  }
+}

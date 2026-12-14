@@ -1,0 +1,52 @@
+@prefix hb: <https://paymentgo.example/ontology/hiboard#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://paymentgo.example/ontology/hiboard> a owl:Ontology ;
+    owl:versionIRI <https://paymentgo.example/ontology/hiboard/1.0.0> ;
+    owl:versionInfo "1.0.0" ;
+    rdfs:label "负一屏分发核验演练"@zh ;
+    rdfs:comment "所有口径与证据均为合成演练，企业规则待确认。"@zh .
+
+hb:Requirement a owl:Class ; rdfs:label "分发需求"@zh ; rdfs:comment "绑定一个负一屏业务场景及其版本。"@zh .
+hb:Run a owl:Class ; rdfs:label "核验轮次"@zh ; rdfs:comment "同一需求下不同轮次的证据分开检查。"@zh .
+hb:GameRun a owl:Class ; rdfs:subClassOf hb:Run ; rdfs:label "游戏推荐核验"@zh ; rdfs:comment "分别检查可见、点击和目标游戏落地。"@zh .
+hb:ServiceRun a owl:Class ; rdfs:subClassOf hb:Run ; rdfs:label "元服务核验"@zh ; rdfs:comment "区分打开元服务与显示兜底入口。"@zh .
+hb:ContentRun a owl:Class ; rdfs:subClassOf hb:Run ; rdfs:label "内容分发核验"@zh ; rdfs:comment "按展示实例逐条对齐，再单独汇总内容种类。"@zh .
+hb:Evidence a owl:Class ; rdfs:label "本轮证据"@zh ; rdfs:comment "来自当前样例的一项观察记录。"@zh .
+hb:Visibility a owl:Class ; rdfs:subClassOf hb:Evidence ; rdfs:label "卡片可见"@zh ; rdfs:comment "记录目标游戏卡片在屏幕上可见。"@zh .
+hb:Click a owl:Class ; rdfs:subClassOf hb:Evidence ; rdfs:label "入口点击"@zh ; rdfs:comment "记录已触发的点击。打开结果须另行取得。"@zh .
+hb:GameLanding a owl:Class ; rdfs:subClassOf hb:Evidence ; rdfs:label "游戏落地"@zh ; rdfs:comment "回传最终落地的游戏编号。"@zh .
+hb:ServiceOpen a owl:Class ; rdfs:subClassOf hb:Evidence ; rdfs:label "元服务打开回执"@zh ; rdfs:comment "记录目标元服务编号及打开结果。"@zh .
+hb:Fallback a owl:Class ; rdfs:subClassOf hb:Evidence ; rdfs:label "兜底页"@zh ; rdfs:comment "只能证明兜底页和操作入口出现。"@zh .
+hb:Display a owl:Class ; rdfs:label "计划展示实例"@zh ; rdfs:comment "测试预先指定的内容、卡位和展示实例键。"@zh .
+hb:Exposure a owl:Class ; rdfs:subClassOf hb:Evidence ; rdfs:label "曝光实报"@zh ; rdfs:comment "保留原始记录。按卡位与实例键核对内容标识。"@zh .
+
+hb:checks a owl:ObjectProperty ; rdfs:domain hb:Run ; rdfs:range hb:Requirement ; rdfs:label "核对需求"@zh .
+hb:hasEvidence a owl:ObjectProperty ; rdfs:domain hb:Run ; rdfs:range hb:Evidence ; rdfs:label "取得证据"@zh .
+hb:visible a owl:ObjectProperty ; rdfs:domain hb:GameRun ; rdfs:range hb:Visibility ; rdfs:label "卡片可见回执"@zh ; rdfs:subPropertyOf hb:hasEvidence .
+hb:clicked a owl:ObjectProperty ; rdfs:domain hb:GameRun ; rdfs:range hb:Click ; rdfs:label "点击回执"@zh ; rdfs:subPropertyOf hb:hasEvidence .
+hb:landed a owl:ObjectProperty ; rdfs:domain hb:GameRun ; rdfs:range hb:GameLanding ; rdfs:label "实际进入"@zh ; rdfs:subPropertyOf hb:hasEvidence .
+hb:attempted a owl:ObjectProperty ; rdfs:domain hb:ServiceRun ; rdfs:range hb:ServiceOpen ; rdfs:label "尝试打开"@zh ; rdfs:subPropertyOf hb:hasEvidence .
+hb:fallback a owl:ObjectProperty ; rdfs:domain hb:ServiceRun ; rdfs:range hb:Fallback ; rdfs:label "显示兜底页"@zh ; rdfs:subPropertyOf hb:hasEvidence .
+hb:planned a owl:ObjectProperty ; rdfs:domain hb:ContentRun ; rdfs:range hb:Display ; rdfs:label "预期展示"@zh .
+hb:reported a owl:ObjectProperty ; rdfs:domain hb:ContentRun ; rdfs:range hb:Exposure ; rdfs:label "收到曝光"@zh ; rdfs:subPropertyOf hb:hasEvidence .
+
+hb:gameId a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "目标游戏编号"@zh .
+hb:landingGameId a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "落地游戏编号"@zh .
+hb:serviceId a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "元服务编号"@zh .
+hb:opened a owl:DatatypeProperty ; rdfs:range xsd:boolean ; rdfs:label "打开结果"@zh .
+hb:fallbackAction a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "兜底动作"@zh .
+hb:contentId a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "内容编号"@zh .
+hb:slot a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "卡位"@zh .
+hb:instanceKey a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "展示实例键"@zh .
+hb:sourceComplete a owl:DatatypeProperty ; rdfs:range xsd:boolean ; rdfs:label "来源完整"@zh .
+hb:accepted a owl:DatatypeProperty ; rdfs:range xsd:boolean ; rdfs:label "验收签名"@zh .
+
+hb:deliveryId a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "推荐分发批次"@zh .
+hb:attemptId a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "元服务尝试号"@zh .
+hb:detailContentId a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "详情内容标识"@zh .
+hb:targetContentId a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "点击内容标识"@zh .
+hb:caseId a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "引用案例版本"@zh .
+hb:history a owl:DatatypeProperty ; rdfs:range xsd:string ; rdfs:label "历史成功记录"@zh .

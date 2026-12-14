@@ -1,0 +1,317 @@
+.ops-root {
+  container: operations / inline-size;
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+}
+.ops-root .ops-tabs {
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.ops-root .ops-option,
+.ops-root .ops-req,
+.ops-root .ops-run-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--sub);
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+}
+.ops-root .ops-option {
+  white-space: nowrap;
+  padding: 9px 7px;
+  font-size: 13px;
+}
+.ops-tabs .ops-option {
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  padding-bottom: 13px;
+}
+.ops-tabs .ops-option.is-current {
+  color: var(--blue);
+  border-color: currentColor;
+  font-weight: 600;
+}
+.ops-root .ops-seg {
+  padding: 3px;
+  border-radius: 8px;
+  background: #eef2f7;
+  gap: 2px;
+}
+.ops-seg .ops-option {
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+.ops-seg .ops-option.is-current {
+  font-weight: 600;
+  color: var(--ink);
+  background: #fff;
+  box-shadow: 0 1px 3px #162d5314;
+}
+.ops-figures {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.ops-figure,
+.ops-table {
+  border-radius: 12px;
+  background: white;
+  border: 1px solid var(--line);
+  min-width: 0;
+}
+.ops-figure {
+  padding: 16px 18px;
+}
+.ops-value {
+  letter-spacing: -0.025em;
+  font-weight: 600;
+  font-size: clamp(21px, 2.4cqi, 27px);
+  line-height: 1.3;
+}
+.ops-caption,
+.ops-line,
+.ops-model {
+  padding: 13px 18px;
+}
+.ops-caption {
+  min-height: 50px;
+}
+.ops-task,
+.ops-model {
+  border-top: 1px solid var(--line);
+}
+.ops-line,
+.ops-expanded,
+.ops-model {
+  display: grid;
+  align-items: center;
+  gap: 12px;
+}
+.ops-line {
+  grid-template-columns: minmax(0, 1fr) 85px 112px 70px 92px;
+}
+.ops-root .ops-run-title {
+  min-width: 0;
+  padding: 0;
+  color: var(--ink);
+  font-size: 14px;
+  gap: 10px;
+}
+.ops-run-title .strong {
+  line-height: 1.5;
+}
+.ops-root .ops-req {
+  font-size: 12px;
+  color: var(--blue);
+  font-weight: 600;
+  padding: 5px 0;
+}
+.ops-root .ops-req:hover {
+  text-decoration: underline;
+}
+.ops-root .ops-option:hover,
+.ops-root .ops-run-title:hover,
+.ops-root .is-open .ops-run-title {
+  color: var(--blue);
+}
+.ops-control {
+  justify-self: end;
+}
+.ops-task.is-open {
+  background: #f8faff;
+}
+.ops-expanded {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+  align-items: start;
+  gap: 28px;
+  padding: 8px 22px 20px 43px;
+  font-size: 13px;
+}
+.ops-target {
+  padding-left: 24px;
+  border-left: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.ops-history {
+  max-height: 220px;
+  overflow: auto;
+  padding: 4px 0;
+}
+.ops-root .ops-history {
+  gap: 6px;
+}
+.ops-expanded .ops-progress {
+  width: 100%;
+  max-width: 100%;
+}
+.ops-model {
+  grid-template-columns: minmax(0, 2.2fr) 74px repeat(4, minmax(0, 1fr)) 100px;
+}
+.ops-model-head {
+  padding-block: 9px;
+  background: #f8fafc;
+}
+.ops-model-head > :last-child {
+  justify-self: end;
+}
+.ops-model.is-default {
+  background: #f6f9ff;
+}
+.ops-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ops-mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  color: var(--sub);
+  background: #f0f3f8;
+  border-radius: 8px;
+}
+.is-default .ops-mark {
+  background: #e8efff;
+  color: var(--blue);
+}
+.ops-set {
+  justify-self: end;
+}
+.ops-root .ops-set .btn:not(:disabled) {
+  color: var(--blue);
+}
+.ops-metric {
+  font-size: 13px;
+}
+.ops-metric .ops-label {
+  display: none;
+}
+.ops-hint {
+  line-height: 1.65;
+}
+.ops-hint svg {
+  flex: none;
+  margin-top: 2px;
+}
+@container operations (width < 890px) {
+  .ops-mark {
+    display: none;
+  }
+  .ops-model {
+    grid-template-columns: minmax(0, 2fr) 64px repeat(4, minmax(0, 1fr)) 82px;
+    gap: 8px;
+  }
+  .ops-figure {
+    padding: 12px 14px;
+  }
+  .ops-line {
+    grid-template-columns: minmax(0, 1fr) 66px 85px 48px 90px;
+  }
+  .ops-expanded {
+    gap: 16px;
+    padding-left: 22px;
+  }
+  .ops-target {
+    padding-left: 16px;
+  }
+}
+@container operations (width < 730px) {
+  .ops-figures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .ops-line {
+    grid-template-columns: 1fr 1fr auto auto;
+    gap: 8px;
+    padding: 14px;
+  }
+  .ops-run-title {
+    grid-column: 1/-1;
+  }
+  .ops-elapsed {
+    justify-self: end;
+  }
+  .ops-expanded {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 10px 14px 18px;
+  }
+  .ops-target {
+    padding: 14px 0 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+  .ops-model-head {
+    display: none;
+  }
+  .ops-model {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 14px;
+    gap: 10px;
+  }
+  .ops-name {
+    grid-area: 1 / 1 / 2 / 3;
+  }
+  .ops-state {
+    grid-area: 1 / 3 / 2 / 4;
+    justify-self: center;
+  }
+  .ops-set {
+    grid-area: 1 / 4 / 2 / 5;
+  }
+  .ops-root .ops-metric {
+    flex-direction: column;
+    align-items: start;
+    gap: 2px;
+  }
+  .ops-metric .ops-label {
+    display: block;
+  }
+}
+@container operations (width < 425px) {
+  .ops-line {
+    grid-template-columns: auto 1fr auto;
+  }
+  .ops-elapsed {
+    display: none;
+  }
+  .ops-figure {
+    padding: 10px;
+  }
+  .ops-root .ops-tabs {
+    gap: 9px;
+  }
+  .ops-root .ops-option {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  .ops-model {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .ops-name {
+    grid-area: 1 / 1 / 2 / 3;
+  }
+  .ops-state {
+    grid-area: 2 / 1 / 3 / 2;
+    justify-self: start;
+  }
+  .ops-set {
+    grid-area: 2 / 2 / 3 / 3;
+  }
+}
+.ops-trend {
+  flex: none;
+  width: 68px;
+  height: 24px;
+  color: var(--blue);
+}
+@container operations (width < 990px) {
+  .ops-trend {
+    display: none;
+  }
+}

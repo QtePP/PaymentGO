@@ -1,0 +1,60 @@
+@prefix a: <https://paymentgo.example/ontology/acceptance#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+a:ScopeShape a sh:NodeShape ;
+    sh:targetClass a:Review ;
+    sh:property [ sh:path a:reqId ; sh:hasValue "PG-248" ; sh:message "验收范围仅限 PG-248。"@zh ] ;
+    sh:property [ sh:path a:workspaceId ; sh:hasValue "ws-pg-248" ; sh:message "工作区不符。"@zh ] ;
+    sh:property [ sh:path a:version ; sh:hasValue "v2.2" ; sh:message "需求版本不符。"@zh ] ;
+    sh:property [ sh:path a:revision ; sh:datatype xsd:integer ; sh:minCount 1 ; sh:minInclusive 1 ; sh:message "修订号无效。"@zh ] ;
+    sh:property [ sh:path a:expiresAfterSec ; sh:datatype xsd:integer ; sh:minCount 1 ; sh:minInclusive 1 ; sh:message "请在 PRD 明确缓存期限。"@zh ] ;
+    sh:property [ sh:path a:stale ; sh:hasValue false ; sh:message "请按最新修订复测，旧凭证无效。"@zh ] ;
+    sh:or ( [ sh:path a:revision ; sh:minExclusive 1 ] [ sh:path a:expiresAfterSec ; sh:hasValue 600 ] ) ;
+    sh:message "R1 的缓存期限固定为 600 秒。"@zh .
+
+a:EvidenceShape a sh:NodeShape ;
+    sh:targetClass a:Review ;
+    sh:property [ sh:path a:cloudReqId ; sh:hasValue "PG-248" ; sh:message "请补充当前需求的云侧材料。"@zh ] ;
+    sh:property [ sh:path a:target ; sh:minCount 1 ; sh:message "缺少目标定义。"@zh ] ;
+    sh:property [ sh:path a:readback ; sh:minCount 1 ; sh:message "缺少平台回读。"@zh ] ;
+    sh:property [ sh:path ( a:readback a:id ) ; sh:equals a:expectedReadback ; sh:message "回读批次与修订不符。"@zh ] ;
+    sh:property [ sh:path ( a:execution a:readbackRef ) ; sh:equals a:expectedReadback ; sh:message "执行未关联本次回读。"@zh ] ;
+    sh:property [ sh:path ( a:execution a:taskId ) ; sh:equals a:expectedTask ; sh:message "未找到当前修订的 taskId。"@zh ] ;
+    sh:property [ sh:path a:actualCase ; sh:minCount 1 ; sh:maxCount 1 ; sh:message "执行报告应含唯一的实跑用例。"@zh ] ;
+    sh:property [ sh:path ( a:observed a:step a:revision ) ; sh:equals a:revision ; sh:message "步骤属于其他修订。"@zh ] ;
+    sh:property [ sh:path ( a:observed a:revisionTag ) ; sh:equals a:revisionTag ; sh:message "断言属于其他修订。"@zh ] ;
+    sh:property [ sh:path a:device ; sh:minCount 1 ; sh:message "缺少端侧报告。"@zh ] ;
+    sh:or ( [ sh:path ( a:device a:deviceRevision ) ; sh:maxCount 0 ]
+            [ sh:path ( a:device a:deviceRevision ) ; sh:equals a:revision ] ) ;
+    sh:message "端侧文件引用与当前修订不符。"@zh .
+
+a:CaseShape a sh:NodeShape ;
+    sh:targetClass a:Case ;
+    sh:property [ sh:path a:tcId ; sh:minCount 1 ; sh:minLength 1 ; sh:message "缺少 tcId，无法确认目标用例。"@zh ] ;
+    sh:property [ sh:path a:number ; sh:minCount 1 ; sh:minLength 1 ; sh:message "缺少 number。"@zh ] ;
+    sh:property [ sh:path a:step ; sh:minCount 1 ; sh:message "未读取 aw_instance。"@zh ] ;
+    sh:property [ sh:path a:checkpoint ; sh:minCount 1 ; sh:message "未读取 check_point_list。"@zh ] .
+
+a:StepShape a sh:NodeShape ;
+    sh:targetClass a:Step ;
+    sh:property [ sh:path a:action ; sh:minCount 1 ; sh:minLength 1 ; sh:message "缺少步骤动作。"@zh ] ;
+    sh:property [ sh:path a:reqId ; sh:minCount 1 ; sh:minLength 1 ; sh:message "缺少步骤所属需求编号。"@zh ] .
+
+a:CheckpointShape a sh:NodeShape ;
+    sh:targetClass a:Checkpoint ;
+    sh:property [ sh:path a:property ; sh:minCount 1 ; sh:minLength 1 ; sh:message "缺少断言字段。"@zh ] ;
+    sh:property [ sh:path a:comparison ; sh:minCount 1 ; sh:minLength 1 ; sh:message "缺少断言比较方式。"@zh ] ;
+    sh:property [ sh:path a:value ; sh:minCount 1 ; sh:message "缺少断言值。"@zh ] .
+
+a:ExecutionShape a sh:NodeShape ;
+    sh:targetClass a:Execution ;
+    sh:property [ sh:path a:result ; sh:minCount 1 ; sh:message "缺少执行结果。"@zh ] ;
+    sh:property [ sh:path a:failureCause ; sh:minCount 1 ; sh:message "缺少 failureCause 字段。"@zh ] ;
+    sh:property [ sh:path a:logCount ; sh:minCount 1 ; sh:message "缺少执行日志字段。"@zh ] .
+
+a:DeviceShape a sh:NodeShape ;
+    sh:targetClass a:Device ;
+    sh:property [ sh:path a:reqId ; sh:hasValue "PG-248" ; sh:message "端侧证据属于其他需求。"@zh ] ;
+    sh:property [ sh:path a:expected ; sh:minCount 1 ; sh:message "缺少事前预测。"@zh ] ;
+    sh:property [ sh:path a:actual ; sh:minCount 1 ; sh:message "缺少独立实报。"@zh ] .

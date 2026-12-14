@@ -1,0 +1,79 @@
+@prefix pg:   <https://paymentgo.example/ontology/delivery#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+<https://paymentgo.example/ontology/delivery>
+    a owl:Ontology ;
+    owl:versionIRI <https://paymentgo.example/ontology/delivery/1.0.0> ;
+    owl:versionInfo "1.0.0" ;
+    rdfs:label "PaymentGo 交付与领券核验"@zh ;
+    rdfs:comment "用领取、请求、发券流水和成功事件区分实际权益与上报次数，按运行和案例版本追溯核验方法。"@zh .
+
+pg:Requirement a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:label "需求"@zh ; rdfs:comment "带稳定编号和当前版本的验收范围。"@zh .
+pg:Claim a owl:Class ; rdfs:label "领取"@zh ;
+    rdfs:comment "单次业务领取。相同领取编号下可以出现多次请求。"@zh .
+pg:Request a owl:Class ; rdfs:label "请求"@zh ;
+    rdfs:comment "端侧发起的一次请求，包含初次调用或重试。"@zh .
+pg:Issuance a owl:Class ; rdfs:label "发券流水"@zh ;
+    rdfs:comment "一次实际权益发放，应按业务系统的流水标识去重。"@zh .
+pg:SuccessEvent a owl:Class ; rdfs:label "成功事件"@zh ;
+    rdfs:comment "采集窗口内的一条原始成功上报。汇总表另有去重口径。"@zh .
+pg:Run a owl:Class ; rdfs:subClassOf prov:Activity ;
+    rdfs:label "本轮核验"@zh ; rdfs:comment "由一个工作区、会话与请求共同定位的核验活动。"@zh .
+pg:Evidence a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:label "证据"@zh ; rdfs:comment "可追踪到活动和数据来源的核验材料。"@zh .
+pg:ToolReceipt a owl:Class ; rdfs:subClassOf pg:Evidence ;
+    rdfs:label "工具回执"@zh ; rdfs:comment "工具返回记录，包括失败时的错误码。"@zh .
+pg:CountEvidence a owl:Class ; rdfs:subClassOf pg:ToolReceipt ;
+    rdfs:label "计数凭证"@zh ; rdfs:comment "只记录工具实际返回的计数。未提供的事实保持未知。"@zh .
+pg:Case a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:label "案例"@zh ; rdfs:comment "跨版本保持稳定的团队经验编号。"@zh .
+pg:CaseVersion a owl:Class ; rdfs:subClassOf prov:Entity ;
+    rdfs:label "已复核案例版本"@zh ; rdfs:comment "按编号和版本固定适用条件、检查步骤及例外。"@zh .
+pg:HistoricalRun a owl:Class ; rdfs:subClassOf prov:Activity ; owl:disjointWith pg:Run ;
+    rdfs:label "历史成功执行"@zh ; rdfs:comment "提供过可复用方法的执行记录。不能替当前任务签收。"@zh .
+pg:ExpertNode a owl:Class ; rdfs:subClassOf prov:Activity ;
+    rdfs:label "专家节点"@zh ; rdfs:comment "可拆分、可复核的子问题，引用已评审方法或新的本地草稿。"@zh .
+pg:MethodStep a owl:Class ; rdfs:label "核验步骤"@zh ;
+    rdfs:comment "描述应查哪类证据和如何判断的可执行检查项。"@zh .
+pg:Tool a owl:Class ; rdfs:label "工具"@zh ;
+    rdfs:comment "经登记的只读能力名称，权限由实际宿主独立检查。"@zh .
+
+pg:hasRequest a owl:ObjectProperty ; rdfs:label "发起请求"@zh ; rdfs:domain pg:Claim ; rdfs:range pg:Request .
+pg:hasIssuance a owl:ObjectProperty ; rdfs:label "对应流水"@zh ; rdfs:domain pg:Claim ; rdfs:range pg:Issuance .
+pg:hasSuccessEvent a owl:ObjectProperty ; rdfs:label "关联成功事件"@zh ; rdfs:domain pg:Claim ; rdfs:range pg:SuccessEvent .
+pg:checksClaim a owl:ObjectProperty ; rdfs:label "核对领取"@zh ; rdfs:domain pg:Run ; rdfs:range pg:Claim .
+pg:inScope a owl:ObjectProperty ; rdfs:label "核对需求"@zh ; rdfs:domain pg:Run ; rdfs:range pg:Requirement .
+pg:evidenceFor a owl:ObjectProperty ; rdfs:label "来自本轮"@zh ; rdfs:domain pg:ToolReceipt ; rdfs:range pg:Run ;
+    rdfs:subPropertyOf prov:wasGeneratedBy ; owl:inverseOf pg:hasEvidence .
+pg:hasEvidence a owl:ObjectProperty ; rdfs:label "取得回执"@zh ; rdfs:domain pg:Run ; rdfs:range pg:ToolReceipt .
+pg:versionOf a owl:ObjectProperty ; rdfs:label "所属案例"@zh ; rdfs:domain pg:CaseVersion ; rdfs:range pg:Case .
+pg:basedOn a owl:ObjectProperty ; rdfs:label "历史成功记录"@zh ; rdfs:domain pg:CaseVersion ; rdfs:range pg:HistoricalRun .
+pg:hasStep a owl:ObjectProperty ; rdfs:label "列出步骤"@zh ; rdfs:domain pg:CaseVersion ; rdfs:range pg:MethodStep .
+pg:usesTool a owl:ObjectProperty ; rdfs:label "指定工具"@zh ; rdfs:domain pg:MethodStep ; rdfs:range pg:Tool .
+pg:parentNode a owl:ObjectProperty ; rdfs:label "向上回传"@zh ; rdfs:domain pg:ExpertNode ; rdfs:range pg:ExpertNode .
+pg:reusesCase a owl:ObjectProperty ; rdfs:label "引用方法"@zh ; rdfs:domain pg:ExpertNode ; rdfs:range pg:CaseVersion .
+pg:suggestsTool a owl:ObjectProperty ; rdfs:label "建议核验工具"@zh ; rdfs:domain pg:ExpertNode ; rdfs:range pg:Tool ;
+    owl:propertyChainAxiom ( pg:reusesCase pg:hasStep pg:usesTool ) .
+pg:calledTool a owl:ObjectProperty ; rdfs:label "实际调用"@zh ; rdfs:domain pg:ToolReceipt ; rdfs:range pg:Tool .
+pg:consults a owl:ObjectProperty ; rdfs:label "演练引用"@zh ; rdfs:domain pg:Run ; rdfs:range pg:ExpertNode .
+
+pg:identifier a owl:DatatypeProperty ; rdfs:label "稳定编号"@zh ; rdfs:range xsd:string .
+pg:revision a owl:DatatypeProperty ; rdfs:label "版本号"@zh ; rdfs:range xsd:string .
+pg:condition a owl:DatatypeProperty ; rdfs:label "适用条件"@zh ; rdfs:range xsd:string .
+pg:exception a owl:DatatypeProperty ; rdfs:label "例外"@zh ; rdfs:range xsd:string .
+pg:position a owl:DatatypeProperty ; rdfs:label "检查顺序"@zh ; rdfs:range xsd:integer .
+pg:workspace a owl:DatatypeProperty ; rdfs:label "工作区"@zh ; rdfs:range xsd:string .
+pg:sessionId a owl:DatatypeProperty ; rdfs:label "会话标识"@zh ; rdfs:range xsd:string .
+pg:turn a owl:DatatypeProperty ; rdfs:label "对话轮次"@zh ; rdfs:range xsd:integer .
+pg:callId a owl:DatatypeProperty ; rdfs:label "工具调用编号"@zh ; rdfs:range xsd:string .
+pg:sequence a owl:DatatypeProperty ; rdfs:label "回执序号"@zh ; rdfs:range xsd:integer .
+pg:ok a owl:DatatypeProperty ; rdfs:label "工具调用成功"@zh ; rdfs:range xsd:boolean .
+pg:errorCode a owl:DatatypeProperty ; rdfs:label "失败码"@zh ; rdfs:range xsd:string .
+pg:requestCount a owl:DatatypeProperty ; rdfs:label "请求数"@zh ; rdfs:range xsd:integer .
+pg:issuanceCount a owl:DatatypeProperty ; rdfs:label "实际发券数"@zh ; rdfs:range xsd:integer .
+pg:eventCount a owl:DatatypeProperty ; rdfs:label "原始成功事件数"@zh ; rdfs:range xsd:integer .
+pg:accepted a owl:DatatypeProperty ; rdfs:label "验收确认"@zh ; rdfs:range xsd:boolean .

@@ -1,0 +1,30 @@
+{
+  "name": "paymentgo-workbench",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs && node --test tests/*.test.mjs team/*.test.mjs",
+    "test:ui": "node tests/browser.cjs && node tests/cross-ui.cjs && node tests/delivery-ui.cjs && node tests/multiscope-ui.cjs && node tests/multiscope-ui.cjs --windows && node tests/bot-ui.cjs && node tests/generative-ui.cjs && node tests/bindings-ui.cjs && node tests/knowledge-ui.cjs && node tests/hiboard-ui.cjs",
+    "test:sdk": "node --test host/sdk.test.mjs tests/sdk-tools.test.mjs tests/hiboard-sdk.test.mjs && node tests/sdk-ui.cjs",
+    "test:latency": "node tests/latency.cjs",
+    "record": "node tests/walkthrough.cjs",
+    "preview": "node server.mjs",
+    "team": "node team/demo.mjs",
+    "revise": "node team/revise-demo.mjs"
+  },
+  "devDependencies": {
+    "ajv": "8.18.0",
+    "esbuild": "0.25.12",
+    "lucide": "0.468.0",
+    "playwright": "1.58.2",
+    "prettier": "3.7.4"
+  },
+  "dependencies": {
+    "fflate": "0.8.2"
+  }
+}

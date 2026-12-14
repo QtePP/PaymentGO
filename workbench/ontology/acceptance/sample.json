@@ -1,0 +1,95 @@
+{
+  "schema": "urn:paymentgo:acceptance:1",
+  "reqId": "PG-248",
+  "workspaceId": "ws-pg-248",
+  "version": "v2.2",
+  "revision": 1,
+  "expiresAfterSec": 600,
+  "stale": false,
+  "cloud": {
+    "reqId": "PG-248",
+    "target": {
+      "tcId": "YL-PG-248-01",
+      "number": "PG-248_API_001",
+      "aw_instance": [
+        {
+          "action": "获取通勤卡片",
+          "reqId": "PG-248"
+        }
+      ],
+      "check_point_list": [
+        {
+          "property": "expiresAfterSec",
+          "comparison": "eq",
+          "value": 600
+        }
+      ]
+    },
+    "readback": {
+      "tcId": "YL-PG-248-01",
+      "number": "PG-248_API_001",
+      "aw_instance": [
+        {
+          "action": "获取通勤卡片",
+          "reqId": "PG-248"
+        }
+      ],
+      "check_point_list": [
+        {
+          "property": "expiresAfterSec",
+          "comparison": "eq",
+          "value": 600
+        }
+      ],
+      "id": "READ-PG-248-01"
+    },
+    "execution": {
+      "taskId": "TASK-PG-248-01",
+      "readbackRef": "READ-PG-248-01",
+      "caseResults": [
+        {
+          "tcId": "YL-PG-248-01",
+          "number": "PG-248_API_001",
+          "executed": {
+            "aw_instance": [
+              {
+                "action": "获取通勤卡片",
+                "reqId": "PG-248"
+              }
+            ],
+            "check_point_list": [
+              {
+                "property": "expiresAfterSec",
+                "comparison": "eq",
+                "value": 600
+              }
+            ]
+          },
+          "result": 0,
+          "failureCause": "",
+          "logs": [
+            "TASK-PG-248-01 · PG-248_API_001 · 断言命中"
+          ]
+        }
+      ]
+    }
+  },
+  "device": {
+    "reqId": "PG-248",
+    "expected": [
+      "通勤卡片曝光",
+      "弱网命中缓存",
+      "缓存过期",
+      "联网刷新"
+    ],
+    "actual": [
+      "通勤卡片曝光",
+      "弱网命中缓存",
+      "缓存过期",
+      "联网刷新"
+    ],
+    "taskReport": "PG-248-task.json",
+    "screenshotEvidence": "PG-248-screen.png",
+    "deviceLogEvidence": "PG-248-device.log"
+  }
+}

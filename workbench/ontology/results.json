@@ -1,0 +1,162 @@
+{
+  "iri": "https://paymentgo.example/ontology/delivery",
+  "version": "1.0.0",
+  "versionIRI": "https://paymentgo.example/ontology/delivery/1.0.0",
+  "reqId": "PG-242",
+  "source": {
+    "sessionId": "session-a6a7b0c05a164380aab84cf2efb4ef45",
+    "recordedAt": "2026-12-14T21:55:41.690Z",
+    "version": "0.3.0-rc.2",
+    "sha256": "55186c017de9093770da70e6f1b7b772ed8c68068e27dec7ba433c075b1895e7"
+  },
+  "engine": {
+    "rdflib": "7.6.0",
+    "owlrl": "7.6.2",
+    "pyshacl": "0.40.2"
+  },
+  "methods": [
+    {
+      "caseId": "C42 v2",
+      "history": "H-736",
+      "condition": "同一领取编号且后一次调用属于重试",
+      "exception": "编号或关联键不清晰时，不能认定为同一领取",
+      "steps": [
+        {
+          "position": 1,
+          "label": "按领取编号关联重试",
+          "tool": "logs",
+          "toolName": "日志检索"
+        },
+        {
+          "position": 2,
+          "label": "核对实际发券流水，区分请求数和权益数",
+          "tool": "ledger",
+          "toolName": "流水核对"
+        }
+      ]
+    },
+    {
+      "caseId": "C86 v1",
+      "history": "H-612",
+      "condition": "同一领取、同一事件名，且采集窗口已结束",
+      "exception": "缺少运营汇总回执时，报表影响保持未知",
+      "steps": [
+        {
+          "position": 1,
+          "label": "核对采集窗口是否结束",
+          "tool": "events",
+          "toolName": "打点序列比对"
+        },
+        {
+          "position": 2,
+          "label": "统计成功事件的原始条数，标记待关联项",
+          "tool": "report",
+          "toolName": "报表回执查询"
+        }
+      ]
+    }
+  ],
+  "mapping": "本体演练显式关联 C42 v2 与 C86 v1。DSH 工具只提供本轮聚合回执。",
+  "runs": [
+    {
+      "turn": 1,
+      "requestId": "req-c0488ef644314d1299f9089ada2bc81b",
+      "callId": "pg_ed76606e7e904df4b23014d1ad0847e3",
+      "seq": 17,
+      "counts": {
+        "requests": 2,
+        "issuances": 1,
+        "successEvents": 2
+      },
+      "ok": true,
+      "errorCode": null,
+      "caseId": "C42 v2",
+      "history": "H-736",
+      "decision": "重复上报",
+      "code": "DUPLICATE_EVENT",
+      "reason": "本轮只有一笔发券流水，却有多条原始成功事件。运营汇总是否多计仍需另取证。",
+      "gaps": [],
+      "conforms": true,
+      "accepted": false
+    },
+    {
+      "turn": 2,
+      "requestId": "req-13d85889d6b64761a753eec7c5b75177",
+      "callId": "pg_145f9caf1cc04784b1d72cca4534c76c",
+      "seq": 35,
+      "counts": {
+        "requests": null,
+        "issuances": null,
+        "successEvents": null
+      },
+      "ok": false,
+      "errorCode": "SAMPLE_UNAVAILABLE",
+      "caseId": "C42 v2",
+      "history": "H-736",
+      "decision": "待补证",
+      "code": "EVIDENCE_REQUIRED",
+      "reason": "本轮计数不能支撑判断。历史成功和会话正常结束均不能替代当前工具凭证。",
+      "gaps": [
+        "核验工具未成功返回，需补采。",
+        "缺少有效发券流水数。",
+        "缺少有效成功事件数。",
+        "缺少有效请求数。"
+      ],
+      "conforms": false,
+      "accepted": false
+    },
+    {
+      "turn": 3,
+      "requestId": "req-eca9be63b01840aab9ad63a6e0553144",
+      "callId": "pg_740f65a0a8c24e43a36d1301f1855464",
+      "seq": 53,
+      "counts": {
+        "requests": 2,
+        "issuances": 2,
+        "successEvents": 2
+      },
+      "ok": true,
+      "errorCode": null,
+      "caseId": "C42 v2",
+      "history": "H-736",
+      "decision": "疑似重复发券，阻断验收",
+      "code": "MULTIPLE_ISSUANCES",
+      "reason": "一份领取预期只有一张券，实报发券流水大于一笔，需复核业务关联与补偿记录。",
+      "gaps": [],
+      "conforms": true,
+      "accepted": false
+    }
+  ],
+  "checks": [
+    {
+      "id": "CQ1",
+      "question": "能按案例版本推出建议工具，同时保留历史成功编号吗？",
+      "passed": true
+    },
+    {
+      "id": "CQ2",
+      "question": "工具回执能否反向定位本轮运行并保留证据来源？",
+      "passed": true
+    },
+    {
+      "id": "CQ3",
+      "question": "两次请求只发一张券时是否避免误判重复发券？",
+      "passed": true
+    },
+    {
+      "id": "CQ4",
+      "question": "工具失败时是否保持未知并给出证据缺口？",
+      "passed": true
+    },
+    {
+      "id": "CQ5",
+      "question": "两笔实际发券流水能否触发阻断？",
+      "passed": true
+    },
+    {
+      "id": "CQ6",
+      "question": "能否避免把历史成功当成当前签收？",
+      "passed": true
+    }
+  ]
+}

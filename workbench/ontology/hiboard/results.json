@@ -1,0 +1,421 @@
+{
+  "iri": "https://paymentgo.example/ontology/hiboard",
+  "version": "1.0.0",
+  "versionIRI": "https://paymentgo.example/ontology/hiboard/1.0.0",
+  "synthetic": true,
+  "confirmedPolicy": false,
+  "classes": [
+    {
+      "id": "Click",
+      "label": "入口点击",
+      "description": "记录已触发的点击。打开结果须另行取得。"
+    },
+    {
+      "id": "ContentRun",
+      "label": "内容分发核验",
+      "description": "按展示实例逐条对齐，再单独汇总内容种类。"
+    },
+    {
+      "id": "Display",
+      "label": "计划展示实例",
+      "description": "测试预先指定的内容、卡位和展示实例键。"
+    },
+    {
+      "id": "Evidence",
+      "label": "本轮证据",
+      "description": "来自当前样例的一项观察记录。"
+    },
+    {
+      "id": "Exposure",
+      "label": "曝光实报",
+      "description": "保留原始记录。按卡位与实例键核对内容标识。"
+    },
+    {
+      "id": "Fallback",
+      "label": "兜底页",
+      "description": "只能证明兜底页和操作入口出现。"
+    },
+    {
+      "id": "GameLanding",
+      "label": "游戏落地",
+      "description": "回传最终落地的游戏编号。"
+    },
+    {
+      "id": "GameRun",
+      "label": "游戏推荐核验",
+      "description": "分别检查可见、点击和目标游戏落地。"
+    },
+    {
+      "id": "Requirement",
+      "label": "分发需求",
+      "description": "绑定一个负一屏业务场景及其版本。"
+    },
+    {
+      "id": "Run",
+      "label": "核验轮次",
+      "description": "同一需求下不同轮次的证据分开检查。"
+    },
+    {
+      "id": "ServiceOpen",
+      "label": "元服务打开回执",
+      "description": "记录目标元服务编号及打开结果。"
+    },
+    {
+      "id": "ServiceRun",
+      "label": "元服务核验",
+      "description": "区分打开元服务与显示兜底入口。"
+    },
+    {
+      "id": "Visibility",
+      "label": "卡片可见",
+      "description": "记录目标游戏卡片在屏幕上可见。"
+    }
+  ],
+  "relations": [
+    {
+      "id": "attempted",
+      "label": "尝试打开",
+      "from": "ServiceRun",
+      "to": "ServiceOpen"
+    },
+    {
+      "id": "checks",
+      "label": "核对需求",
+      "from": "Run",
+      "to": "Requirement"
+    },
+    {
+      "id": "clicked",
+      "label": "点击回执",
+      "from": "GameRun",
+      "to": "Click"
+    },
+    {
+      "id": "fallback",
+      "label": "显示兜底页",
+      "from": "ServiceRun",
+      "to": "Fallback"
+    },
+    {
+      "id": "hasEvidence",
+      "label": "取得证据",
+      "from": "Run",
+      "to": "Evidence"
+    },
+    {
+      "id": "landed",
+      "label": "实际进入",
+      "from": "GameRun",
+      "to": "GameLanding"
+    },
+    {
+      "id": "planned",
+      "label": "预期展示",
+      "from": "ContentRun",
+      "to": "Display"
+    },
+    {
+      "id": "reported",
+      "label": "收到曝光",
+      "from": "ContentRun",
+      "to": "Exposure"
+    },
+    {
+      "id": "visible",
+      "label": "卡片可见回执",
+      "from": "GameRun",
+      "to": "Visibility"
+    }
+  ],
+  "groups": [
+    {
+      "reqId": "PG-233",
+      "caseId": "C171 v1",
+      "history": "H-1101",
+      "label": "游戏推荐",
+      "title": "游戏推荐卡片",
+      "rule": "可见、点击与进入目标游戏分别取证。",
+      "runs": [
+        {
+          "id": "game-click",
+          "label": "已点击，缺落地回执",
+          "conforms": false,
+          "gaps": [
+            "缺少游戏落地回执。"
+          ],
+          "accepted": false,
+          "evidence": [
+            {
+              "label": "卡片可见",
+              "value": "game-A"
+            },
+            {
+              "label": "点击目标",
+              "value": "game-A"
+            },
+            {
+              "label": "游戏落地",
+              "value": "未知"
+            }
+          ],
+          "code": "EVIDENCE_REQUIRED",
+          "decision": "是否进入游戏待核实",
+          "reason": "卡片可见和点击回执不能代替目标页的落地证据。"
+        },
+        {
+          "id": "game-open",
+          "label": "进入目标游戏",
+          "conforms": true,
+          "gaps": [],
+          "accepted": false,
+          "evidence": [
+            {
+              "label": "卡片可见",
+              "value": "game-A"
+            },
+            {
+              "label": "点击目标",
+              "value": "game-A"
+            },
+            {
+              "label": "游戏落地",
+              "value": "game-A"
+            }
+          ],
+          "code": "GAME_OPENED",
+          "decision": "已进入目标游戏",
+          "reason": "三段证据均指向 game-A，还需人工复核体验。"
+        },
+        {
+          "id": "game-other",
+          "label": "落地到了其他游戏",
+          "conforms": true,
+          "gaps": [],
+          "accepted": false,
+          "evidence": [
+            {
+              "label": "卡片可见",
+              "value": "game-A"
+            },
+            {
+              "label": "点击目标",
+              "value": "game-A"
+            },
+            {
+              "label": "游戏落地",
+              "value": "game-B"
+            }
+          ],
+          "code": "GAME_FAILED",
+          "decision": "目标游戏不一致",
+          "reason": "可见、点击或落地编号与目标 game-A 不一致。"
+        }
+      ]
+    },
+    {
+      "reqId": "PG-222",
+      "caseId": "C172 v1",
+      "history": "H-1102",
+      "label": "元服务",
+      "title": "元服务入口",
+      "rule": "打开结果和兜底动作分别核对。",
+      "runs": [
+        {
+          "id": "service-retry",
+          "label": "失败后出现重试入口",
+          "conforms": true,
+          "gaps": [],
+          "accepted": false,
+          "evidence": [
+            {
+              "label": "目标元服务",
+              "value": "service-A"
+            },
+            {
+              "label": "打开回执",
+              "value": "失败"
+            },
+            {
+              "label": "兜底动作",
+              "value": "retry"
+            }
+          ],
+          "code": "SERVICE_FALLBACK",
+          "decision": "打开失败，已显示重试入口",
+          "reason": "元服务打开失败。retry 只表示可重试，未收到新的成功回执。"
+        },
+        {
+          "id": "service-open",
+          "label": "直接打开服务",
+          "conforms": true,
+          "gaps": [],
+          "accepted": false,
+          "evidence": [
+            {
+              "label": "目标元服务",
+              "value": "service-A"
+            },
+            {
+              "label": "打开回执",
+              "value": "成功"
+            },
+            {
+              "label": "兜底动作",
+              "value": "无"
+            }
+          ],
+          "code": "SERVICE_OPENED",
+          "decision": "元服务已打开",
+          "reason": "已收到 service-A 的成功回执，当前样例无兜底冲突。"
+        },
+        {
+          "id": "service-missing",
+          "label": "只有兜底页回执",
+          "conforms": false,
+          "gaps": [
+            "缺少元服务打开回执。"
+          ],
+          "accepted": false,
+          "evidence": [
+            {
+              "label": "目标元服务",
+              "value": "service-A"
+            },
+            {
+              "label": "打开回执",
+              "value": "未知"
+            },
+            {
+              "label": "兜底动作",
+              "value": "retry"
+            }
+          ],
+          "code": "EVIDENCE_REQUIRED",
+          "decision": "打开结果待核实",
+          "reason": "需要同一元服务的独立打开回执，兜底页不能证明已打开。"
+        }
+      ]
+    },
+    {
+      "reqId": "PG-194",
+      "caseId": "C173 v1",
+      "history": "H-1103",
+      "label": "内容分发",
+      "title": "内容分发",
+      "rule": "按卡位与实例键核对曝光，另按内容编号统计种类。",
+      "runs": [
+        {
+          "id": "content-duplicate",
+          "label": "总数相同，漏一重一",
+          "conforms": true,
+          "gaps": [],
+          "accepted": false,
+          "evidence": [
+            {
+              "label": "计划展示",
+              "value": "位1#01 · A、位2#01 · A、位3#02 · B"
+            },
+            {
+              "label": "原始实报",
+              "value": "位1#01 · A、位1#01 · A、位3#02 · B"
+            },
+            {
+              "label": "来源完整",
+              "value": "是"
+            },
+            {
+              "label": "多出",
+              "value": "位1#01 · A"
+            },
+            {
+              "label": "缺少",
+              "value": "位2#01 · A"
+            }
+          ],
+          "code": "DUPLICATE_EXPOSURE",
+          "decision": "曝光实例重复",
+          "reason": "相同卡位和实例键重复出现，即使总条数相同也要逐条核对。"
+        },
+        {
+          "id": "content-distinct",
+          "label": "A 两个卡位，再切换到 B",
+          "conforms": true,
+          "gaps": [],
+          "accepted": false,
+          "evidence": [
+            {
+              "label": "计划展示",
+              "value": "位1#01 · A、位2#01 · A、位3#02 · B"
+            },
+            {
+              "label": "原始实报",
+              "value": "位1#01 · A、位2#01 · A、位3#02 · B"
+            },
+            {
+              "label": "来源完整",
+              "value": "是"
+            },
+            {
+              "label": "点击与详情",
+              "value": "content-B → content-B"
+            },
+            {
+              "label": "展示实例",
+              "value": "3"
+            },
+            {
+              "label": "内容种类",
+              "value": "2"
+            }
+          ],
+          "code": "CONTENT_COUNTS",
+          "decision": "3 次展示，2 种内容",
+          "reason": "不同卡位的同一内容要分别计曝光。按 contentId 去重仅用于统计内容种类。"
+        },
+        {
+          "id": "content-partial",
+          "label": "采集窗口不完整",
+          "conforms": false,
+          "gaps": [
+            "采集来源不完整，不能判定缺报或通过。"
+          ],
+          "accepted": false,
+          "evidence": [
+            {
+              "label": "计划展示",
+              "value": "位1#01 · A、位2#01 · A、位3#02 · B"
+            },
+            {
+              "label": "原始实报",
+              "value": "位1#01 · A、位3#02 · B"
+            },
+            {
+              "label": "来源完整",
+              "value": "待核实"
+            }
+          ],
+          "code": "EVIDENCE_REQUIRED",
+          "decision": "曝光计数待补证",
+          "reason": "采集完整性或卡位实例未核实，不据此判断漏报。"
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "CQ1",
+      "question": "只收到点击回执时，能否保留落地未知？",
+      "passed": true
+    },
+    {
+      "id": "CQ2",
+      "question": "打开失败后出现重试，能否和真实打开区分？",
+      "passed": true
+    },
+    {
+      "id": "CQ3",
+      "question": "能否区分实例重复、跨卡位曝光和采集缺口？",
+      "passed": true
+    }
+  ]
+}

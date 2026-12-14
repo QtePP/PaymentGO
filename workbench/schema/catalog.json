@@ -1,0 +1,240 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:paymentgo:workbench:1",
+  "catalogId": "urn:paymentgo:workbench:1",
+  "protocolVersion": "1.0",
+  "title": "PaymentGo workbench",
+  "description": "PaymentGo renders these components locally. Actions carry named events and scalar context only.",
+  "components": {
+    "Box": {
+      "type": "object",
+      "properties": {
+        "component": { "const": "Box" },
+        "cls": { "type": "string", "pattern": "^[\\w -]*$" },
+        "children": { "$ref": "#/$defs/Children" }
+      },
+      "required": ["component"]
+    },
+    "Row": {
+      "type": "object",
+      "properties": {
+        "component": { "const": "Row" },
+        "cls": { "type": "string", "pattern": "^[\\w -]*$" },
+        "children": { "$ref": "#/$defs/Children" }
+      },
+      "required": ["component"]
+    },
+    "Column": {
+      "type": "object",
+      "properties": {
+        "component": { "const": "Column" },
+        "cls": { "type": "string", "pattern": "^[\\w -]*$" },
+        "children": { "$ref": "#/$defs/Children" }
+      },
+      "required": ["component"]
+    },
+    "Text": {
+      "type": "object",
+      "properties": {
+        "component": { "const": "Text" },
+        "cls": { "type": "string", "pattern": "^[\\w -]*$" },
+        "text": { "$ref": "#/$defs/StringValue" }
+      },
+      "required": ["component", "text"]
+    },
+    "Heading": {
+      "type": "object",
+      "properties": {
+        "component": { "const": "Heading" },
+        "cls": { "type": "string", "pattern": "^[\\w -]*$" },
+        "text": { "$ref": "#/$defs/StringValue" },
+        "level": { "type": "integer", "minimum": 1, "maximum": 5 }
+      },
+      "required": ["component", "text", "level"]
+    },
+    "Icon": {
+      "type": "object",
+      "properties": {
+        "component": { "const": "Icon" },
+        "cls": { "type": "string", "pattern": "^[\\w -]*$" },
+        "icon": { "type": "string", "minLength": 1 },
+        "size": { "type": "number", "exclusiveMinimum": 0, "maximum": 120 }
+      },
+      "required": ["component", "icon", "size"]
+    },
+    "Avatar": {
+      "type": "object",
+      "properties": {
+        "component": { "const": "Avatar" },
+        "cls": { "type": "string", "pattern": "^[\\w -]*$" },
+        "text": { "$ref": "#/$defs/StringValue" }
+      },
+      "required": ["component", "text"]
+    },
+    "Meter": {
+      "type": "object",
+      "properties": {
+        "component": { "const": "Meter" },
+        "cls": { "type": "string", "pattern": "^[\\w -]*$" },
+        "value": {
+          "oneOf": [{ "type": "number", "minimum": 0, "maximum": 100 }, { "$ref": "#/$defs/Binding" }]
+        }
+      },
+      "required": ["component", "value"]
+    },
+    "Button": {
+      "type": "object",
+      "properties": {
+        "component": { "const": "Button" },
+        "cls": { "type": "string", "pattern": "^[\\w -]*$" },
+        "children": { "$ref": "#/$defs/Children" },
+        "label": { "type": "string" },
+        "disabled": { "type": "boolean" },
+        "pressed": { "type": "boolean" },
+        "title": { "type": "string" },
+        "active": { "type": "boolean" },
+        "expanded": { "type": "boolean" },
+        "action": { "$ref": "#/$defs/Action" }
+      },
+      "required": ["component", "action"]
+    },
+    "Check": {
+      "type": "object",
+      "properties": {
+        "component": { "const": "Check" },
+        "cls": { "type": "string", "pattern": "^[\\w -]*$" },
+        "checked": { "oneOf": [{ "type": "boolean" }, { "$ref": "#/$defs/Binding" }] },
+        "label": { "type": "string" },
+        "disabled": { "type": "boolean" },
+        "action": { "$ref": "#/$defs/Action" }
+      },
+      "required": ["component", "checked", "label", "action"]
+    },
+    "Field": {
+      "type": "object",
+      "properties": {
+        "component": { "const": "Field" },
+        "cls": { "type": "string", "pattern": "^[\\w -]*$" },
+        "field": { "type": "string", "minLength": 1 },
+        "value": { "$ref": "#/$defs/StringValue" },
+        "label": { "type": "string" },
+        "placeholder": { "type": "string" },
+        "inputType": { "type": "string" },
+        "multiline": { "type": "boolean" },
+        "autofocus": { "type": "boolean" },
+        "maxLength": { "type": "integer", "minimum": 0 },
+        "rows": { "type": "integer", "minimum": 1 },
+        "disabled": { "type": "boolean" },
+        "action": { "$ref": "#/$defs/Action" }
+      },
+      "required": ["component", "value", "action", "field"]
+    },
+    "Select": {
+      "type": "object",
+      "properties": {
+        "component": { "const": "Select" },
+        "cls": { "type": "string", "pattern": "^[\\w -]*$" },
+        "field": { "type": "string", "minLength": 1 },
+        "value": { "$ref": "#/$defs/StringValue" },
+        "label": { "type": "string" },
+        "disabled": { "type": "boolean" },
+        "options": { "$ref": "#/$defs/Options" },
+        "action": { "$ref": "#/$defs/Action" }
+      },
+      "required": ["component", "value", "options", "action", "field"]
+    },
+    "Brand": {
+      "type": "object",
+      "properties": {
+        "component": { "const": "Brand" },
+        "cls": { "type": "string", "pattern": "^[\\w -]*$" }
+      },
+      "required": ["component"]
+    },
+    "Code": {
+      "type": "object",
+      "properties": {
+        "component": { "const": "Code" },
+        "cls": { "type": "string", "pattern": "^[\\w -]*$" },
+        "text": { "$ref": "#/$defs/StringValue" }
+      },
+      "required": ["component", "text"]
+    },
+    "Logo": {
+      "type": "object",
+      "properties": {
+        "component": { "const": "Logo" },
+        "cls": { "type": "string", "pattern": "^[\\w -]*$" }
+      },
+      "required": ["component"]
+    },
+    "Sparkline": {
+      "type": "object",
+      "properties": {
+        "component": { "const": "Sparkline" },
+        "cls": { "type": "string", "pattern": "^[\\w -]*$" },
+        "points": { "type": "array", "items": { "type": "number" } }
+      },
+      "required": ["component", "points"]
+    }
+  },
+  "$defs": {
+    "anyComponent": {
+      "oneOf": [
+        { "$ref": "#/components/Box" },
+        { "$ref": "#/components/Row" },
+        { "$ref": "#/components/Column" },
+        { "$ref": "#/components/Text" },
+        { "$ref": "#/components/Heading" },
+        { "$ref": "#/components/Icon" },
+        { "$ref": "#/components/Avatar" },
+        { "$ref": "#/components/Meter" },
+        { "$ref": "#/components/Button" },
+        { "$ref": "#/components/Check" },
+        { "$ref": "#/components/Field" },
+        { "$ref": "#/components/Select" },
+        { "$ref": "#/components/Brand" },
+        { "$ref": "#/components/Code" },
+        { "$ref": "#/components/Logo" },
+        { "$ref": "#/components/Sparkline" }
+      ]
+    },
+    "anyFunction": { "not": {} },
+    "Binding": {
+      "$ref": "https://a2ui.org/specification/v1_0/common_types.json#/$defs/DataBinding",
+      "properties": { "@path": { "pattern": "^/(?:[^~]|~[01])*$" } }
+    },
+    "StringValue": { "oneOf": [{ "type": "string" }, { "$ref": "#/$defs/Binding" }] },
+    "Children": {
+      "type": "array",
+      "items": { "$ref": "https://a2ui.org/specification/v1_0/common_types.json#/$defs/ComponentId" }
+    },
+    "Options": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": { "value": { "type": "string" }, "label": { "type": "string" } },
+        "required": ["value", "label"],
+        "additionalProperties": false
+      }
+    },
+    "Context": { "type": "object", "additionalProperties": { "type": ["string", "boolean", "number"] } },
+    "Action": {
+      "$ref": "https://a2ui.org/specification/v1_0/common_types.json#/$defs/Action",
+      "type": "object",
+      "properties": {
+        "event": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string", "minLength": 1 },
+            "context": { "$ref": "#/$defs/Context" }
+          },
+          "required": ["name", "context"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["event"],
+      "additionalProperties": false
+    }
+  }
+}

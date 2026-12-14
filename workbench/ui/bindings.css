@@ -1,0 +1,95 @@
+.binding-surface {
+  max-width: 960px;
+  width: 100%;
+  margin: 0 auto;
+  container: bindings/inline-size;
+}
+.bind-group,
+.bind-editor,
+.attached-prototype {
+  border-radius: 13px;
+  border: 1px solid #e2dbcd;
+  background: white;
+  padding: 15px;
+}
+.bind-group h3 {
+  font-size: 16px;
+  font-family: var(--serif);
+}
+.bind-group > .muted {
+  padding: 8px 0;
+}
+.bound-item {
+  padding: 12px 13px;
+  background: #faf9f5;
+  border-radius: 9px;
+  border: 1px solid #ebe6da;
+}
+.bound-item .grow {
+  min-width: 160px;
+}
+.bind-summary {
+  line-height: 1.65;
+  max-height: 74px;
+  overflow: auto;
+}
+.bind-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  gap: 12px;
+}
+.bind-editor {
+  background: linear-gradient(150deg, #fff, #f6fafd);
+}
+.bind-editor .btn:not(.quiet):not(.primary) {
+  background: white;
+}
+.attached-prototype {
+  background: linear-gradient(120deg, #fff, #faf7ff);
+  border-color: #d9cfe7;
+}
+.attached-prototype > .ui-Row > .grow {
+  min-width: 150px;
+}
+.attached-prototype .proto-layout {
+  background: white;
+}
+@container bindings (max-width:430px) {
+  .bind-group,
+  .bind-editor {
+    padding: 12px;
+  }
+  .bound-item > .ui-Row > .grow {
+    flex-basis: 100%;
+  }
+}
+.proto-inline {
+  display: grid;
+  grid-template-columns: minmax(265px, 1.4fr) minmax(158px, 1fr);
+  align-items: center;
+  gap: 16px;
+}
+.proto-inline .proto-scene {
+  min-width: 0;
+  padding: 14px;
+}
+.proto-inline-options .btn[aria-pressed="true"] {
+  color: #126a93;
+  border-color: #a7cedc;
+  background: #ecf6fa;
+}
+@container sheet (max-width:540px) {
+  .proto-inline {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .proto-inline-options {
+    order: -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .proto-inline-options > h3,
+  .proto-inline-options > .sub {
+    display: none;
+  }
+}

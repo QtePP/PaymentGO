@@ -1,0 +1,28 @@
+{
+  "sdk": "10.0.405",
+  "dotnet": "10.0.16",
+  "webview2": "1.0.4402.50",
+  "node": "24.24.0",
+  "dsh": "0.3.0-rc.2",
+  "nuget": {
+    "microsoft.net.illink.tasks.10.0.16.nupkg": "134764dcc75bf66ab8e69ac8326eeb580df4ed6ac149a997db5e94bf38c38e45",
+    "microsoft.netcore.app.host.win-arm64.10.0.16.nupkg": "da24cd8cb5c520621d65b97aa91ea2ac7cc25b36a39b88b0b3375c4e52ca9f51",
+    "microsoft.netcore.app.host.win-x64.10.0.16.nupkg": "d62e00bbc67dcf36519f938fc36cda246da8db8c06ac9df98f31bac9b3206555",
+    "microsoft.netcore.app.runtime.win-arm64.10.0.16.nupkg": "22b55ec8111f30081720602990045f55504da460c1447cfc905d34d1d65b0620",
+    "microsoft.netcore.app.runtime.win-x64.10.0.16.nupkg": "e5ecd16b22cc7e7268a7974845e343f893749e17d60a0c5af3913401c534bcfc",
+    "microsoft.web.webview2.1.0.4402.50.nupkg": "ce932a5fc2e49a050839434eec3d31f8ff0b7cb8e2ffcc79cb541b256f4b1f2b",
+    "microsoft.windowsdesktop.app.ref.10.0.16.nupkg": "7601700b5f0201328a4f33d572607ae70c1a041a75d618cbd7344031780175ec",
+    "microsoft.windowsdesktop.app.runtime.win-arm64.10.0.16.nupkg": "6772881263ada4aa10e30e0e5c1495dca579806b32d3bcd329419e1494895b38",
+    "microsoft.windowsdesktop.app.runtime.win-x64.10.0.16.nupkg": "78f2004aa778cd044cdcb0250b4d389ff12c5263eb3be856dd2db9991bd4ecb2"
+  },
+  "archives": {
+    "node-v24.24.0-win-x64.zip": "97cde0e6f2bfc44422cdb37ea507ca06f257b8bd70852ee532d44684e46561fc",
+    "node-v24.24.0-win-arm64.zip": "e182bd1026a6811c5ef22d8380dcc0bbb78006f752ee911f830f9b418e0da22f"
+  },
+  "binaries": {
+    "win-x64/node.exe": "48d1892809ac34d21aed7b21b3fbf6d6a4273b34a6637215e02f2d8fcefcb38e",
+    "win-x64/WebView2Loader.dll": "aab9cedc175f7c4173a864e4d8b5708ccde7a2bd5fd07ea7365e85944e6aaff3",
+    "win-arm64/node.exe": "d195496fd982b3eb399836039a4e94a110c887aa500d33ac3e4c0a4f347de096",
+    "win-arm64/WebView2Loader.dll": "d5f5467191f52532241655de80558723eb6301c4bc6277cb3b4c5589eda9e8f6"
+  }
+}

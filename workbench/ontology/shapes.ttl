@@ -1,0 +1,74 @@
+@prefix pg:   <https://paymentgo.example/ontology/delivery#> .
+@prefix ex:   <https://paymentgo.example/demo/> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+# A local validation profile for the included demonstration, not a production acceptance policy.
+ex:RunShape a sh:NodeShape ;
+    sh:targetClass pg:Run ;
+    sh:not [ sh:class pg:HistoricalRun ] ;
+    sh:message "历史成功记录不能冒充本次核验。"@zh ;
+    sh:property [ sh:path pg:inScope ; sh:hasValue ex:PG-242 ; sh:maxCount 1 ;
+                  sh:message "请确认本轮确实核对 PG-242。"@zh ] ;
+    sh:property [ sh:path pg:checksClaim ; sh:class pg:Claim ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:message "请锁定本轮唯一的演练领取范围。"@zh ] ;
+    sh:property [ sh:path pg:workspace ; sh:hasValue "ws-pg-242-lead-main" ; sh:maxCount 1 ;
+                  sh:message "需使用指定的演练工作区。"@zh ] ;
+    sh:property [ sh:path pg:sessionId ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:pattern "^session-[a-f0-9]{32}$" ; sh:message "会话标识不完整。"@zh ] ;
+    sh:property [ sh:path pg:identifier ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:pattern "^req-[a-f0-9]{32}$" ; sh:message "请确认本次请求标识。"@zh ] ;
+    sh:property [ sh:path pg:turn ; sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:message "请确认对话轮次。"@zh ] ;
+    sh:property [ sh:path pg:hasEvidence ; sh:class pg:CountEvidence ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:message "需要本轮单独的工具计数回执。"@zh ] ;
+    sh:property [ sh:path pg:accepted ; sh:maxCount 0 ; sh:message "演练禁止自动产生验收结论。"@zh ] .
+
+ex:ReceiptShape a sh:NodeShape ;
+    sh:targetClass pg:CountEvidence ;
+    sh:property [ sh:path pg:evidenceFor ; sh:class pg:Run ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:message "一份计数凭证只能属于一轮执行。"@zh ] ;
+    sh:property [ sh:path prov:wasDerivedFrom ; sh:class prov:Entity ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:message "缺少回执对应的录制来源。"@zh ] ;
+    sh:property [ sh:path pg:calledTool ; sh:hasValue ex:pg_coupon_check ; sh:maxCount 1 ;
+                  sh:message "需由领券核验工具返回本轮结果。"@zh ] ;
+    sh:property [ sh:path pg:callId ; sh:datatype xsd:string ; sh:pattern "^pg_[a-f0-9]{32}$" ;
+                  sh:minCount 1 ; sh:maxCount 1 ; sh:message "缺少本次工具调用标识。"@zh ] ;
+    sh:property [ sh:path pg:sequence ; sh:datatype xsd:integer ; sh:minInclusive 0 ;
+                  sh:minCount 1 ; sh:maxCount 1 ; sh:message "回执序号不完整。"@zh ] ;
+    sh:property [ sh:path pg:ok ; sh:hasValue true ; sh:datatype xsd:boolean ; sh:maxCount 1 ;
+                  sh:message "核验工具未成功返回，需补采。"@zh ] ;
+    sh:property [ sh:path pg:requestCount ; sh:datatype xsd:integer ; sh:minInclusive 1 ;
+                  sh:minCount 1 ; sh:maxCount 1 ; sh:message "缺少有效请求数。"@zh ] ;
+    sh:property [ sh:path pg:issuanceCount ; sh:datatype xsd:integer ; sh:minInclusive 0 ;
+                  sh:minCount 1 ; sh:maxCount 1 ; sh:message "缺少有效发券流水数。"@zh ] ;
+    sh:property [ sh:path pg:eventCount ; sh:datatype xsd:integer ; sh:minInclusive 0 ;
+                  sh:minCount 1 ; sh:maxCount 1 ; sh:message "缺少有效成功事件数。"@zh ] .
+
+ex:CaseVersionShape a sh:NodeShape ;
+    sh:targetClass pg:CaseVersion ;
+    sh:property [ sh:path pg:versionOf ; sh:class pg:Case ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:message "需绑定一个稳定的案例编号。"@zh ] ;
+    sh:property [ sh:path pg:revision ; sh:datatype xsd:string ; sh:pattern "^v[0-9]+$" ;
+                  sh:minCount 1 ; sh:maxCount 1 ; sh:message "需固定案例版本。"@zh ] ;
+    sh:property [ sh:path pg:basedOn ; sh:class pg:HistoricalRun ; sh:minCount 1 ;
+                  sh:message "需提供历史成功执行编号。"@zh ] ;
+    sh:property [ sh:path pg:condition ; sh:datatype xsd:string ; sh:minLength 1 ; sh:minCount 1 ;
+                  sh:message "需给出方法适用条件。"@zh ] ;
+    sh:property [ sh:path pg:exception ; sh:datatype xsd:string ; sh:minLength 1 ; sh:minCount 1 ;
+                  sh:message "需给出例外或证据限制。"@zh ] ;
+    sh:property [ sh:path pg:hasStep ; sh:class pg:MethodStep ; sh:minCount 1 ;
+                  sh:message "需提供核验步骤。"@zh ] .
+
+ex:MethodShape a sh:NodeShape ;
+    sh:targetClass pg:MethodStep ;
+    sh:property [ sh:path pg:usesTool ; sh:class pg:Tool ; sh:minCount 1 ;
+                  sh:message "核验步骤缺少工具引用。"@zh ] ;
+    sh:property [ sh:path pg:position ; sh:datatype xsd:integer ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:minInclusive 1 ; sh:message "核验步骤没有明确的顺序。"@zh ] .
+
+ex:HistoryShape a sh:NodeShape ;
+    sh:targetClass pg:HistoricalRun ;
+    sh:property [ sh:path pg:identifier ; sh:datatype xsd:string ; sh:pattern "^H-([0-9]+|[0-9a-f]{10}-[0-9]+-[0-9]+)$" ;
+                  sh:minCount 1 ; sh:maxCount 1 ; sh:message "请核对历史成功编号。"@zh ] .
