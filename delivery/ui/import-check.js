@@ -4,11 +4,11 @@ document.addEventListener("change", async (event) => {
   const file = event.target.files[0];
   event.target.value = "";
   if (!file) return;
-  const key = sampleKey;
+  const key = sampleKey, owner = workKey();
   try {
     if (file.size > 2 * 1024 * 1024) throw Error();
     const value = JSON.parse(await file.text());
-    if (page !== "tracking" || sampleKey !== key) return;
+    if (owner !== workKey() || page !== "tracking" || sampleKey !== key) return;
     const t = trackingDetails(key);
     const data = value?.data;
     if (value?.mode === "local-sequence") {
@@ -111,6 +111,7 @@ document.addEventListener("change", async (event) => {
       btn("关闭", "close", "outline"),
     );
   } catch (err) {
+    if (owner !== workKey() || page !== "tracking" || sampleKey !== key) return;
     openPanel(
       "无法读取核验摘要",
       "<p>请选择此页面导出的本例对账结果，或使用 PC 适配器生成的 JSON 摘要，文件最大 2 MiB。</p>",

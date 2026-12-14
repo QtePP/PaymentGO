@@ -71,103 +71,180 @@ const probe = fs.readFileSync(path.resolve(__dirname, "../realflow/view-probe.js
           JSON.stringify({ ...result, samples }, null, 2) + "\n",
         );
     };
-    await p.goto(pathToFileURL(entry).href);
-    await title("服务目录");
-    await expectNumber(".rf-item", 7);
-    await expectNumber('[data-do^="role:"], [data-do="roles"]', 0);
-    await screen("services");
-    await click("flow-scope:commute");
-    await expectNumber(".rf-subject", 3);
-    await click("flow-ticket:SR-DEMO-217");
-    await expectNumber(".rf-doc", 8);
-    await screen("detail");
-    await click("flow-jump:cards");
-    assert.equal(await p.locator(".rf-info h2").innerText(), "负一屏卡片");
-    await expectNumber(".rf-task", 4);
-    await p.selectOption("#rf-area", "钱包");
-    await expectNumber(".rf-item", 1);
-    await click("flow-view:requirements");
-    await expectNumber(".rf-subject", 1);
-    await p.selectOption("#rf-area", "");
-    await expectNumber(".rf-subject", 8);
-    await screen("requirements");
-    await click("flow-filter:blocked");
-    await expectNumber(".rf-subject", 2);
-    await click("flow-filter:review");
-    await expectNumber(".rf-subject", 3);
-    await expectNumber('[data-do="flow-ticket:SR-DEMO-217"] .rf-blocked', 1);
-    await click("flow-filter:unlinked");
-    await expectNumber(".rf-subject", 1);
-    await click("flow-filter:");
-    await p.fill("#rf-search", "sr-demo-226");
-    await expectNumber(".rf-subject", 1);
-    await p.fill("#rf-search", "无此单号");
-    await title("没有匹配的结果");
-    await click("flow-all");
-    await expectNumber(".rf-subject", 8);
-    for (const w of [1280, 1121, 1024, 871, 768, 390, 320]) {
-      await p.setViewportSize({ width: w, height: 844 });
-      await screen("requirements-" + w);
-      await click("flow-view:services");
-      await screen("services-" + w);
+    const choose = async (kind, id) => {
+      await click("scope:" + kind);
+      await click("choose:" + id);
+      await expectNumber("#scope-picker:popover-open", 0);
+    };
+    const selected = async (service, id, module) => {
+      assert.equal(await p.locator("#scope-service .scope-value").textContent(), service);
+      assert.equal(await p.locator("#scope-requirement .scope-value").textContent(), id);
+      assert.equal(await p.locator("nav [aria-current=page]").getAttribute("data-do"), "page:" + module);
+    };
+    const ticket = "SR-DEMO-217",
+      commute = "通勤路况服务";
+    const url = pathToFileURL(entry).href;
+    await p.goto(url);
+    await title(/^通勤路况卡片/);
+    await selected(commute, ticket, "home");
+    await expectNumber("nav [data-do^='page:']", 13);
+    await expectNumber(".members button", 5);
+    await expectNumber(".phone, .matrix", 2);
+    await screen("home");
+    await click("scope:service");
+    await expectNumber(".scope-option", 8);
+    await screen("service-picker");
+    await click("scope:service");
+    await expectNumber("#scope-picker:popover-open", 0);
+    await click("scope:service");
+    await p.keyboard.press("Escape");
+    assert.equal(await p.evaluate(() => document.activeElement.id), "scope-service");
+    await click("scope:requirement");
+    await screen("requirement-picker");
+    await p.fill("#scope-picker input", "no-such-ticket");
+    await expectNumber(".scope-option", 0);
+    await p.mouse.click(1160, 540);
+    await expectNumber("#scope-picker:popover-open", 0);
+    await selected(commute, ticket, "home");
+    await choose("service", "cards");
+    await selected("负一屏卡片", ticket, "home");
+    assert.match(await p.locator(".scope-caption").innerText(), /负一屏卡片 · ArkTS/);
+    await choose("service", "commute");
+    await p.locator("#slider").press("ArrowRight");
+    await click("page:stories");
+    await click("filter:ark");
+    await click("scope:requirement");
+    await p.fill("#scope-picker input", "304");
+    await p.keyboard.press("ArrowDown");
+    await p.keyboard.press("Enter");
+    await selected(commute, "AR-DEMO-304", "stories");
+    assert.match(await p.locator(".board").innerText(), /路线去重/);
+    await choose("service", "wallet");
+    await selected("钱包卡包", "SR-DEMO-252", "stories");
+    await expectNumber(".scope-story", 2);
+    await screen("wallet-stories");
+    await click("scope-filter:java");
+    await expectNumber(".scope-story", 1);
+    await choose("service", "commute");
+    await selected(commute, "AR-DEMO-304", "stories");
+    await choose("requirement", ticket);
+    await selected(commute, ticket, "stories");
+    assert.equal(await p.locator(".filters .picked").innerText(), "ArkTS");
+    await click("page:home");
+    assert.equal(await p.locator("#slider").inputValue(), "5");
+    await click("page:prd");
+    await choose("requirement", "SR-DEMO-252");
+    await selected("钱包卡包", "SR-DEMO-252", "prd");
+    assert.match(await p.locator("#workspace-view").innerText(), /零额度/);
+    await screen("wallet-prd");
+    await click("page:stories");
+    await expectNumber(".scope-story", 1);
+    await p.reload();
+    await selected("钱包卡包", "SR-DEMO-252", "stories");
+    await click("page:qa");
+    assert.doesNotMatch(await p.locator("main").innerText(), /TC-2|通勤路况|目标断言回读/);
+    await choose("requirement", ticket);
+    await selected(commute, ticket, "qa");
+    await expectNumber(".proof-pair", 1);
+    await click("page:helper");
+    const draft = p.getByRole("textbox", { name: "原型对话输入框" });
+    await draft.fill("通勤草稿");
+    await choose("service", "wallet");
+    assert.equal(await draft.inputValue(), "");
+    await draft.fill("钱包草稿");
+    await choose("service", "commute");
+    assert.equal(await draft.inputValue(), "通勤草稿");
+    await choose("service", "wallet");
+    assert.equal(await draft.inputValue(), "钱包草稿");
+    await click("page:tools");
+    const input = p.locator("[data-pgt=task]");
+    await input.fill("钱包工具输入");
+    await choose("service", "commute");
+    assert.doesNotMatch(await input.inputValue(), /钱包/);
+    await choose("service", "wallet");
+    assert.equal(await input.inputValue(), "钱包工具输入");
+    await click("page:home");
+    await choose("requirement", "SR-DEMO-261");
+    await selected("全部服务", "SR-DEMO-261", "home");
+    await expectNumber('[data-do="scope-doc:0"]', 0);
+    await choose("service", "commute");
+    await selected(commute, ticket, "home");
+    for (const width of [1440, 1280, 1121, 1024, 921, 768, 650, 390, 320]) {
+      await p.setViewportSize({ width, height: 844 });
+      await screen("home-" + width);
+      await click("scope:requirement");
+      const r = await p.locator("#scope-picker").boundingBox();
       assert.ok(
-        await p.locator(".rf-item[aria-pressed=true]").evaluate((e) => {
-          const r = e.getBoundingClientRect(),
-            parent = e.parentElement.getBoundingClientRect();
-          return r.left >= parent.left - 1 && r.right <= parent.right + 1;
-        }),
-        "Selected service must stay visible",
+        r.x >= 0 && r.y >= 0 && r.x + r.width <= width && r.y + r.height <= 844,
+        "picker fits " + width,
       );
-      await click("flow-view:requirements");
+      await click("choose:SR-DEMO-226");
+      await selected(commute, "SR-DEMO-226", "home");
+      await screen("requirement-" + width);
+      await choose("requirement", ticket);
     }
     await p.setViewportSize({ width: 1440, height: 900 });
-    await click("flow-portal:wisedevops");
-    await title("WiseDevOps");
-    await click("close");
-    await bench("service-requirement", 100);
-    await click("page:memory");
-    await title(/^工作记忆/);
-    await click("flow-home");
-    await title("需求看板");
-    await p.goto(pathToFileURL(path.join(dist, "PaymentGo-负一屏.html")).href);
+    const modules = await p
+      .locator("nav [data-do^='page:']")
+      .evaluateAll((rows) => rows.map((row) => row.dataset.do));
+    const repeat = async (name) => {
+      await click(name);
+      const role = await p.locator(".members .current").innerText();
+      for (const { id } of [...flowSample().items.slice(1), { id: ticket }]) {
+        await choose("requirement", id);
+        assert.equal(await p.locator("nav [aria-current=page]").getAttribute("data-do"), name);
+        assert.equal(await p.locator(".members .current").innerText(), role);
+        assert.equal(await p.locator("#scope-requirement .scope-value").textContent(), id);
+        const body = await p.locator("main").innerText();
+        assert.doesNotMatch(body, /undefined|NaN|\[object Object\]/);
+        if (id !== ticket) {
+          assert.match(body, new RegExp(id));
+          assert.doesNotMatch(body, /通勤草稿|SR-DEMO-217.*待产品决策/);
+        }
+      }
+    };
+    for (const name of modules) await repeat(name);
+    console.log(modules.length * flowSample().items.length, "module and requirement combinations checked");
+    await click("page:home");
     await bench("offline", 65);
     await p.goto(base);
     await title("尚未接入 WiseDevOps");
-    await expectNumber(".rf-item,.rf-subject,.members", 0);
+    await expectNumber(".members,.phone,.scope-story", 0);
     const refresh = async (provider, heading) => {
       read = provider;
-      await click("flow-refresh");
+      await click("scope-refresh");
       await title(heading);
     };
     await refresh(() => ({ state: "stale", items: contractFixture().items }), "WiseDevOps 未登录");
     await screen("signin");
-    await expectNumber(".rf-item,.rf-subject,.members", 0);
     await p.evaluate(() => {
       window.sent = [];
       window.chrome ??= {};
       Object.defineProperty(window.chrome, "webview", { value: { postMessage: (v) => window.sent.push(v) } });
     });
-    await click("flow-portal:wisedevops");
+    await click("scope-portal:wisedevops");
     assert.deepEqual(await p.evaluate(() => window.sent), [
       { type: "paymentgo.portal.open", version: 1, portalId: "wisedevops" },
     ]);
     await title("WiseDevOps 未登录");
     await refresh(() => flowSample(), "无法核实数据来源或内容");
-    await refresh(() => contractFixture(), "联调端");
-    await expectNumber(".rf-item", 2);
-    await click("flow-ticket:SR123");
-    await title("联调验证");
+    await refresh(() => contractFixture(), /^联调验证/);
+    await choose("service", "edge");
+    await selected("联调端", "SR123", "home");
+    await click("page:se");
+    await click("scope-doc:0");
+    await title("SE 方案");
     await click("close");
     await refresh(() => ({ state: "blocked" }), "当前身份无权读取");
     assert.doesNotMatch(await p.locator("#root").innerText(), /通勤路况服务|联调端|联调验证|DEMO-217/);
     await refresh(() => {
       const packet = contractFixture();
-      packet.expiresAt = new Date(Date.now() + 1200).toISOString();
+      packet.expiresAt = new Date(Date.now() + 1400).toISOString();
       return packet;
-    }, "联调端");
-    await click("flow-ticket:SR123");
+    }, /^联调验证/);
+    await click("scope-doc:0");
     await title("数据已过期");
-    await expectNumber("dialog[open],.rf-item,.rf-doc", 0);
+    await expectNumber("dialog[open], .scope-detail", 0);
     await refresh(() => {
       const packet = contractFixture();
       Object.assign(packet, { scope: "todo", services: [], todoCount: 4 });
@@ -178,38 +255,32 @@ const probe = fs.readFileSync(path.resolve(__dirname, "../realflow/view-probe.js
         title: "联调检查 <em>标题</em>",
       });
       return packet;
-    }, "需求看板");
-    await p.locator(".rf-limit").waitFor();
-    await expectNumber(".rf-subject", 1);
-    await expectNumber(".rf-subject em,.rf-ready", 0);
+    }, /^联调检查/);
+    await expectNumber(".notice", 1);
+    await expectNumber("h1 em", 0);
     await screen("todo");
-    await refresh(() => ({ ...contractFixture(), services: [], items: [] }), "当前范围没有 SR 或 AR");
-    await expectNumber(".rf-item,.rf-subject", 0);
+    await refresh(() => ({ ...contractFixture(), services: [], items: [] }), "暂无关联需求");
     read = () =>
       new Promise((resolve) => {
         resolveLate = resolve;
       });
-    await click("flow-refresh");
+    await click("scope-refresh");
     await title("正在读取 WiseDevOps");
-    for (let attempts = 0; !resolveLate && attempts < 100; attempts++)
+    for (let tries = 0; !resolveLate && tries < 100; tries++)
       await new Promise((resolve) => setTimeout(resolve, 10));
     assert.ok(resolveLate);
-    await click("page:memory");
-    await title(/^工作记忆/);
+    await refresh(() => ({ state: "unauthenticated" }), "未登录 WiseDevOps");
     const late = p.waitForResponse((r) => r.url().endsWith("/v1/wisedevops/board"));
     resolveLate(contractFixture());
     await late;
-    await expectNumber(".rf-item,.rf-subject", 0);
-    await bench("loopback", 65);
-
-    read = () => ({ state: "unauthenticated" });
-    await click("flow-home");
     await title("未登录 WiseDevOps");
-    await expectNumber(".rf-item,.rf-subject", 0);
+    await expectNumber(".scope-detail", 0);
+    await refresh(() => contractFixture(), /^联调验证/);
+    await bench("loopback", 65);
     assert.deepEqual(errors, []);
     assert.deepEqual(outbound, []);
     console.log(
-      "Service and requirement views, portal request, stale, invalid, empty and late data checked.",
+      "Original shell, scoped content, linked selection, draft isolation, keyboard, stale and late responses passed.",
     );
   } finally {
     await b.close();

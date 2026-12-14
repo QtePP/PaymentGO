@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { contractFixture } from "./realflow-fixture.mjs";
 import { companyBoard, flowIndex } from "../realflow/board.mjs";
+import { workSelection } from "../realflow/selection.mjs";
 import { flowSample } from "../realflow/sample.mjs";
 import { readBoard, wiseContextEvent } from "../realflow/read.mjs";
 import { createMemoryServer } from "../memory/server.mjs";
@@ -136,4 +137,38 @@ test("only the protected GET route reaches the host reader and the old memory AP
   assert.equal(response.headers.get("cache-control"), "no-store");
   assert.equal(reads, 1);
   assert.equal((await (await fetch(base + "/v1/state", { headers })).json()).mode, "demo");
+});
+test("service switches keep shared requirements, remember each service and handle unassigned tickets", () => {
+  const current = workSelection(flowSample(), { serviceId: "commute", requirementId: "SR-DEMO-217" });
+  assert.deepEqual(
+    current.choices.map((r) => r.id),
+    ["SR-DEMO-217", "AR-DEMO-304", "SR-DEMO-226"],
+  );
+  assert.equal(current.selectRequirement("SR-DEMO-226"), true);
+  current.selectService("feed");
+  assert.equal(current.item.id, "SR-DEMO-226");
+  current.selectRequirement("AR-DEMO-304");
+  current.selectService("commute");
+  assert.equal(current.item.id, "SR-DEMO-226");
+  current.selectService("feed");
+  assert.equal(current.item.id, "AR-DEMO-304");
+  current.selectRequirement("SR-DEMO-252");
+  assert.equal(current.service.id, "wallet");
+  current.selectRequirement("SR-DEMO-261");
+  assert.equal(current.service, undefined);
+  assert.equal(current.item.id, "SR-DEMO-261");
+  const before = current.ids;
+  assert.equal(current.selectRequirement("unknown"), false);
+  assert.equal(current.selectService("missing"), false);
+  assert.deepEqual(current.ids, before);
+});
+test("a service without any requirement never inherits another service's ticket", () => {
+  const packet = fixture();
+  packet.items[0].serviceIds = ["cloud"];
+  const current = workSelection(packet);
+  current.selectService("edge");
+  assert.equal(current.item, undefined);
+  assert.equal(current.choices.length, 0);
+  current.selectService("cloud");
+  assert.equal(current.item.id, "SR123");
 });

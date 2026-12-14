@@ -303,7 +303,7 @@
       say(turns.length > 1 ? "已导入 " + turns.length + " 个原型，可在上方切换。" : "");
     }
     function example(variant, prompt) {
-      const row = window.PaymentGoExamples[variant](context);
+      const row = variant === "requirement" ? context.requirementPreview : window.PaymentGoExamples[variant](context);
       append([{...row, variant, prompt: prompt || row.prompt, intro: "本地示例 · " + row.intro}]);
     }
     function receive(text, allowHTML = false, filename = "", incoming = false) {

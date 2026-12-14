@@ -66,26 +66,32 @@ const jump = (k, style = "primary") =>
 const flag = () =>
   tag(status(s), s.ask || s.plan ? "amber" : failures(s).length ? "red" : !next(s).length ? "amber" : "blue");
 let toolPanel, toolOwner;
+const toolDrafts = new Map();
 function renderTools() {
   const node = el("tool-plan");
-  node.hidden = page !== "tools";
-  if (toolPanel && (node.hidden || toolOwner !== who)) {
+  node.hidden = page !== "tools" || !selection?.item;
+  if (toolPanel && (node.hidden || toolOwner !== workKey())) {
+    if (!companyWorkspace) toolDrafts.set(toolOwner, node.querySelector('[data-pgt="task"]').value);
     toolPanel.dispose();
     toolPanel = null;
   }
   if (!node.hidden && !toolPanel) {
-    toolOwner = who;
-    toolPanel = window.PaymentGoToolPlan.mount(node);
+    toolOwner = workKey();
+    const task = toolDrafts.get(toolOwner) ?? (originalTicket() ? undefined :
+      "核对 " + selection.item.id + " 的测试报告，检查用例与构建是否一致");
+    toolPanel = window.PaymentGoToolPlan.mount(node, { task });
   }
 }
 function render() {
-  if (page === "department") return renderDepartment();
+  hidePicker();
+  const exercise = originalTicket();
+  const area = selection?.service?.area || (selection ? "全部服务" : "终端云服务");
   const menu = (names) =>
     names
       .map((p) =>
         btn(
           nav[p][0] +
-            (p === "mine" && pending(s, who).length ? `<b class="num">${pending(s, who).length}</b>` : ""),
+            (p === "mine" && exercise && pending(s, who).length ? `<b class="num">${pending(s, who).length}</b>` : ""),
           "page:" + p,
           p === page ? "on" : "",
           nav[p][1],
@@ -99,29 +105,30 @@ function render() {
  <aside class="${mobileNav ? "reveal" : ""}">
  <div class="brand">${brand}</div>
  <nav aria-label="工作台">
- ${btn("终端云服务" + icon("ChevronsUpDown", 15), "flow-home", "workspace", "Network")}
- <span class="label flow-demo-label">鸿蒙负一屏 · 演练</span>${menu(slice(0, 6))}
+ <div class="workspace">${icon("FolderOpen", 17)} ${safe(area)}</div>${menu(slice(0, 6))}
  <span class="label">交付物</span>${menu(slice(6))}
- <span class="label">模拟角色</span>
+ ${companyWorkspace ? "" : `<span class="label">模拟角色</span>
  <div class="members">${Object.keys(roles)
    .map((r) =>
      btn(
        person(r) +
-         `<span>${roleName(r)}</span><small>${roles[r][1]}</small>${pending(s, r).length ? '<span class="dot" title="有待办"></span>' : ""}`,
+         `<span>${roleName(r)}</span><small>${roles[r][1]}</small>${exercise && pending(s, r).length ? '<span class="dot" title="有待办"></span>' : ""}`,
        "role:" + r,
        who === r ? "current" : "",
        "",
        `aria-pressed="${r === who}"`,
      ),
    )
-   .join("")}</div>
+   .join("")}</div>`}
  </nav>
- <div class="foot">${btn("演练场景", "scenes", "plain", "Play")}${live ? "" : mini("重置演练", "reset", "RotateCcw")}</div>
+ <div class="foot">${companyWorkspace ? btn("企业门户", "scope-portals", "plain", "ExternalLink") :
+   btn("演练场景", "scenes", "plain", "Play") + (live ? "" : mini("重置演练", "reset", "RotateCcw"))}</div>
  </aside>`;
   el("workspace-header").innerHTML = `
- ${mini("展开导航", "nav", "Menu")}<span class="crumb"><span>终端云服务</span>${icon("ChevronRight", 14)}<span>鸿蒙负一屏</span>${icon("ChevronRight", 14)}</span><b>${nav[page][0]}</b>
- <div class="spacer"></div>${wmNative ? wmTop() : btn(live ? (online ? "多人演练" : "同步中") : "离线演练", "help", "dim", "Monitor")}
- ${btn(person(who) + roleName(who) + icon("ChevronDown", 14), "roles", "user", "", 'aria-label="切换模拟角色"')}`;
+ ${mini("展开导航", "nav", "Menu")}<span class="crumb"><span>终端云服务</span>${icon("ChevronRight", 14)}</span>${scopeButtons()}<span class="scope-end">${icon("ChevronRight", 14)}</span><b>${nav[page][0]}</b>
+ <div class="spacer"></div>${wmNative ? wmTop() : companyWorkspace ? "" : btn(live ? (online ? "多人演练" : "同步中") : "离线演练", "help", "dim", "Monitor")}
+ ${companyWorkspace ? btn("", "scope-refresh", "scope-refresh", "RefreshCw", 'aria-label="刷新需求" title="刷新需求"') : btn(person(who) + roleName(who) + icon("ChevronDown", 14), "roles", "user", "", 'aria-label="切换模拟角色"')}`;
+  if (!exercise) return renderScopedPage();
   el("workspace-heading").innerHTML = `
  ${loadError ? `<div class="notice red">${safe(loadError)}${live ? "" : btn("重置", "reset", "plain")}</div>` : ""}
  ${
@@ -129,7 +136,7 @@ function render() {
      ? '<div class="pgt-shell"><h1>工具选择</h1></div>'
      : page === "memory"
      ? wmHeader()
-     : `<div class="headline"><div><div class="idline">WiseDevOps<span></span>${ticket}</div>
+     : `<div class="headline"><div><div class="idline">WiseDevOps<span></span>${ticket}${scopeCaption()}</div>
  <h1>${page === "tracking" ? "端侧打点核验" : "通勤路况卡片"} ${flag()}</h1></div>
  <div class="toolbar">${btn("导出交付物", "export", "outline", "Download")}${btn("WeLink 预览", "card", "outline", "MessageCircle")}</div></div>`
  }`;
@@ -147,7 +154,6 @@ function render() {
   wmPaintBar();
 }
 function go(to) {
-  if (page === "department" && to !== page) leaveDepartment();
   if (page === "helper" && to !== "helper") helperPrototype?.collapse();
   if ((location.hash === "#prototype" && to !== "helper") || (location.hash === "#tools" && to !== "tools")) {
     history.replaceState(history.state, "", location.href.split("#")[0]);

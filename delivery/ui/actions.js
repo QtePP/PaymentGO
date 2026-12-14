@@ -7,7 +7,7 @@ function openPanel(title, content, foot = "", extra = "") {
 }
 function closePanel() {
   dialog.close();
-  if (dialogCtx?.flow) dialog.replaceChildren();
+  if (dialogCtx?.scope) dialog.replaceChildren();
   dialogCtx = null;
 }
 const back = () => btn("取消", "close", "outline");
@@ -305,11 +305,16 @@ document.addEventListener("click", async (e) => {
   if (submitting && b.dataset.do !== "wm-stop") return;
   const [act, arg] = b.dataset.do.split(":");
   try {
+    if (act === "scope") {
+      e.preventDefault();
+      return openScopePicker(arg);
+    }
+    if (act === "choose") return changeScope(picker.dataset.kind, arg);
+    if (act.startsWith("scope-")) return scopeAction(act, arg);
     if (act.startsWith("wm-")) {
       await wmAction(act, arg);
       return;
     }
-    if (act.startsWith("flow-")) return flowAction(act, arg);
     if (trackingAction(act, arg) || designAction(act, arg)) return;
     switch (act) {
       case "nav":
@@ -430,6 +435,11 @@ document.addEventListener("click", async (e) => {
       case "clear":
         if (!live) {
           resetHelperPrototypes();
+          resetScope();
+          toolPanel?.dispose();
+          toolPanel = null;
+          toolDrafts.clear();
+          scopedFilters.clear();
           s = initial();
           events = [];
           loadError = "";
@@ -518,10 +528,10 @@ if (live) {
 }
 if (location.hash === "#prototype" || document.documentElement.dataset.entry === "prototype") page = "helper";
 if (location.hash === "#tools" || (!location.hash && document.documentElement.dataset.entry === "tools")) page = "tools";
-if (document.documentElement.dataset.entry === "department" && !location.hash) page = "department";
 window.addEventListener("hashchange", () => {
   if (location.hash === "#prototype") go("helper");
   else if (location.hash === "#tools") go("tools");
 });
+scopeStart();
 render();
 wmInit();

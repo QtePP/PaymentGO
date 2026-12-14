@@ -10,23 +10,36 @@ export function flowSample() {
     ["limit", "额度校验服务", "风控", "java"],
     ["pay", "快捷支付服务", "支付业务", "java"],
   ].map(([id, name, area, type]) => ({ id, name, area, type, ...origin }));
-  const items = [
-    [
-      "SR-DEMO-217",
-      "弱网时隐藏过期的通勤路况",
-      "test",
-      ["commute", "cards"],
-      [
-        ["proposal", "PRD · r3"],
-        ["design", "SE · v2.0"],
-        ["api", "通勤卡片响应 · v2"],
-        ["spec", "缓存边界 · r3"],
-        ["ark", "过期态交互"],
-        ["java", "估时有效期"],
-        ["apiTest", "目标断言回读不一致", "blocked"],
-        ["appTest", "端侧核验材料", "review"],
-      ],
+  const examples = {
+    "AR-DEMO-304": [
+      "短时间内多次刷新同一路线时，端侧共用一次查询结果。",
+      "连续刷新同一路线只发起一次查询。改变目的地后应独立请求。",
     ],
+    "SR-DEMO-226": [
+      "早高峰卡片按用户当前时区展示，跨时区后重新计算可见时段。",
+      "分别核对起止时刻、切换时区和跨日后的展示。",
+    ],
+    "AR-DEMO-311": [
+      "同一访问中，卡片的每个实例独立计一次有效曝光。",
+      "刷新不重复计数，新实例及下一次访问分别计数。",
+    ],
+    "SR-DEMO-248": [
+      "根据用户当前场景确定卡片顺序，保留固定卡片位置。",
+      "通勤模式切换时核对卡片顺序，同分项保持稳定。",
+    ],
+    "SR-DEMO-252": [
+      "在卡包显示快捷支付可用额度，额度不可用时给出明确提示。",
+      "核对零额度、限额临界值、接口超时与重新加载。",
+    ],
+    "AR-DEMO-342": [
+      "支付失败时区分失败原因，避免重复上报。",
+      "按失败码核对事件，关闭并重开页面时不得重复上报同笔失败。",
+    ],
+    "SR-DEMO-261": ["返回桌面时恢复上次使用的卡片。", "已移除或不可用的卡片不会恢复。"],
+  };
+  const items = [
+    // This ticket uses the original, editable model. Its live stage comes from the exercise.
+    ["SR-DEMO-217", "通勤路况卡片", null, ["commute", "cards"], []],
     [
       "AR-DEMO-304",
       "合并同一路线的重复刷新请求",
@@ -99,6 +112,8 @@ export function flowSample() {
     title,
     stage,
     serviceIds,
+    goal: examples[id]?.[0],
+    check: examples[id]?.[1],
     ...origin,
     artifacts: docs.map(([kind, ref, status = "ready"], i) => ({
       kind,

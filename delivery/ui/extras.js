@@ -16,13 +16,17 @@ function scenesPanel() {
   );
 }
 let helperPrototype;
+const prototypeScopes = new Set();
 function prototypeScope(role) {
-  return JSON.stringify(["delivery", requestedScene, params.get("room"), role]);
+  const key = JSON.stringify(["delivery", requestedScene, params.get("room"), role, selection.ids]);
+  prototypeScopes.add(key);
+  return key;
 }
 function resetHelperPrototypes() {
   helperPrototype?.dispose();
   helperPrototype = undefined;
-  for (const role of Object.keys(roles)) window.PaymentGoPrototype.clearScope(prototypeScope(role));
+  for (const key of prototypeScopes) window.PaymentGoPrototype.clearScope(key);
+  prototypeScopes.clear();
 }
 function helperView() {
   const chat = el("helper-prototype");
