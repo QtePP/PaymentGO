@@ -2116,555 +2116,255 @@ summary {
   }
 }
 
-/* Shared shell, two orientations of the same work. */
-nav .flow-demo-label {
-  margin-top: 4px;
-}
-nav button.workspace {
-  justify-content: space-between;
-}
-.rf-select,
-.rf-search,
-.rf-heading,
-.rf-filters,
-.rf-group,
-.rf-links,
-.rf-type-line,
-.rf-type,
-.rf-doc,
-.rf-state,
-.rf-cell,
-.rf-reason,
-.rf-limit {
+/* The two context controls fit inside the existing breadcrumb. */
+.scope-pair,
+.scope-button,
+.scope-end,
+.scope-search {
   display: flex;
   align-items: center;
-  gap: 9px;
 }
-.rf-select {
-  position: relative;
-  background: white;
-  border: 1px solid #d9dfe8;
-  padding: 0 10px;
-  border-radius: 7px;
-  margin-bottom: 18px;
-  color: var(--sub);
-}
-.rf-select > svg {
-  pointer-events: none;
-  position: absolute;
-}
-.rf-select > svg:last-child {
-  right: 10px;
-}
-.rf-select select {
-  width: 100%;
-  border: 0;
-  background: transparent;
-  font: inherit;
-  font-weight: 550;
-  appearance: none;
-  padding: 8px 20px 8px 26px;
-  color: var(--ink);
-  cursor: pointer;
-  text-overflow: ellipsis;
-}
-.rf-select select:focus-visible {
-  outline: 2px solid #6698f8;
-  outline-offset: 3px;
-}
-.rf-portal {
-  gap: 9px;
-  font-size: 13px;
-}
-.rf-portal svg:last-child {
-  color: #8290a5;
-  margin-left: auto;
-}
-.rf-foot {
-  padding: 12px 15px;
-  border-top: 1px solid var(--line);
-}
-.rf-foot button {
-  width: 100%;
-  justify-content: flex-start;
-  padding: 8px 12px;
-  gap: 10px;
-}
-.rf-heading {
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 4px 0 20px;
-}
-.rf-heading h1 {
-  margin-right: auto;
-}
-.rf-search {
-  padding: 0 11px;
-  border: 1px solid #d9dfe8;
-  border-radius: 7px;
-  color: var(--dim);
-}
-.rf-search:focus-within {
-  outline: 2px solid #6698f8;
-  outline-offset: 1px;
-}
-.rf-search input {
-  border: 0;
-  padding: 7px 0;
-  outline: 0;
-  color: var(--ink);
-  font-size: 13px;
-  width: 213px;
-}
-.rf-search input::placeholder {
-  color: var(--dim);
-}
-.rf-filters {
-  flex-wrap: wrap;
-  gap: 1px 12px;
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 20px;
-}
-.rf-filters button {
-  padding: 6px 5px 12px;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  border-radius: 0;
-  color: var(--sub);
-}
-.rf-filters button span {
-  color: var(--dim);
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
-}
-.rf-filters button.rf-chosen {
-  color: var(--blue);
-  font-weight: 600;
-  border-bottom-color: var(--accent);
-}
-.rf-filters .rf-clear {
-  margin: 0 0 6px auto;
-  padding: 3px 8px;
-  min-height: 28px;
-  font-size: 12px;
-  background: var(--wash);
-  color: var(--blue);
-  border-radius: 5px;
-}
-.rf-unavailable {
-  padding: 90px 12px;
-  display: grid;
-  justify-items: center;
-  gap: 14px;
-  text-align: center;
-}
-.rf-unavailable > svg {
-  color: var(--blue);
-}
-.rf-limit {
-  background: var(--wash);
-  margin-bottom: 15px;
-  padding: 10px 14px;
-  color: var(--sub);
-  border-radius: 7px;
-}
-.rf-split {
-  display: grid;
-  grid-template-columns: minmax(260px, 32%) minmax(0, 1fr);
-  gap: clamp(20px, 3vw, 48px);
-}
-.rf-list {
-  border-right: 1px solid var(--line);
-  padding-right: 18px;
-  max-height: max(360px, calc(100vh - 270px));
-  overflow: auto;
-}
-.rf-item {
-  display: flex;
-  width: 100%;
-  justify-content: flex-start;
-  margin: 0 0 5px;
-  gap: 12px;
-  text-align: left;
-  padding: 14px 12px;
-}
-.rf-item[aria-pressed="true"] {
-  background: var(--wash);
-  color: var(--blue);
-}
-.rf-type {
-  width: 33px;
-  height: 33px;
-  flex-shrink: 0;
-  color: var(--dim);
-  background: #f1f4f8;
-  border-radius: 8px;
-  justify-content: center;
-}
-.rf-item[aria-pressed="true"] .rf-type {
-  background: #dbe9ff;
-  color: var(--accent);
-}
-.rf-item > span:nth-child(2) {
-  margin-right: auto;
-}
-.rf-item b,
-.rf-task b,
-.rf-subject b {
-  font-size: 14px;
-  display: block;
-  overflow-wrap: anywhere;
-}
-.rf-item small,
-.rf-task small,
-.rf-subject small,
-.rf-doc small {
-  display: block;
-  line-height: 1.5;
-  margin-top: 3px;
-  overflow-wrap: anywhere;
-}
-.rf-alert {
-  color: #be3833;
-}
-.rf-count {
-  font-size: 13px;
-  color: var(--dim);
-}
-.rf-info {
-  padding: 8px 0;
-}
-.rf-type-line,
-.rf-meta,
-.rf-note {
-  font-size: 12px;
-  color: var(--dim);
-  overflow-wrap: anywhere;
-}
-.rf-info h2 {
-  margin: 7px 0 12px;
-  font-size: 23px;
-  overflow-wrap: anywhere;
-}
-.rf-links {
-  flex-wrap: wrap;
-  gap: 7px;
-  margin: 13px 0 21px;
-  color: var(--dim);
-  font-size: 13px;
-}
-.rf-link {
-  border: 1px solid var(--line);
-  color: var(--sub);
-  font-size: 12px;
-  padding: 4px 8px;
-  min-height: 29px;
-  overflow-wrap: anywhere;
-}
-.rf-link svg {
-  width: 14px;
-}
-.rf-link:hover {
-  color: var(--blue);
-}
-.rf-group {
-  justify-content: space-between;
-  margin-top: 24px;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--line);
-}
-.rf-task {
-  width: 100%;
-  justify-content: space-between;
-  text-align: left;
-  padding: 16px 6px 15px 0;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  border-radius: 0;
-}
-.rf-task > svg,
-.rf-columns > svg {
-  color: var(--dim);
-}
-.rf-task b {
-  margin: 4px 0 6px;
-  font-size: 15px;
-}
-.rf-task small.rf-reason {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  color: var(--sub);
-}
-.rf-task:hover,
-.rf-columns:hover {
-  background: #f7f9fc;
-}
-.rf-info > .rf-meta {
-  margin: 17px 0;
-}
-.rf-state,
-.rf-unknown {
-  display: inline-flex;
-  gap: 5px;
-  white-space: nowrap;
-  color: var(--dim);
-  font-size: 12px;
-}
-.rf-blocked {
-  color: #b53130;
-}
-.rf-review {
-  color: #955404;
-}
-.rf-working {
-  color: var(--blue);
-}
-.rf-ready {
-  color: var(--teal);
-}
-.rf-columns {
-  display: grid;
-  width: 100%;
-  grid-template-columns: minmax(235px, 2.7fr) repeat(5, minmax(86px, 1fr)) 18px;
-  align-items: center;
+.scope-pair,
+.scope-end {
   gap: 6px;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  padding: 13px 8px;
-  text-align: left;
-  border-radius: 0;
-}
-.rf-titles {
-  padding-block: 8px;
   color: var(--dim);
-  font-size: 13px;
-  background: #f6f8fb;
-}
-.rf-subject {
-  padding-right: 10px;
-}
-.rf-subject b {
-  margin: 4px 0;
-}
-.rf-cell {
-  display: grid;
-  justify-items: start;
-  gap: 3px;
-}
-.rf-cell small {
-  display: none;
-}
-.rf-current {
-  position: relative;
-}
-.rf-cell .rf-ready {
-  color: var(--dim);
-}
-.rf-cell .rf-ready svg {
-  color: var(--teal);
-}
-.rf-unknown {
-  font-size: 15px;
-  color: #7c889a;
-  padding-left: 5px;
-}
-.rf-current:after {
-  content: "";
-  height: 2px;
-  width: 19px;
-  position: absolute;
-  bottom: -6px;
-  background: #85a8e5;
-}
-.rf-note {
-  margin-top: 15px;
-}
-.rf-stage {
-  display: grid;
-  grid-template-columns: 66px minmax(0, 1fr);
-  gap: 14px;
-  border-top: 1px solid var(--line);
-  padding: 11px 0;
-  font-size: 13px;
-}
-.rf-doc {
-  align-items: baseline;
-  justify-content: space-between;
-  overflow-wrap: anywhere;
-}
-.rf-doc + .rf-doc {
-  margin-top: 10px;
-}
-.rf-doc small {
-  margin-top: 2px;
-}
-.rf-source {
-  font-variant-numeric: tabular-nums;
-}
-.rf-quick {
-  display: none;
-}
-@media (max-width: 1120px) {
-  .rf-quick {
-    display: flex;
-    align-items: center;
-    background: #f1f4f8;
-    border-radius: 8px;
-    padding: 3px;
-    width: fit-content;
-    margin-bottom: 18px;
-  }
-  .rf-quick button {
-    min-width: 70px;
-    padding: 4px 12px;
-    min-height: 29px;
-    color: var(--sub);
-  }
-  .rf-quick button[aria-pressed="true"] {
-    background: #fff;
-    color: var(--blue);
-    font-weight: 600;
-    box-shadow: 0 1px 3px #1b2c4b1a;
-  }
-}
-@media (max-width: 870px) {
-  .rf-split {
-    grid-template-columns: 1fr;
-    gap: 15px;
-  }
-  .rf-list {
-    display: flex;
-    gap: 7px;
-    border: 0;
-    border-bottom: 1px solid var(--line);
-    padding: 0 0 8px;
-  }
-  .rf-item {
-    width: auto;
-    max-width: 95%;
-    flex: none;
-    margin: 0;
-    padding: 8px 11px;
-    gap: 9px;
-  }
-  .rf-item b,
-  .rf-item small {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .rf-item .rf-type {
-    display: none;
-  }
-  .rf-info h2 {
-    font-size: 20px;
-  }
-  .rf-matrix .rf-titles {
-    display: none;
-  }
-  .rf-matrix .rf-columns {
-    position: relative;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 10px 5px;
-    padding: 15px 2px;
-  }
-  .rf-subject {
-    grid-column: 1/-1;
-    padding-right: 20px;
-  }
-  .rf-columns > svg {
-    position: absolute;
-    right: 3px;
-    top: 35px;
-  }
-  .rf-cell {
-    display: grid;
-    gap: 3px;
-  }
-  .rf-cell small {
-    display: block;
-  }
-  .rf-filters {
-    margin-bottom: 10px;
-  }
-}
-@media (max-width: 600px) {
-  .rf-heading {
-    gap: 11px;
-    margin-bottom: 11px;
-  }
-  .rf-search {
-    width: 100%;
-    order: 3;
-  }
-  .rf-search input {
-    width: 100%;
-  }
-  .rf-filters {
-    gap: 0 6px;
-  }
-  .rf-filters button {
-    font-size: 12px;
-    padding: 5px 1px 10px;
-    gap: 4px;
-  }
-  .rf-filters .rf-clear {
-    margin: 4px 0;
-  }
-  .rf-cell svg {
-    display: none;
-  }
-  .rf-stage {
-    grid-template-columns: 1fr;
-    gap: 5px;
-  }
-  .rf-stage > b {
-    color: var(--blue);
-  }
-  .rf-stage .rf-doc {
-    gap: 8px;
-  }
-  .rf-links {
-    margin: 12px 0 15px;
-  }
-  .rf-group {
-    margin-top: 13px;
-  }
-  .rf-nav .brand {
-    min-height: 54px;
-  }
-}
-.rf-meta,
-.rf-portal,
-.rf-subject,
-.rf-heading,
-.rf-item > span,
-.rf-task > span,
-.rf-doc > span,
-.rf-type-line {
   min-width: 0;
 }
-.rf-type-line,
-.rf-subject,
-.rf-item > span,
-.rf-task > span,
-.rf-doc > span,
-.rf-filters .rf-clear,
-#workspace-header > b {
-  overflow-wrap: anywhere;
-}
-#workspace-header > b {
+.scope-button {
+  padding: 4px 7px;
+  min-height: 30px;
+  gap: 6px;
   white-space: nowrap;
+  color: var(--sub);
+  min-width: 0;
+  font-size: 13px;
+  border-radius: 6px;
+}
+.scope-button:hover,
+.scope-button[aria-expanded="true"] {
+  background: var(--wash);
+  color: var(--blue);
+}
+.scope-button .scope-value {
+  color: var(--ink);
+  font-weight: 500;
   overflow: hidden;
   text-overflow: ellipsis;
+  max-width: clamp(120px, 15vw, 280px);
 }
-dialog.wide .dhead h2 {
+.scope-label {
+  font-size: 12px;
+  color: var(--dim);
+}
+.scope-pair > .ic {
+  color: #8995a9;
+}
+.scope-caption {
+  font: inherit;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  max-width: min(40vw, 260px);
+}
+.idline:has(.scope-caption) {
+  flex-wrap: wrap;
   overflow-wrap: anywhere;
-  min-width: 0;
 }
-dialog.wide .dhead .iconbtn {
-  flex: none;
+.scope-refresh {
+  padding: 5px 7px;
+  color: var(--sub);
+}
+#workspace-header > b {
+  white-space: nowrap;
+}
+#scope-picker {
+  position: fixed;
+  inset: auto auto auto 8px;
+  top: 58px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #dae1eb;
+  border-radius: 10px;
+  color: var(--ink);
+  background: white;
+  width: min(368px, calc(100vw - 16px));
+  max-height: calc(100dvh - 74px);
+  overflow: hidden;
+  box-shadow:
+    0 5px 30px #10264d1a,
+    0 2px 6px #10264d09;
+}
+#scope-picker:popover-open {
+  display: flex;
+  flex-direction: column;
+}
+.scope-search {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  color: var(--dim);
+  gap: 10px;
+}
+.scope-search input {
+  border: none;
+  outline: 0;
+  min-width: 0;
+  flex: 1;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.scope-search input::placeholder {
+  color: var(--dim);
+}
+.scope-search:focus-within {
+  border-color: #aac4ee;
+}
+.scope-options {
+  padding: 5px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  max-height: min(535px, calc(100dvh - 128px));
+}
+.scope-subhead {
+  font-size: 12px;
+  color: var(--dim);
+  padding: 11px 10px 5px;
+  border-top: 1px solid var(--line);
+  margin-top: 5px;
+}
+.scope-option {
+  width: 100%;
+  padding: 9px 10px;
+  text-align: left;
+  gap: 11px;
+  justify-content: flex-start;
+  border-radius: 6px;
+}
+.scope-option > .ic {
+  color: var(--dim);
+}
+.scope-option span {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.scope-option b {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+}
+.scope-option small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.35;
+}
+.scope-option[aria-pressed="true"] {
+  color: var(--blue);
+  background: var(--wash);
+}
+.scope-option[aria-pressed="true"] > .ic {
+  color: var(--blue);
+}
+.scope-option:focus-visible {
+  outline: 2px solid #6596ec;
+  outline-offset: -2px;
+}
+.scope-title h1,
+.scope-detail,
+.scope-detail .linebtn span,
+.scope-detail .kv span,
+.scope-detail .first,
+.task.scope-story {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.scope-title .idline {
+  overflow-wrap: anywhere;
+}
+.scope-detail .linebtn .spacer {
+  flex: 1 0 0;
+}
+.scope-detail .focusbox .actions {
+  flex-wrap: wrap;
+}
+.workspace {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1030px) {
+  #workspace-header .crumb {
+    display: none;
+  }
+  .scope-pair {
+    gap: 3px;
+  }
+}
+@media (max-width: 860px) {
+  .scope-button .scope-value {
+    max-width: 114px;
+  }
+  .scope-label {
+    display: none;
+  }
+  .scope-button {
+    padding-inline: 3px;
+    gap: 3px;
+  }
+}
+@media (max-width: 715px) {
+  .scope-label {
+    display: block;
+  }
+  .scope-button .scope-value,
+  .scope-pair > .ic {
+    display: none;
+  }
+  .scope-button {
+    padding: 5px 3px;
+    gap: 3px;
+  }
+  .scope-label {
+    color: var(--ink);
+    font-size: 13px;
+  }
+  #workspace-header {
+    gap: 6px;
+  }
+}
+@media (max-width: 450px) {
+  .scope-end {
+    display: none;
+  }
+  #workspace-header .spacer {
+    min-width: 0;
+  }
+  #workspace-header .user {
+    gap: 3px;
+  }
+  #workspace-header .dim {
+    padding-inline: 0;
+    margin-right: 0;
+  }
+  #workspace-header .scope-button {
+    gap: 1px;
+    padding: 4px 2px;
+  }
+  #workspace-header .scope-pair {
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  #workspace-header .user .avatar {
+    display: none;
+  }
+}
+@media (max-width: 370px) {
+  #workspace-header:not(:has(.wm-top)) .dim {
+    display: none;
+  }
+  #workspace-header {
+    gap: 4px;
+  }
 }
 
 .test-design,
@@ -4162,6 +3862,7 @@ button:disabled {
   </div>
 </div>
 <dialog id="modal" aria-labelledby="dialogTitle"></dialog>
+<div id="scope-picker" popover="auto" role="dialog" aria-label="切换服务和需求"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <noscript>请在开启 JavaScript 的浏览器中查看演练。</noscript>
 <script>
@@ -5010,7 +4711,7 @@ ${states.map(item => `body:has(#${item.id}:checked) .${item.id}{display:block}`)
       say(turns.length > 1 ? "已导入 " + turns.length + " 个原型，可在上方切换。" : "");
     }
     function example(variant, prompt) {
-      const row = window.PaymentGoExamples[variant](context);
+      const row = variant === "requirement" ? context.requirementPreview : window.PaymentGoExamples[variant](context);
       append([{...row, variant, prompt: prompt || row.prompt, intro: "本地示例 · " + row.intro}]);
     }
     function receive(text, allowHTML = false, filename = "", incoming = false) {
@@ -9317,26 +9018,32 @@ const jump = (k, style = "primary") =>
 const flag = () =>
   tag(status(s), s.ask || s.plan ? "amber" : failures(s).length ? "red" : !next(s).length ? "amber" : "blue");
 let toolPanel, toolOwner;
+const toolDrafts = new Map();
 function renderTools() {
   const node = el("tool-plan");
-  node.hidden = page !== "tools";
-  if (toolPanel && (node.hidden || toolOwner !== who)) {
+  node.hidden = page !== "tools" || !selection?.item;
+  if (toolPanel && (node.hidden || toolOwner !== workKey())) {
+    if (!companyWorkspace) toolDrafts.set(toolOwner, node.querySelector('[data-pgt="task"]').value);
     toolPanel.dispose();
     toolPanel = null;
   }
   if (!node.hidden && !toolPanel) {
-    toolOwner = who;
-    toolPanel = window.PaymentGoToolPlan.mount(node);
+    toolOwner = workKey();
+    const task = toolDrafts.get(toolOwner) ?? (originalTicket() ? undefined :
+      "核对 " + selection.item.id + " 的测试报告，检查用例与构建是否一致");
+    toolPanel = window.PaymentGoToolPlan.mount(node, { task });
   }
 }
 function render() {
-  if (page === "department") return renderDepartment();
+  hidePicker();
+  const exercise = originalTicket();
+  const area = selection?.service?.area || (selection ? "全部服务" : "终端云服务");
   const menu = (names) =>
     names
       .map((p) =>
         btn(
           nav[p][0] +
-            (p === "mine" && pending(s, who).length ? `<b class="num">${pending(s, who).length}</b>` : ""),
+            (p === "mine" && exercise && pending(s, who).length ? `<b class="num">${pending(s, who).length}</b>` : ""),
           "page:" + p,
           p === page ? "on" : "",
           nav[p][1],
@@ -9350,29 +9057,30 @@ function render() {
  <aside class="${mobileNav ? "reveal" : ""}">
  <div class="brand">${brand}</div>
  <nav aria-label="工作台">
- ${btn("终端云服务" + icon("ChevronsUpDown", 15), "flow-home", "workspace", "Network")}
- <span class="label flow-demo-label">鸿蒙负一屏 · 演练</span>${menu(slice(0, 6))}
+ <div class="workspace">${icon("FolderOpen", 17)} ${safe(area)}</div>${menu(slice(0, 6))}
  <span class="label">交付物</span>${menu(slice(6))}
- <span class="label">模拟角色</span>
+ ${companyWorkspace ? "" : `<span class="label">模拟角色</span>
  <div class="members">${Object.keys(roles)
    .map((r) =>
      btn(
        person(r) +
-         `<span>${roleName(r)}</span><small>${roles[r][1]}</small>${pending(s, r).length ? '<span class="dot" title="有待办"></span>' : ""}`,
+         `<span>${roleName(r)}</span><small>${roles[r][1]}</small>${exercise && pending(s, r).length ? '<span class="dot" title="有待办"></span>' : ""}`,
        "role:" + r,
        who === r ? "current" : "",
        "",
        `aria-pressed="${r === who}"`,
      ),
    )
-   .join("")}</div>
+   .join("")}</div>`}
  </nav>
- <div class="foot">${btn("演练场景", "scenes", "plain", "Play")}${live ? "" : mini("重置演练", "reset", "RotateCcw")}</div>
+ <div class="foot">${companyWorkspace ? btn("企业门户", "scope-portals", "plain", "ExternalLink") :
+   btn("演练场景", "scenes", "plain", "Play") + (live ? "" : mini("重置演练", "reset", "RotateCcw"))}</div>
  </aside>`;
   el("workspace-header").innerHTML = `
- ${mini("展开导航", "nav", "Menu")}<span class="crumb"><span>终端云服务</span>${icon("ChevronRight", 14)}<span>鸿蒙负一屏</span>${icon("ChevronRight", 14)}</span><b>${nav[page][0]}</b>
- <div class="spacer"></div>${wmNative ? wmTop() : btn(live ? (online ? "多人演练" : "同步中") : "离线演练", "help", "dim", "Monitor")}
- ${btn(person(who) + roleName(who) + icon("ChevronDown", 14), "roles", "user", "", 'aria-label="切换模拟角色"')}`;
+ ${mini("展开导航", "nav", "Menu")}<span class="crumb"><span>终端云服务</span>${icon("ChevronRight", 14)}</span>${scopeButtons()}<span class="scope-end">${icon("ChevronRight", 14)}</span><b>${nav[page][0]}</b>
+ <div class="spacer"></div>${wmNative ? wmTop() : companyWorkspace ? "" : btn(live ? (online ? "多人演练" : "同步中") : "离线演练", "help", "dim", "Monitor")}
+ ${companyWorkspace ? btn("", "scope-refresh", "scope-refresh", "RefreshCw", 'aria-label="刷新需求" title="刷新需求"') : btn(person(who) + roleName(who) + icon("ChevronDown", 14), "roles", "user", "", 'aria-label="切换模拟角色"')}`;
+  if (!exercise) return renderScopedPage();
   el("workspace-heading").innerHTML = `
  ${loadError ? `<div class="notice red">${safe(loadError)}${live ? "" : btn("重置", "reset", "plain")}</div>` : ""}
  ${
@@ -9380,7 +9088,7 @@ function render() {
      ? '<div class="pgt-shell"><h1>工具选择</h1></div>'
      : page === "memory"
      ? wmHeader()
-     : `<div class="headline"><div><div class="idline">WiseDevOps<span></span>${ticket}</div>
+     : `<div class="headline"><div><div class="idline">WiseDevOps<span></span>${ticket}${scopeCaption()}</div>
  <h1>${page === "tracking" ? "端侧打点核验" : "通勤路况卡片"} ${flag()}</h1></div>
  <div class="toolbar">${btn("导出交付物", "export", "outline", "Download")}${btn("WeLink 预览", "card", "outline", "MessageCircle")}</div></div>`
  }`;
@@ -9398,7 +9106,6 @@ function render() {
   wmPaintBar();
 }
 function go(to) {
-  if (page === "department" && to !== page) leaveDepartment();
   if (page === "helper" && to !== "helper") helperPrototype?.collapse();
   if ((location.hash === "#prototype" && to !== "helper") || (location.hash === "#tools" && to !== "tools")) {
     history.replaceState(history.state, "", location.href.split("#")[0]);
@@ -9703,23 +9410,36 @@ function flowSample() {
     ["limit", "额度校验服务", "风控", "java"],
     ["pay", "快捷支付服务", "支付业务", "java"],
   ].map(([id, name, area, type]) => ({ id, name, area, type, ...origin }));
-  const items = [
-    [
-      "SR-DEMO-217",
-      "弱网时隐藏过期的通勤路况",
-      "test",
-      ["commute", "cards"],
-      [
-        ["proposal", "PRD · r3"],
-        ["design", "SE · v2.0"],
-        ["api", "通勤卡片响应 · v2"],
-        ["spec", "缓存边界 · r3"],
-        ["ark", "过期态交互"],
-        ["java", "估时有效期"],
-        ["apiTest", "目标断言回读不一致", "blocked"],
-        ["appTest", "端侧核验材料", "review"],
-      ],
+  const examples = {
+    "AR-DEMO-304": [
+      "短时间内多次刷新同一路线时，端侧共用一次查询结果。",
+      "连续刷新同一路线只发起一次查询。改变目的地后应独立请求。",
     ],
+    "SR-DEMO-226": [
+      "早高峰卡片按用户当前时区展示，跨时区后重新计算可见时段。",
+      "分别核对起止时刻、切换时区和跨日后的展示。",
+    ],
+    "AR-DEMO-311": [
+      "同一访问中，卡片的每个实例独立计一次有效曝光。",
+      "刷新不重复计数，新实例及下一次访问分别计数。",
+    ],
+    "SR-DEMO-248": [
+      "根据用户当前场景确定卡片顺序，保留固定卡片位置。",
+      "通勤模式切换时核对卡片顺序，同分项保持稳定。",
+    ],
+    "SR-DEMO-252": [
+      "在卡包显示快捷支付可用额度，额度不可用时给出明确提示。",
+      "核对零额度、限额临界值、接口超时与重新加载。",
+    ],
+    "AR-DEMO-342": [
+      "支付失败时区分失败原因，避免重复上报。",
+      "按失败码核对事件，关闭并重开页面时不得重复上报同笔失败。",
+    ],
+    "SR-DEMO-261": ["返回桌面时恢复上次使用的卡片。", "已移除或不可用的卡片不会恢复。"],
+  };
+  const items = [
+    // This ticket uses the original, editable model. Its live stage comes from the exercise.
+    ["SR-DEMO-217", "通勤路况卡片", null, ["commute", "cards"], []],
     [
       "AR-DEMO-304",
       "合并同一路线的重复刷新请求",
@@ -9792,6 +9512,8 @@ function flowSample() {
     title,
     stage,
     serviceIds,
+    goal: examples[id]?.[0],
+    check: examples[id]?.[1],
     ...origin,
     artifacts: docs.map(([kind, ref, status = "ready"], i) => ({
       kind,
@@ -9804,35 +9526,80 @@ function flowSample() {
   return { state: "ok", mode: "sample", scope: "department", ...origin, services, items };
 }
 
-/** Two views over one catalogue. Only a local file may load the offline fixture. */
-const flowOffline = location.protocol === "file:";
-const flowPortals = {
-  wisedevops: ["WiseDevOps", "GitBranch"],
-  dbox: ["DBOX 文档", "Files"],
-  code: ["代码仓", "CodeXml"],
-  logs: ["日志平台", "History"],
-  apitest: ["云龙 APITest", "FlaskConical"],
-};
-const flowErrors = {
+
+
+/** One local selection over an authorized snapshot. Remember the last requirement per service. */
+function workSelection(board, initial = {}) {
+  const services = flowIndex(board);
+  const requirements = new Map(board.items.map((item) => [item.id, item]));
+  const remembered = new Map();
+  const rows = (id) => (id ? services.get(id).requirements : board.items);
+  let serviceId = services.has(initial.serviceId) ? initial.serviceId : "";
+  let current;
+  function selectService(id, preferred) {
+    if (id !== "" && !services.has(id)) return false;
+    const choices = rows(id);
+    const find = (key) => choices.find((r) => r.id === key);
+    current = find(preferred) || find(remembered.get(id)) || find(current?.id) || choices[0];
+    serviceId = id;
+    if (current) remembered.set(id, current.id);
+    return true;
+  }
+  function selectRequirement(id) {
+    const row = requirements.get(id);
+    if (!row) return false;
+    if (serviceId && !row.serviceIds.includes(serviceId)) serviceId = row.serviceIds[0] || "";
+    current = row;
+    remembered.set(serviceId, id);
+    return true;
+  }
+  selectService(serviceId, initial.requirementId);
+  return {
+    services,
+    selectService,
+    selectRequirement,
+    get service() {
+      return services.get(serviceId);
+    },
+    get item() {
+      return current;
+    },
+    get choices() {
+      return rows(serviceId);
+    },
+    get ids() {
+      return { serviceId, requirementId: current?.id || "" };
+    },
+  };
+}
+
+/** The selectors belong to the existing header. They never change the current module or role. */
+const companyWorkspace =
+  document.documentElement.dataset.entry === "department" && location.protocol !== "file:";
+const scopeKey = cacheKey + ":selection:" + location.pathname;
+const picker = el("scope-picker");
+const scopeErrors = {
   unconfigured: ["尚未接入 WiseDevOps", "请在 Windows 宿主中配置只读数据源，然后刷新。"],
-  unauthenticated: ["未登录 WiseDevOps", "请在独立门户标签完成企业登录，返回后刷新。"],
-  stale: ["WiseDevOps 未登录", "上次登录已过期，请在门户标签重新登录，然后返回工作台刷新。"],
+  unauthenticated: ["未登录 WiseDevOps", "请在独立门户标签完成企业登录，然后刷新。"],
+  stale: ["WiseDevOps 未登录", "上次登录已过期，请重新登录。"],
   blocked: ["当前身份无权读取", "请在门户核对组织和访问范围。"],
-  expired: ["数据已过期", "已隐藏上次读取的内容，请刷新获取新快照。"],
+  expired: ["数据已过期", "已隐藏上次读取的内容，请刷新。"],
   unavailable: ["数据暂不可用", "请检查本机服务与企业网络，然后重试。"],
   invalid: ["无法核实数据来源或内容", "请核对读取时间、数据范围与服务关联。"],
 };
-let flowBoard = null,
-  flowCatalog = new Map(),
-  flowTimer,
-  flowVersion = 0;
-let flowView = "services",
-  flowArea = "",
-  flowService = "",
-  flowScope = "",
-  flowQuery = "",
-  flowFilter = "";
-const flowDate = new Intl.DateTimeFormat("zh-CN", {
+let scopeData,
+  selection,
+  scopeRequest = 0,
+  scopeTimer;
+const originalTicket = () => !companyWorkspace && selection?.item?.id === ticket;
+function scopeCaption() {
+  const service = selection.service;
+  if (originalTicket() && service?.id === "commute") return "";
+  const name = service ? service.name + " · " + flowTypes[service.type] : "全部服务";
+  return `<span></span><small class="scope-caption" title="${safe(name)}">${safe(name)}</small>`;
+}
+const workKey = () => JSON.stringify([who, selection?.ids.serviceId, selection?.ids.requirementId]);
+const scopeDate = new Intl.DateTimeFormat("zh-CN", {
   timeZone: "Asia/Shanghai",
   month: "2-digit",
   day: "2-digit",
@@ -9840,346 +9607,569 @@ const flowDate = new Intl.DateTimeFormat("zh-CN", {
   minute: "2-digit",
   hour12: false,
 });
-const flowWhen = (s) =>
-  `<time datetime="${safe(s)}" title="${safe(s)}">${flowDate.format(new Date(s))}</time>`;
-const flowSource = () => (flowOffline ? "演练数据" : "WiseDevOps");
-function flowClearFilters() {
-  flowScope = flowQuery = flowFilter = "";
+const scopeTime = (stamp) =>
+  `<time datetime="${safe(stamp)}" title="${safe(stamp)}">${scopeDate.format(new Date(stamp))}</time>`;
+function scopeStart() {
+  if (companyWorkspace) {
+    if (!wmNative) scopeData = { state: "unconfigured" };
+    else if (document.hidden) scopeData = { state: "hidden" };
+    else void readWorkspace();
+    return;
+  }
+  scopeData = flowSample();
+  let initial;
+  try {
+    if (!live) initial = JSON.parse(sessionStorage.getItem(scopeKey));
+  } catch (error) {
+    // This tab can still switch using the in-memory sample.
+  }
+  if (
+    !scopeData.items.some(
+      (r) =>
+        r.id === initial?.requirementId &&
+        (initial.serviceId === "" || r.serviceIds.includes(initial.serviceId)),
+    )
+  )
+    initial = { serviceId: "commute", requirementId: ticket };
+  selection = workSelection(scopeData, initial);
 }
-function leaveDepartment() {
-  clearTimeout(flowTimer);
-  flowVersion++;
-  if (dialogCtx?.flow) closePanel();
-  if (!flowOffline) {
-    flowBoard = null;
-    flowCatalog.clear();
-    flowArea = flowService = "";
-    flowClearFilters();
+function resetScope() {
+  if (companyWorkspace) return;
+  selection = workSelection(scopeData, { serviceId: "commute", requirementId: ticket });
+  if (!live) {
+    try {
+      sessionStorage.removeItem(scopeKey);
+    } catch (error) {
+      storageOK = false;
+    }
   }
 }
-function flowCheckExpiry() {
-  if (flowOffline || flowBoard?.state !== "ok" || Date.parse(flowBoard.expiresAt) > Date.now()) return false;
-  leaveDepartment();
-  flowBoard = { state: "expired" };
+function clearCompanyScope(state) {
+  clearTimeout(scopeTimer);
+  scopeRequest++;
+  scopedFilters.clear();
+  hidePicker();
+  if (dialogCtx?.scope) closePanel();
+  selection = null;
+  scopeData = { state };
   render();
+}
+function scopeExpired() {
+  if (!companyWorkspace || scopeData.state !== "ok" || Date.parse(scopeData.expiresAt) > Date.now())
+    return false;
+  clearCompanyScope("expired");
   return true;
 }
-async function flowLoad() {
-  leaveDepartment();
-  const version = flowVersion;
-  flowBoard = { state: "loading" };
-  render();
-  let nextBoard;
+async function readWorkspace() {
+  if (!companyWorkspace || !wmNative || document.hidden) return;
+  const previous = selection?.ids;
+  clearCompanyScope("loading");
+  const request = scopeRequest;
+  let packet;
   try {
-    nextBoard = companyBoard(await wmRequest("wisedevops/board"));
+    packet = companyBoard(await wmRequest("wisedevops/board"));
   } catch (error) {
-    nextBoard = { state: "unavailable" };
+    packet = { state: "unavailable" };
   }
-  if (version !== flowVersion || page !== "department") return;
-  flowBoard = nextBoard;
-  if (flowBoard.state === "ok") {
-    flowCatalog = flowIndex(flowBoard);
-    flowTimer = setTimeout(flowCheckExpiry, Date.parse(flowBoard.expiresAt) - Date.now() + 1);
-    if (flowBoard.scope === "todo" && !flowCatalog.size) flowView = "requirements";
+  if (request !== scopeRequest) return;
+  scopeData = packet;
+  if (packet.state === "ok") {
+    selection = workSelection(packet, previous);
+    scopeTimer = setTimeout(scopeExpired, Date.parse(packet.expiresAt) - Date.now() + 1);
   }
   render();
 }
 document.addEventListener("visibilitychange", () => {
-  if (flowOffline || page !== "department") return;
-  if (document.hidden) {
-    leaveDepartment();
-    flowBoard = { state: "hidden" };
-    render();
-  } else void flowLoad();
+  if (!companyWorkspace || !wmNative) return;
+  if (document.hidden) clearCompanyScope("hidden");
+  else void readWorkspace();
 });
-function flowPortal(id) {
-  if (!Object.hasOwn(flowPortals, id)) return;
-  const [name] = flowPortals[id];
-  const bridge = !flowOffline && wmNative && window.top === window && window.chrome?.webview;
-  if (bridge?.postMessage) {
-    bridge.postMessage({ type: "paymentgo.portal.open", version: 1, portalId: id });
-    toast("已请求宿主打开 " + name + "，请在门户标签确认。");
+
+function scopeButtons() {
+  const control = (key, label, value, detail, off) =>
+    btn(
+      `<span class="scope-label">${label}</span><span class="scope-value">${safe(value)}</span>${icon("ChevronDown", 14)}`,
+      "scope:" + key,
+      "scope-button",
+      "",
+      `id="scope-${key}" aria-label="切换${label}，${safe(detail)}" title="${safe(detail)}" aria-haspopup="dialog" popovertarget="scope-picker" aria-controls="scope-picker" aria-expanded="false" ${off ? "disabled" : ""}`,
+    );
+  const item = selection?.item,
+    name = selection?.service?.name || (selection ? "全部服务" : "未选择");
+  return `<span class="scope-pair">
+  ${control("service", "服务", name, name, !selection?.services.size)}
+  ${icon("ChevronRight", 13)}
+  ${control("requirement", "需求", item?.id || "暂无需求", item ? item.id + " · " + item.title : "暂无需求", !scopeData?.items?.length)}
+  </span>`;
+}
+function hidePicker() {
+  if (picker.matches(":popover-open")) picker.hidePopover();
+  document.querySelectorAll(".scope-button").forEach((b) => b.setAttribute("aria-expanded", "false"));
+  picker.replaceChildren();
+}
+function positionPicker() {
+  const anchor = el("scope-" + picker.dataset.kind);
+  if (!anchor || !picker.matches(":popover-open")) return;
+  const rect = anchor.getBoundingClientRect();
+  if (rect.bottom < 0) return hidePicker();
+  picker.style.left = Math.max(8, Math.min(rect.left - 4, innerWidth - picker.offsetWidth - 8)) + "px";
+  picker.style.top = Math.min(rect.bottom + 5, innerHeight - picker.offsetHeight - 8) + "px";
+}
+window.addEventListener("resize", positionPicker);
+window.addEventListener("scroll", positionPicker, { passive: true });
+picker.addEventListener("toggle", () => {
+  if (!picker.matches(":popover-open")) hidePicker();
+});
+function openScopePicker(kind) {
+  if (!selection || submitting || scopeExpired()) return;
+  const button = el("scope-" + kind),
+    service = kind === "service";
+  if (!button || button.disabled) return;
+  if (picker.matches(":popover-open") && picker.dataset.kind === kind) return hidePicker();
+  hidePicker();
+  const label = service ? "服务" : "需求";
+  picker.dataset.kind = kind;
+  picker.setAttribute("aria-label", "切换" + label);
+  picker.innerHTML = `<label class="scope-search">${icon("Search", 16)}<input type="search" maxlength="120"
+    autocomplete="off" aria-label="搜索${label}" placeholder="${service ? "搜索服务或业务" : "搜索需求名称或单号"}"></label>
+    <div class="scope-options"></div>`;
+  const input = picker.querySelector("input"),
+    list = picker.querySelector(".scope-options");
+  const row = (id, main, info, selected, glyph) =>
+    btn(
+      `${icon(glyph, 16)}<span><b>${safe(main)}</b><small>${safe(info)}</small></span>${selected ? icon("Check", 16) : ""}`,
+      "choose:" + id,
+      "scope-option",
+      "",
+      `aria-pressed="${selected}"`,
+    );
+  function draw() {
+    const query = input.value.trim().toLowerCase();
+    const match = (...fields) => fields.join(" ").toLowerCase().includes(query);
+    if (service) {
+      list.innerHTML =
+        (!query
+          ? row("", "全部服务", scopeData.items.length + " 条需求", !selection.service, "Network")
+          : "") +
+        [...selection.services.values()]
+          .filter((s) => match(s.area, s.name, s.id, flowTypes[s.type]))
+          .map((s) =>
+            row(
+              s.id,
+              s.name,
+              s.area + " · " + flowTypes[s.type] + " · " + s.requirements.length + " 条需求",
+              s.id === selection.service?.id,
+              { ark: "Smartphone", java: "Server", shared: "Box" }[s.type],
+            ),
+          )
+          .join("");
+    } else {
+      const options = scopeData.items.filter((r) =>
+        match(r.id, r.title, ...r.serviceIds.map((id) => selection.services.get(id).name)),
+      );
+      const local = new Set(selection.choices);
+      const itemRow = (r) => {
+        const inScope = local.has(r);
+        const stage =
+          !companyWorkspace && r.id === ticket ? status(s) : flowStages[r.stage]?.[0] || "阶段未核实";
+        const hint =
+          inScope && selection.service
+            ? stage
+            : selection.services.get(r.serviceIds[0])?.name || "待关联服务";
+        return row(r.id, r.title, r.id + " · " + hint, r === selection.item, "FileText");
+      };
+      const more = options.filter((r) => !local.has(r));
+      list.innerHTML =
+        options
+          .filter((r) => local.has(r))
+          .map(itemRow)
+          .join("") +
+        (more.length ? `<div class="scope-subhead">其他需求</div>` + more.map(itemRow).join("") : "");
+    }
+    if (!list.childElementCount) list.innerHTML = `<p class="empty">没有匹配的${label}</p>`;
+    list.scrollTop = 0;
+    positionPicker();
+  }
+  input.oninput = draw;
+  draw();
+  button.setAttribute("aria-expanded", "true");
+  picker.showPopover();
+  positionPicker();
+  input.focus({ preventScroll: true });
+  list.querySelector('[aria-pressed="true"]')?.scrollIntoView({ block: "nearest" });
+}
+picker.addEventListener("keydown", (event) => {
+  if (event.isComposing) return;
+  const rows = [...picker.querySelectorAll(".scope-option")],
+    i = rows.indexOf(event.target);
+  if (event.key === "Escape") {
+    event.preventDefault();
+    event.stopPropagation();
+    hidePicker();
+    el("scope-" + picker.dataset.kind)?.focus({ preventScroll: true });
     return;
   }
-  dialogCtx = { flow: true };
-  openPanel(
-    name,
-    `<p>门户需要 Windows 工作台。使用独立标签登录，返回工作台后再刷新。这里不会收集账号或密码。</p>`,
-    btn("知道了", "close", "outline"),
-  );
-}
-function flowRows() {
-  return flowBoard.items.filter(
-    (item) =>
-      (!flowArea || item.serviceIds.some((id) => flowCatalog.get(id).area === flowArea)) &&
-      (!flowScope || item.serviceIds.includes(flowScope)),
-  );
-}
-const flowIcon = (service) => icon({ ark: "Smartphone", java: "Server", shared: "Box" }[service.type], 18);
-const flowStageLabel = (row) => (row.stage ? flowStages[row.stage][0] : "阶段未核实");
-const flowHas = (r, status) => r.artifacts.some((a) => a.status === status);
-const flowMatches = (r, query) =>
-  [r.id, r.title, ...r.serviceIds.map((k) => flowCatalog.get(k).name)].some((t) =>
-    t.toLowerCase().includes(query),
-  );
-const flowSignal = (item) =>
-  item.artifacts.find((a) => a.status === "blocked") ||
-  item.artifacts.find((a) => a.status === "review") ||
-  item.artifacts.find((a) => a.status === "working");
-function flowPill(status, label = flowStates[status]) {
-  return `<span class="rf-state rf-${status}">${icon({ ready: "CircleCheck", blocked: "CircleAlert", review: "Clock", working: "CircleDot" }[status] || "CircleDashed", 14)}${label}</span>`;
-}
-function flowNavigation() {
-  const areas = [...new Set([...flowCatalog.values()].map((s) => s.area))];
-  const tab = (id, text, glyph) =>
-    btn(
-      text,
-      "flow-view:" + id,
-      flowView === id ? "on" : "",
-      glyph,
-      flowView === id ? 'aria-current="page"' : "",
-    );
-  return `<button tabindex="-1" data-do="nav" aria-label="收起导航" class="curtain ${mobileNav ? "open" : ""}"></button>
-  <aside class="rf-nav ${mobileNav ? "reveal" : ""}">
-  <div class="brand">${brand}</div>
-  <nav aria-label="终端云服务">
-    <label class="rf-select">${icon("FolderOpen")}<select id="rf-area" aria-label="切换业务">
-    <option value="">全部业务</option>${areas.map((area) => `<option value="${safe(area)}" ${flowArea === area ? "selected" : ""}>${safe(area)}</option>`).join("")}</select>${icon("ChevronsUpDown", 15)}</label>
-    ${tab("services", "服务", "Network")}${tab("requirements", "需求", "ListTree")}
-    <span class="label">企业门户</span>
-    ${Object.entries(flowPortals)
-      .map(([id, [name, glyph]]) =>
-        btn(name + icon("ArrowUpRight", 14), "flow-portal:" + id, "rf-portal", glyph),
-      )
-      .join("")}
-  </nav>
-  <div class="rf-foot">${btn("工作记忆", "page:memory", "plain", "BookOpen")}
-  ${btn("交付流程演练", "page:home", "plain", "Play")}</div></aside>`;
-}
-function renderDepartment() {
-  if (!flowBoard) {
-    if (!flowOffline && wmNative && document.visibilityState === "visible") return void flowLoad();
-    if (flowOffline) {
-      flowBoard = flowSample();
-      flowCatalog = flowIndex(flowBoard);
-    } else flowBoard = { state: wmNative ? "hidden" : "unconfigured" };
+  if (!rows.length) return;
+  if (event.key === "Enter" && i < 0) {
+    event.preventDefault();
+    (event.target.value.trim()
+      ? rows[0]
+      : rows.find((r) => r.getAttribute("aria-pressed") === "true") || rows[0]
+    ).click();
+  } else if (["ArrowUp", "ArrowDown"].includes(event.key)) {
+    event.preventDefault();
+    const index = event.key === "ArrowDown" ? (i + 1) % rows.length : i <= 0 ? rows.length - 1 : i - 1;
+    rows[index].focus();
   }
-  el("helper-prototype").hidden = true;
-  renderTools();
-  const services = flowView === "services",
-    state = flowBoard.state;
-  const quick = (key, title) =>
-    btn(title, "flow-view:" + key, "", "", "aria-pressed='" + (key === flowView) + "'");
-  const name = services ? "服务目录" : "需求看板";
-  el("workspace-nav").innerHTML = flowNavigation();
-  el("workspace-header").innerHTML = `${mini("展开导航", "nav", "Menu")}
-    <span class="crumb">终端云服务 ${icon("ChevronRight", 14)}</span><b>${safe(flowArea || "全部业务")}</b>
-    <div class="spacer"></div>${wmNative ? wmTop() : ""}${flowOffline ? tag("演练数据", "amber", "FlaskConical") : tag("企业只读", "blue", "ShieldCheck")}`;
-  document.title = name + " · 终端云服务 · PaymentGo";
-  wmPaintBar();
-  const ready = state === "ok";
-  const source = ready ? `${flowSource()}　${flowWhen(flowBoard.fetchedAt)} 读取 · 北京时间` : "WiseDevOps";
-  const scope =
-    ready && flowBoard.scope === "todo"
-      ? `<div class="rf-limit">仅覆盖当前可见的待办，共 ${flowBoard.todoCount} 条，已识别 ${flowBoard.items.length} 条 SR / AR。部门全量尚未接入。</div>`
-      : "";
-  el("workspace-heading").innerHTML =
-    `<div class="rf-quick" role="group" aria-label="工作台视图">${quick("services", "服务")}${quick("requirements", "需求")}</div><div class="rf-heading"><h1>${name}</h1>
-    ${ready ? `<label class="rf-search">${icon("Search")}<input type="search" id="rf-search" placeholder="搜索服务、单号或需求" aria-label="搜索服务、单号或需求" maxlength="100" value="${safe(flowQuery)}"></label>` : ""}
-    ${wmNative ? btn("刷新", "flow-refresh", "outline", "RefreshCw", state === "loading" ? "disabled" : "") : ""}</div>${scope}`;
-  el("workspace-footer").innerHTML =
-    `<span class="rf-source">${source}</span>${flowOffline ? "　离线演练 · 未连接企业平台" : "　只读 · 不回写平台"}`;
-  if (ready) return flowResult();
-  const [title, detail] = flowErrors[state] || ["正在读取 WiseDevOps", "等待本机数据源响应。"];
-  el("workspace-view").innerHTML =
-    `<section class="rf-unavailable" role="status">${icon("GitBranch", 32)}<h2>${title}</h2><p>${detail}</p>
-  ${["unauthenticated", "stale", "blocked"].includes(state) ? btn("打开 WiseDevOps", "flow-portal:wisedevops", "primary", "ExternalLink") : ""}</section>`;
+});
+function changeScope(kind, id, preferred) {
+  if (!selection || submitting || scopeExpired()) return;
+  const before = workKey();
+  hidePicker();
+  if (kind === "service") selection.selectService(id, preferred);
+  else selection.selectRequirement(id);
+  if (before !== workKey()) {
+    helperPrototype?.collapse();
+    if (!companyWorkspace && !live) {
+      try {
+        sessionStorage.setItem(scopeKey, JSON.stringify(selection.ids));
+      } catch (error) {
+        storageOK = false;
+      }
+    }
+    render();
+  }
+  el("scope-" + kind)?.focus({ preventScroll: true });
 }
-function flowResult() {
-  const q = flowQuery.toLowerCase().trim(),
-    services = flowView === "services";
-  const base = services
-    ? [...flowCatalog.values()].filter(
-        (s) =>
-          (!flowArea || s.area === flowArea) &&
-          (!q ||
-            [s.name, s.area, flowTypes[s.type]].some((v) => v.toLowerCase().includes(q)) ||
-            s.requirements.some((r) => [r.id, r.title].some((v) => v.toLowerCase().includes(q)))),
-      )
-    : flowRows().filter((r) => flowMatches(r, q));
-  const test = (row, f) =>
-    !f ||
-    (f === "unlinked"
-      ? !row.serviceIds.length
-      : services
-        ? row.requirements.some((r) => flowHas(r, f))
-        : flowHas(row, f));
-  const filtered = base.filter((row) => test(row, flowFilter));
-  const filters = [
-    ["", "全部"],
-    ["blocked", services ? "关联受阻需求" : "受阻"],
-    ["review", services ? "关联待评审需求" : "待评审"],
-  ];
-  if (!services && !flowArea && !flowScope) filters.push(["unlinked", "待关联服务"]);
-  const focused = flowCatalog.get(flowScope);
-  const bar = `<div class="rf-filters">${filters.map(([key, label]) => btn(label + `<span>${base.filter((row) => test(row, key)).length}</span>`, "flow-filter:" + key, flowFilter === key ? "rf-chosen" : "", "", `aria-pressed="${flowFilter === key}"`)).join("")}
-    ${focused ? btn(safe(focused.name) + icon("X", 13), "flow-all", "rf-clear", "", "aria-label='清除服务筛选'") : ""}</div>`;
-  const empty =
-    flowFilter || q ? "没有匹配的结果" : services ? "尚未读取到关联服务" : "当前范围没有 SR 或 AR";
-  const fallback = `<div class="rf-unavailable"><h3>${empty}</h3>${
-    flowFilter || q
-      ? btn("清除筛选", "flow-all", "link")
-      : services
-        ? btn("查看需求", "flow-view:requirements", "link", "ListTree")
-        : ""
-  }</div>`;
-  el("workspace-view").innerHTML =
-    `<section class="rf">${bar}${!filtered.length ? fallback : services ? flowServices(filtered) : flowRequirements(filtered)}</section>`;
-  if (services) flowRevealSelection();
-}
-function flowRevealSelection() {
-  const selected = $(".rf-item[aria-pressed=true]");
-  if (!selected) return;
-  const list = selected.parentElement;
-  const x = selected.getBoundingClientRect(),
-    area = list.getBoundingClientRect();
-  if (x.left < area.left || x.right > area.right) list.scrollLeft += x.left - area.left;
-  if (x.top < area.top || x.bottom > area.bottom) list.scrollTop += x.top - area.top;
-}
-window.matchMedia("(max-width: 870px)").addEventListener("change", flowRevealSelection);
-function flowServices(list) {
-  const chosen = list.find((s) => s.id === flowService) || list[0];
-  flowService = chosen.id;
-  const related = chosen.requirements;
-  const links = [...new Set(related.flatMap((r) => r.serviceIds))].filter((id) => id !== chosen.id);
-  const listItem = (s) => {
-    const count = s.requirements.filter((r) => flowHas(r, "blocked")).length;
-    return btn(
-      `<span class="rf-type">${flowIcon(s)}</span><span><b>${safe(s.name)}</b><small>${safe(s.area)}　${flowTypes[s.type]}</small></span>
-      ${count ? `<span class="rf-alert" title="${count} 条需求受阻">${icon("CircleAlert", 15)}</span>` : ""}<span class="rf-count" aria-label="${s.requirements.length} 条需求">${s.requirements.length}</span>`,
-      "flow-service:" + s.id,
-      "rf-item",
-      "",
-      "aria-pressed='" + (chosen.id === s.id) + "'",
+
+/** The original commute exercise owns its editable state. Other tickets show only their own evidence. */
+const scopePortals = {
+  wisedevops: ["WiseDevOps", "GitBranch"],
+  dbox: ["DBOX 文档", "Files"],
+  code: ["代码仓", "CodeXml"],
+  logs: ["日志平台", "History"],
+  apitest: ["云龙 APITest", "FlaskConical"],
+};
+const scopeColors = { blocked: "red", review: "amber", working: "blue", ready: "green" };
+const scopedFilters = new Map();
+const scopeStage = (row) => flowStages[row.stage]?.[0] || "阶段未核实";
+const scopeSource = () => (companyWorkspace ? "WiseDevOps" : "演练数据");
+const scopeStatus = (a) =>
+  tag(a.kind === "baseline" && a.status === "ready" ? "已基线" : flowStates[a.status], scopeColors[a.status]);
+const scopeRefresh = () =>
+  btn("刷新", "scope-refresh", "outline", "RefreshCw", scopeData.state === "loading" ? "disabled" : "");
+const scopeOpen = () => btn("打开 WiseDevOps", "scope-portal:wisedevops", "outline", "ExternalLink");
+function scopeAction(action, arg) {
+  if (action === "scope-refresh") return void readWorkspace();
+  if (action === "scope-portals" && companyWorkspace) {
+    dialogCtx = { scope: true };
+    return openPanel(
+      "企业门户",
+      Object.entries(scopePortals)
+        .map(([id, [title, glyph]]) =>
+          btn(
+            title + '<span class="spacer"></span>' + icon("ArrowUpRight", 15),
+            "scope-portal:" + id,
+            "linebtn",
+            glyph,
+          ),
+        )
+        .join(""),
     );
-  };
-  const ordered = [...related].sort((a, b) => Number(flowHas(b, "blocked")) - Number(flowHas(a, "blocked")));
-  return `<div class="rf-split"><div class="rf-list">${list.map(listItem).join("")}</div>
-    <div class="rf-info"><div class="rf-type-line">${flowIcon(chosen)} ${safe(chosen.area)} / ${flowTypes[chosen.type]}</div>
-    <h2>${safe(chosen.name)}</h2>
-    <div class="rf-links">${links.length ? `<span>共同交付</span>${links.map(flowServiceLink).join("")}` : "尚无跨服务关联"}</div>
-    <div class="rf-group"><h3>关联需求 <small>${related.length}</small></h3>${related.length ? btn("在看板查看" + icon("ArrowRight", 15), "flow-scope:" + chosen.id, "link") : ""}</div>
-    ${ordered.map(flowRelated).join("") || "<p>尚无已关联的需求。</p>"}
-    ${chosen.fetchedAt === flowBoard.fetchedAt ? "" : `<div class="rf-meta">${flowSource()}　${flowWhen(chosen.fetchedAt)} 读取</div>`}
-    </div></div>`;
+  }
+  if (action === "scope-portal" && companyWorkspace && Object.hasOwn(scopePortals, arg)) {
+    if (dialog.open) closePanel();
+    const bridge = wmNative && window.top === window && window.chrome?.webview;
+    if (!bridge?.postMessage) return toast("请在 Windows 工作台打开企业门户。");
+    bridge.postMessage({ type: "paymentgo.portal.open", version: 1, portalId: arg });
+    return toast("已请求宿主打开 " + scopePortals[arg][0] + "。");
+  }
+  if (scopeExpired() || !selection?.item) return;
+  if (action === "scope-service") return changeScope("service", arg, selection.item.id);
+  if (action === "scope-item") return changeScope("requirement", arg);
+  if (action === "scope-filter") {
+    scopedFilters.set(workKey(), arg);
+    return render();
+  }
+  if (action === "scope-doc") {
+    const item = selection.item,
+      a = item.artifacts[Number(arg)];
+    if (!a) return;
+    dialogCtx = { scope: true };
+    openPanel(
+      flowKinds[a.kind],
+      infoRows([
+        ["需求", safe(item.id) + "　" + safe(item.title)],
+        ["引用", safe(a.ref)],
+        ["状态", scopeStatus(a)],
+        ["来源", scopeSource()],
+        ["更新时间", scopeTime(a.updatedAt)],
+        ["读取时间", scopeTime(a.fetchedAt)],
+      ]),
+      btn("返回", "close", "outline") + (companyWorkspace ? scopeOpen() : ""),
+    );
+  }
 }
-function flowServiceLink(id) {
-  const service = flowCatalog.get(id);
-  return btn(flowIcon(service) + safe(service.name), "flow-jump:" + id, "rf-link");
-}
-function flowRelated(r) {
-  const attention = flowSignal(r);
-  return btn(
-    `<span><small>${safe(r.id)}　/　${flowStageLabel(r)}</small><b>${safe(r.title)}</b>
-    ${attention ? `<small class="rf-reason">${flowPill(attention.status)} ${safe(attention.ref)}</small>` : ""}</span>
-    ${icon("ChevronRight", 16)}`,
-    "flow-ticket:" + r.id,
-    "rf-task",
-  );
-}
-function flowRequirements(rows) {
-  const stages = Object.keys(flowStages);
-  const cell = (item, stage) => {
-    const [label, kinds] = flowStages[stage];
-    const docs = item.artifacts.filter((a) => kinds.includes(a.kind));
-    const status = Object.keys(flowStates).find((key) => docs.some((a) => a.status === key));
-    const alsoReview = status === "blocked" && docs.some((a) => a.status === "review");
-    const value = status === "ready" && stage === "baseline" ? "已基线" : flowStates[status];
-    return `<span class="rf-cell ${item.stage === stage ? "rf-current" : ""}"><small>${label}</small>${status ? flowPill(status, value) : '<span class="rf-unknown" aria-label="未核实" title="未核实">—</span>'}${alsoReview ? flowPill("review") : ""}</span>`;
-  };
-  return `<div class="rf-matrix"><div class="rf-columns rf-titles"><span>需求 / 当前阶段</span>${stages.map((k) => `<span>${{ requirement: "PRD", design: "SE 方案" }[k] || flowStages[k][0]}</span>`).join("")}<span></span></div>
-    ${rows
-      .map((item) =>
+function scopeDocuments(row, docs, missing = "暂无已关联的材料") {
+  return (
+    docs
+      .map((a) =>
         btn(
-          `<span class="rf-subject"><small>${safe(item.id)}　·　${flowStageLabel(item)}</small><b>${safe(item.title)}</b>
-      <small>${item.serviceIds.length ? safe(item.serviceIds.map((id) => flowCatalog.get(id).name).join("、")) : "待关联服务"}</small></span>
-      ${stages.map((key) => cell(item, key)).join("")}${icon("ChevronRight", 16)}`,
-          "flow-ticket:" + item.id,
-          "rf-columns",
+          `<span><b>${flowKinds[a.kind]}</b><small>${safe(a.ref)}</small></span><span class="spacer"></span>${scopeStatus(a)}${icon("ChevronRight", 14)}`,
+          "scope-doc:" + row.artifacts.indexOf(a),
+          "linebtn",
+          "FileText",
         ),
       )
-      .join("")}</div>
-    <p class="rf-note">横线表示尚未核实。点击需求查看交付物来源和时间，材料就绪后仍需测试确认。</p>`;
-}
-function flowTicket(id) {
-  const item = flowBoard.items.find((row) => row.id === id);
-  if (!item) return;
-  const detail = (a) => `<div class="rf-doc"><span><b>${flowKinds[a.kind]}</b>　${safe(a.ref)}
-    <small>${flowSource()}　${flowWhen(a.updatedAt)} 更新　${flowWhen(a.fetchedAt)} 读取</small></span>
-    ${flowPill(a.status, a.status === "ready" && a.kind === "baseline" ? "已基线" : flowStates[a.status])}</div>`;
-  const stages = Object.values(flowStages).map(([stage, kinds]) => {
-    const docs = item.artifacts.filter((d) => kinds.includes(d.kind));
-    return `<div class="rf-stage"><b>${stage}</b><div>${docs.map(detail).join("") || "<small>未核实</small>"}</div></div>`;
-  });
-  dialogCtx = { flow: true };
-  openPanel(
-    safe(item.title),
-    `<div class="rf-meta">${safe(item.id)}　·　${flowStageLabel(item)}　·　${flowSource()}　${flowWhen(item.fetchedAt)} 读取</div>
-    <div class="rf-links"><span>关联服务</span>${item.serviceIds.map(flowServiceLink).join("") || "待关联"}</div>
-    ${stages.join("")}<p class="rf-note">时间均为北京时间。报告入库不表示用例已通过，基线状态以平台回读为准。</p>`,
-    btn("返回", "close", "outline") +
-      (!flowOffline ? btn("打开 WiseDevOps", "flow-portal:wisedevops", "primary", "ExternalLink") : ""),
-    "wide",
+      .join("") || `<p class="empty">${missing}</p>`
   );
 }
-function flowAction(action, arg) {
-  if (action === "flow-home") return go("department");
-  if (page !== "department" || flowCheckExpiry()) return;
-  if (action === "flow-refresh" && wmNative && !flowOffline) return void flowLoad();
-  if (action === "flow-portal") return flowPortal(arg);
-  if (action === "flow-view") {
-    flowClearFilters();
-    flowView = arg;
-    mobileNav = false;
-    render();
-    return;
-  }
-  if (flowBoard.state !== "ok") return;
-  if (action === "flow-ticket") return flowTicket(arg);
-  if (action === "flow-filter") flowFilter = arg;
-  if (action === "flow-service" && flowCatalog.has(arg)) flowService = arg;
-  if (action === "flow-all") flowClearFilters();
-  if (action === "flow-scope" && flowCatalog.has(arg)) {
-    flowClearFilters();
-    flowScope = arg;
-    flowView = "requirements";
-  }
-  if (action === "flow-jump" && flowCatalog.has(arg)) {
-    closePanel();
-    flowClearFilters();
-    flowService = arg;
-    if (flowArea && flowCatalog.get(arg).area !== flowArea) flowArea = "";
-    flowView = "services";
-  }
-  render();
-  if (action === "flow-jump" || action === "flow-scope") window.scrollTo(0, 0);
-  if (action === "flow-service" || action === "flow-jump") {
-    const selected = $(".rf-item[aria-pressed=true]");
-    selected?.focus({ preventScroll: true });
+function scopeLinks(row) {
+  const services = row.serviceIds
+    .map((id) => {
+      const entry = selection.services.get(id);
+      return btn(
+        `<span><b>${safe(entry.name)}</b><small>${safe(entry.area)} · ${flowTypes[entry.type]}</small></span>
+      <span class="spacer"></span>${icon(selection.service === entry ? "Check" : "ChevronRight", 15)}`,
+        "scope-service:" + id,
+        "linebtn",
+      );
+    })
+    .join("");
+  const related = selection.choices.filter((r) => r !== row);
+  return `<div class="first">${section("关联服务", "", services || '<p class="empty">待关联服务</p>')}
+    ${
+      related.length
+        ? section(
+            selection.service ? "同服务需求" : "其他需求",
+            "",
+            related
+              .slice(0, 4)
+              .map((r) =>
+                btn(
+                  `<span><b>${safe(r.title)}</b><small>${safe(r.id)}</small></span><span class="spacer"></span>${icon("ChevronRight", 14)}`,
+                  "scope-item:" + r.id,
+                  "linebtn",
+                ),
+              )
+              .join(""),
+          )
+        : ""
+    }</div>`;
+}
+function scopeStories(row) {
+  const filter = scopedFilters.get(workKey()) || "all";
+  const stories = row.artifacts.filter(
+    (a) => sides.includes(a.kind) && (filter === "all" || a.kind === filter),
+  );
+  const lanes = [
+    ["等待依赖", ["pending", "unknown"], "Clock"],
+    ["开发与修复", ["working", "blocked"], "GitPullRequest"],
+    ["待评审", ["review"], "Eye"],
+    ["已就绪", ["ready"], "FileCheck2"],
+  ];
+  return `<div class="bar"><div class="filters">${Object.entries({ all: "全部", ark: "ArkTS", java: "Java" })
+    .map(([id, label]) => selectButton(label, "scope-filter:" + id, filter === id))
+    .join("")}</div><small>${stories.length} 份已关联 Story</small></div>
+    <div class="board">${lanes
+      .map(([label, statuses, glyph]) => {
+        const list = stories.filter((a) => statuses.includes(a.status));
+        return `<section class="lane"><h4>${icon(glyph)}${label}<small>${list.length}</small></h4>
+        ${
+          list
+            .map((a) =>
+              btn(
+                `<span class="taskid">${flowKinds[a.kind]}</span><strong>${safe(a.ref)}</strong>
+          <span class="taskinfo">${safe(row.id)} · ${scopeTime(a.updatedAt)}</span>${scopeStatus(a)}`,
+                "scope-doc:" + row.artifacts.indexOf(a),
+                "task scope-story",
+              ),
+            )
+            .join("") || '<div class="empty">暂无任务</div>'
+        }</section>`;
+      })
+      .join("")}</div>`;
+}
+function scopeAssistant(row) {
+  if (companyWorkspace) return;
+  const chat = el("helper-prototype");
+  chat.hidden = false;
+  helperPrototype = window.PaymentGoPrototype.mount(chat, {
+    scope: prototypeScope(who),
+    variant: "requirement",
+    title: nav.helper[0],
+    requirementPreview: {
+      title: row.title,
+      prompt: "查看 " + row.id + " 的需求和验收条件",
+      intro: "可编辑本地需求卡片，或导入 DSH 回复。",
+      html: `<article style="font:14px/1.7 system-ui;color:#192537;padding:16px">
+      <small>${safe(row.id)}</small><h2>${safe(row.title)}</h2><p>${safe(row.goal)}</p>
+      <details><summary>验收条件</summary><p>${safe(row.check)}</p></details></article>`,
+    },
+  });
+}
+function scopeBody(row) {
+  const docs = (...kinds) => row.artifacts.filter((a) => kinds.includes(a.kind));
+  const timeline = [...row.artifacts].sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt));
+  const changes = (list) =>
+    list
+      .map(
+        (a) =>
+          `<div class="kv"><span>${scopeTime(a.updatedAt)}　${flowKinds[a.kind]} · ${safe(a.ref)}</span>${scopeStatus(a)}</div>`,
+      )
+      .join("") || '<p class="empty">暂无更新记录</p>';
+  const linked = () => scopeLinks(row);
+  const spread = (content) =>
+    `<div class="spread scope-detail"><div class="first">${content}</div>${linked()}</div>`;
+  const nextDoc = ["blocked", "review", "working", "pending"]
+    .map((state) => row.artifacts.find((a) => a.status === state))
+    .find(Boolean);
+  const stageLinks = {
+    requirement: "prd",
+    design: "se",
+    development: "stories",
+    test: "qa",
+    baseline: "sources",
+  };
+  const sections = Object.entries(flowStages)
+    .map(([key, [label, kinds]]) => {
+      const records = docs(...kinds);
+      return btn(
+        `<b>${label}</b><span>${records.map((a) => flowKinds[a.kind]).join("、") || "未核实"}</span><span class="spacer"></span>${records.length ? tag(records.length + " 份") : ""}${icon("ChevronRight", 15)}`,
+        "page:" + stageLinks[key],
+        "linebtn",
+      );
+    })
+    .join("");
+  switch (page) {
+    case "home":
+      return spread(
+        `<section class="focusbox"><div class="focusline"><span>${icon("CircleDot", 16)} 当前进展</span></div>
+       <h2>${nextDoc ? safe(nextDoc.ref) : scopeStage(row)}</h2><p>${nextDoc ? flowKinds[nextDoc.kind] + " · " + flowStates[nextDoc.status] : "已关联 " + row.artifacts.length + " 份交付物"}</p>
+       <div class="actions">${nextDoc ? btn("查看材料", "scope-doc:" + row.artifacts.indexOf(nextDoc), "primary") : btn("查看来源", "page:sources", "primary")}
+       ${btn("查看 Story", "page:stories", "outline")}</div></section>` +
+          section("交付追踪", "", sections) +
+          section("最近动态", "", changes(timeline.slice(0, 2)), btn("全部记录", "page:log", "link")),
+      );
+    case "mine":
+      return spread(
+        section(
+          "待跟进的交付物",
+          "当前需求没有可核实的个人分派记录。",
+          scopeDocuments(
+            row,
+            row.artifacts.filter((a) => ["review", "blocked"].includes(a.status)),
+            "暂无受阻或待评审的材料",
+          ),
+        ),
+      );
+    case "log":
+      return spread(section("交付物更新", "按更新时间倒序排列 · 北京时间", changes(timeline)));
+    case "prd":
+      return spread(
+        section(
+          "PRD 需求",
+          safe(row.goal || ""),
+          scopeDocuments(row, docs("proposal"), "未读取到这条需求的 PRD。"),
+        ) + (row.check ? section("验收条件", "", `<p>${safe(row.check)}</p>`) : ""),
+      );
+    case "se":
+      return spread(
+        section(
+          "SE 方案",
+          "",
+          scopeDocuments(row, docs("design", "api", "spec"), "尚未关联设计说明、API 或规格文件。"),
+        ) + section("基线", "", scopeDocuments(row, docs("baseline"), "基线状态待核实。")),
+      );
+    case "stories":
+      return scopeStories(row);
+    case "cases":
+      return spread(
+        section(
+          "用例设计",
+          "",
+          row.check
+            ? `<article><h4>测试点</h4><p>${safe(row.check)}</p></article>`
+            : '<p class="empty">未读取到当前需求的用例。</p>',
+        ) + section("关联报告", "", scopeDocuments(row, docs("appTest", "apiTest", "report"))),
+      );
+    case "tracking":
+      return spread(
+        section(
+          "端侧核验",
+          "当前需求的端侧材料需单独核验。",
+          scopeDocuments(row, docs("appTest"), "暂无已关联的端侧记录。"),
+        ),
+      );
+    case "qa":
+      return spread(
+        section(
+          "测试与验收",
+          "报告状态仅表示材料进度，测试结论需另行确认。",
+          scopeDocuments(row, docs("appTest", "apiTest", "report"), "暂无已关联的测试报告。"),
+        ),
+      );
+    case "sources":
+      return spread(
+        section(
+          "交付物来源",
+          scopeSource() + " · " + row.artifacts.length + " 份材料",
+          scopeDocuments(row, row.artifacts),
+        ),
+      );
+    case "tools":
+      return "";
+    case "memory":
+      return section(
+        "工作记忆",
+        "",
+        "<p>这条需求还没有关联的工作记忆。</p>",
+        btn("记忆与隐私", "wm-tab:privacy", "link"),
+      );
+    case "helper":
+      scopeAssistant(row);
+      return spread(
+        section("当前需求简报", "", `<p>${safe(row.goal || row.title)}</p>`) +
+          section("关联交付物", "", scopeDocuments(row, row.artifacts)),
+      );
   }
 }
-document.addEventListener("change", (e) => {
-  if (e.target.id !== "rf-area" || flowCheckExpiry()) return;
-  flowArea = e.target.value;
-  flowClearFilters();
-  mobileNav = false;
-  render();
-});
-document.addEventListener("input", (e) => {
-  if (e.target.id !== "rf-search" || flowCheckExpiry()) return;
-  flowQuery = e.target.value;
-  flowResult();
-});
+function renderScopedPage() {
+  const row = selection?.item;
+  const heading = el("workspace-heading"),
+    content = el("workspace-view");
+  el("helper-prototype").hidden = true;
+  renderTools();
+  document.title = nav[page][0] + " · " + (row?.id || "终端云服务") + " · PaymentGo";
+  wmPaintBar();
+  el("workspace-footer").innerHTML = companyWorkspace
+    ? `WiseDevOps · 企业只读${row ? " · " + scopeTime(row.fetchedAt) + " 读取 · 北京时间" : ""}`
+    : "演练数据 · 不连接公司平台或设备";
+  if (page === "memory" && wmTab === "privacy") {
+    heading.innerHTML = `<div class="headline"><h1>工作记忆</h1>${btn("返回工作记忆", "wm-tab:today", "outline", "ChevronLeft")}</div>`;
+    content.innerHTML = wmPrivacy();
+    wmPaintBar();
+    return;
+  }
+  if (!row) {
+    const [title, detail] =
+      scopeErrors[scopeData.state] ||
+      (selection
+        ? ["暂无关联需求", "切换其他服务或查看全部需求。"]
+        : ["正在读取 WiseDevOps", "等待本机数据源响应。"]);
+    heading.innerHTML = `<div class="headline"><h1>${nav[page][0]}</h1></div>`;
+    content.innerHTML = `<section class="focusbox" role="status"><h2>${title}</h2><p>${detail}</p><div class="actions">
+      ${selection?.services.size ? btn("切换服务", "scope:service", "outline") : ""}
+      ${["unauthenticated", "stale", "blocked"].includes(scopeData.state) ? scopeOpen() : ""}
+      ${companyWorkspace ? scopeRefresh() : ""}</div></section>`;
+    return;
+  }
+  heading.innerHTML = `<div class="headline scope-title"><div><div class="idline">WiseDevOps<span></span>${safe(row.id)}${scopeCaption()}</div>
+    <h1>${safe(row.title)} ${tag(scopeStage(row), "blue")}</h1></div>
+    <div class="toolbar">${companyWorkspace ? scopeOpen() : tag("只读样例")}</div></div>
+    ${scopeData.scope === "todo" ? `<div class="notice">仅覆盖当前待办，共 ${scopeData.todoCount} 条，已识别 ${scopeData.items.length} 条 SR / AR。</div>` : ""}`;
+  content.innerHTML = scopeBody(row);
+}
 
 /** Foreground, opt-in user controls. The standalone HTML cannot access capture hardware. */
 const wmKey = document.body.dataset.localMemory || "";
@@ -10914,13 +10904,17 @@ function scenesPanel() {
   );
 }
 let helperPrototype;
+const prototypeScopes = new Set();
 function prototypeScope(role) {
-  return JSON.stringify(["delivery", requestedScene, params.get("room"), role]);
+  const key = JSON.stringify(["delivery", requestedScene, params.get("room"), role, selection.ids]);
+  prototypeScopes.add(key);
+  return key;
 }
 function resetHelperPrototypes() {
   helperPrototype?.dispose();
   helperPrototype = undefined;
-  for (const role of Object.keys(roles)) window.PaymentGoPrototype.clearScope(prototypeScope(role));
+  for (const key of prototypeScopes) window.PaymentGoPrototype.clearScope(key);
+  prototypeScopes.clear();
 }
 function helperView() {
   const chat = el("helper-prototype");
@@ -11651,11 +11645,11 @@ document.addEventListener("change", async (event) => {
   const file = event.target.files[0];
   event.target.value = "";
   if (!file) return;
-  const key = sampleKey;
+  const key = sampleKey, owner = workKey();
   try {
     if (file.size > 2 * 1024 * 1024) throw Error();
     const value = JSON.parse(await file.text());
-    if (page !== "tracking" || sampleKey !== key) return;
+    if (owner !== workKey() || page !== "tracking" || sampleKey !== key) return;
     const t = trackingDetails(key);
     const data = value?.data;
     if (value?.mode === "local-sequence") {
@@ -11758,6 +11752,7 @@ document.addEventListener("change", async (event) => {
       btn("关闭", "close", "outline"),
     );
   } catch (err) {
+    if (owner !== workKey() || page !== "tracking" || sampleKey !== key) return;
     openPanel(
       "无法读取核验摘要",
       "<p>请选择此页面导出的本例对账结果，或使用 PC 适配器生成的 JSON 摘要，文件最大 2 MiB。</p>",
@@ -12359,7 +12354,7 @@ function openPanel(title, content, foot = "", extra = "") {
 }
 function closePanel() {
   dialog.close();
-  if (dialogCtx?.flow) dialog.replaceChildren();
+  if (dialogCtx?.scope) dialog.replaceChildren();
   dialogCtx = null;
 }
 const back = () => btn("取消", "close", "outline");
@@ -12657,11 +12652,16 @@ document.addEventListener("click", async (e) => {
   if (submitting && b.dataset.do !== "wm-stop") return;
   const [act, arg] = b.dataset.do.split(":");
   try {
+    if (act === "scope") {
+      e.preventDefault();
+      return openScopePicker(arg);
+    }
+    if (act === "choose") return changeScope(picker.dataset.kind, arg);
+    if (act.startsWith("scope-")) return scopeAction(act, arg);
     if (act.startsWith("wm-")) {
       await wmAction(act, arg);
       return;
     }
-    if (act.startsWith("flow-")) return flowAction(act, arg);
     if (trackingAction(act, arg) || designAction(act, arg)) return;
     switch (act) {
       case "nav":
@@ -12782,6 +12782,11 @@ document.addEventListener("click", async (e) => {
       case "clear":
         if (!live) {
           resetHelperPrototypes();
+          resetScope();
+          toolPanel?.dispose();
+          toolPanel = null;
+          toolDrafts.clear();
+          scopedFilters.clear();
           s = initial();
           events = [];
           loadError = "";
@@ -12870,11 +12875,11 @@ if (live) {
 }
 if (location.hash === "#prototype" || document.documentElement.dataset.entry === "prototype") page = "helper";
 if (location.hash === "#tools" || (!location.hash && document.documentElement.dataset.entry === "tools")) page = "tools";
-if (document.documentElement.dataset.entry === "department" && !location.hash) page = "department";
 window.addEventListener("hashchange", () => {
   if (location.hash === "#prototype") go("helper");
   else if (location.hash === "#tools") go("tools");
 });
+scopeStart();
 render();
 wmInit();
 
