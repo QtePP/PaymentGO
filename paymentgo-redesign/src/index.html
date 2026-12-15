@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>PaymentGo · 交付工作台 · 第一性原理重设计</title>
+<style>/*__STYLES__*/</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="overlay" class="overlay" data-close="drawer"></div>
+<aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true"></aside>
+<div id="modal-root"></div>
+<div id="legacy-view" class="legacy-view" role="dialog" aria-modal="true" aria-labelledby="legacy-title" hidden>
+  <div class="legacy-bar">
+    <div class="legacy-bar-title">
+      <span class="legacy-kicker">原版功能 · 独立演练</span>
+      <strong id="legacy-title"></strong>
+      <span id="legacy-desc"></span>
+    </div>
+    <button type="button" class="btn btn-ghost btn-sm" data-action="close-legacy">关闭，回到新版看板</button>
+  </div>
+  <iframe id="legacy-frame" title="原版工作台"></iframe>
+</div>
+<div id="tool-view" class="tool-view" role="dialog" aria-modal="true" aria-label="需求工具" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script type="application/json" id="legacy-bundles">/*__LEGACY__*/</script>
+<script>/*__SCRIPT__*/</script>
+</body>
+</html>
