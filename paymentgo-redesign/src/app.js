@@ -317,6 +317,35 @@
     ],
   };
 
+  // 演练用：Bot 运行就是 SuperAgent Bot；WeLink 助手只是 Bot 多出来的一个渠道身份。
+  const BOT_SUPERAGENT_LINKS = {
+    l1: { channel: "welink", weLinkAssistant: "通勤助手", superagentSessionId: "session-821d9f63-395a-460c-8e12-4d3f0309f526" },
+    l2: { channel: "welink", weLinkAssistant: "截图回归助手", superagentSessionId: "session-b4f63a37-d132-4e56-a8c5-b121fac86e12" },
+    l3: { channel: "bot", superagentSessionId: "session-3d57e819-d23c-44c6-95bc-ad0075a303f7" },
+    l4: { channel: "bot", superagentSessionId: "session-e29fdaad-93db-41c9-bf13-2cecfd619a28" },
+    l5: { channel: "bot", superagentSessionId: "session-e8080181-5555-4444-86b5-ef37922bd929" },
+    s1: { channel: "bot", superagentSessionId: "session-f76d10e2-3ecf-439b-b972-d1e7f310be2c" },
+    s2: { channel: "welink", weLinkAssistant: "回执值班助手", superagentSessionId: "session-52edf865-2de5-4135-9c74-47cda65f3d58" },
+    s3: { channel: "bot", superagentSessionId: "session-11ff5cae-5c41-463c-9ca5-74e69f5a2db1" },
+    s4: { channel: "bot", superagentSessionId: "session-65def843-d1af-4ee4-b3cc-310dc44e2722" },
+    s5: { channel: "bot", superagentSessionId: "session-4258d31d-3caf-4a31-9346-a3204767bf11" },
+    s6: { channel: "bot", superagentSessionId: "session-f9be4235-8a43-488d-b6d9-bf4088beff4c" },
+  };
+  for (const scope of ["local", "server"]) {
+    for (const run of BOT_RUNS[scope]) Object.assign(run, BOT_SUPERAGENT_LINKS[run.id] || { channel: "bot", superagentSessionId: "" });
+  }
+  const SA_SOURCE_LABELS = { all: "全部", dsh: "DSH", bot: "SuperAgent Bot", welink: "WeLink 助手" };
+  function saSourceMeta(sessionId) {
+    for (const scope of ["local", "server"]) {
+      for (const run of BOT_RUNS[scope]) {
+        if (!run.superagentSessionId || run.superagentSessionId !== sessionId) continue;
+        const welink = run.channel === "welink";
+        return { type: welink ? "welink" : "bot", label: welink ? "WeLink 助手" : "SuperAgent Bot", bot: run.bot, runId: run.id, weLinkAssistant: run.weLinkAssistant || "" };
+      }
+    }
+    return { type: "dsh", label: "DSH", bot: "", runId: "", weLinkAssistant: "" };
+  }
+
   const MODELS = [
     { id: "deepseek-v3.2", name: "DeepSeek V3.2", by: "DeepSeek · 主力", calls: 6210, success: "99.6%", p95: "1.1s", tokens: "4.2M", trend: [8, 9, 7, 9, 8, 10, 9, 9, 10, 8, 9, 10] },
     { id: "deepseek-r1", name: "DeepSeek R1", by: "DeepSeek · 深度推理", calls: 3120, success: "99.1%", p95: "2.6s", tokens: "2.1M", trend: [5, 6, 6, 7, 6, 5, 7, 8, 7, 6, 7, 7] },
@@ -451,6 +480,7 @@
     amReq: "",
     wsPickerFor: "",
     saSelected: new Set(),
+    saSourceFilter: "all",
     portals: PORTAL_SEED.map((p) => ({ ...p })),
     portalTab: "library",
     portalTabs: ["wisedevops", "harmony", "cloud", "analytics"],
@@ -1123,12 +1153,16 @@
 
   function dshSessionModel(s) {
     const id = String(s.id || "");
+    const source = saSourceMeta(id);
     return {
       id, sessionId: id, title: s.title || s.displayTitle || id || "未命名对话",
       workspace: dshWorkspaceLabel(s.cwd), cwd: s.cwd || "",
       running: !!s.running, stateLabel: s.running ? "运行中" : "空闲", stateClass: s.running ? "running" : "idle",
       updatedLabel: dshTimeLabel(s.updatedAt),
       originLabel: s.origin === "subagent" ? "子代理对话" : s.parentId ? "子对话" : "主对话",
+      sourceType: source.type, sourceLabel: source.label,
+      sourceDetail: source.type === "welink" ? source.weLinkAssistant : source.type === "bot" ? source.bot : "",
+      botName: source.bot || "",
     };
   }
 
@@ -1136,6 +1170,7 @@
     return `<button type="button" class="dsh-session-card ${esc(m.stateClass)}" data-action="open-dsh-session" data-session-id="${esc(m.sessionId)}" aria-label="打开 SuperAgent ${esc(m.title)}">
       <span class="dsc-head">
         <span class="dsc-tag">SuperAgent</span>
+        <span class="dsc-source ${esc(m.sourceType)}" title="${m.sourceType === "welink" ? "WeLink 助手是 Bot 的外部渠道身份" : m.sourceType === "bot" ? "由 Bot 配置跑起来的 SuperAgent" : "普通 DSH 对话产生的 SuperAgent"}">${icon(m.sourceType === "welink" ? "chat" : m.sourceType === "bot" ? "cpu" : "layers", 11)}${esc(m.sourceLabel)}${m.sourceDetail ? ` · ${esc(m.sourceDetail)}` : ""}</span>
         <span class="dsc-state">${icon(m.running ? "pulse" : "clock", 12)}${esc(m.stateLabel)}</span>
         <span class="dsc-origin">${esc(m.originLabel)}</span>
       </span>
@@ -1192,11 +1227,11 @@
   }
 
   function dshPageHTML() {
-    const sessions = Array.isArray(state.dshSessions) ? state.dshSessions : [];
-    const manager = superAgentManagerPanelHTML(sessions);
+    const allSessions = Array.isArray(state.dshSessions) ? state.dshSessions : [];
+    const manager = superAgentManagerPanelHTML(allSessions);
     const pageTitle = "SuperAgent 总管";
-    const pageSub = "一个 DSH 对话 = 一个 SuperAgent（sessionId 即它的身份）。总管是你的用户分身：先按本体建模读懂你，再管理所有 SuperAgent。";
-    if (!sessions.length) {
+    const pageSub = "一个 DSH 对话 = 一个 SuperAgent（sessionId 即它的身份）。Bot 也是 SuperAgent Bot；WeLink 助手只是它多出来的渠道身份。总管是你的用户分身：先按本体建模读懂你，再管理所有 SuperAgent。";
+    if (!allSessions.length) {
       return `${pageHead(pageTitle, pageSub)}
         ${manager}
         <div class="dsh-empty-state">
@@ -1209,10 +1244,24 @@
           </div>
         </div>`;
     }
+    const filter = state.saSourceFilter || "all";
+    const counts = { all: allSessions.length, dsh: 0, bot: 0, welink: 0 };
+    for (const s of allSessions) { const t = saSourceMeta(s.id).type; counts[t] = (counts[t] || 0) + 1; }
+    const sessions = filter === "all" ? allSessions : allSessions.filter((s) => saSourceMeta(s.id).type === filter);
+    const sourceFilterHTML = `<div class="sa-source-filter" role="tablist" aria-label="SuperAgent 来源">
+      <span class="sa-source-kicker">来源</span>
+      ${["all", "dsh", "bot", "welink"].map((key) => `<button type="button" role="tab" aria-selected="${filter === key}" class="sa-source-tab ${key}${filter === key ? " active" : ""}" data-action="sa-source-filter" data-source="${key}">${SA_SOURCE_LABELS[key]}<em>${counts[key] || 0}</em></button>`).join("")}
+      <span class="sa-source-hint">Bot = SuperAgent Bot · WeLink 助手 = 多一个渠道</span>
+    </div>`;
+    if (!sessions.length) {
+      return `${pageHead(pageTitle, pageSub)}${manager}${sourceFilterHTML}
+        <div class="dsh-empty-state">${icon("filter", 26)}<h3>「${esc(SA_SOURCE_LABELS[filter] || "这个来源")}」下暂时没有 SuperAgent</h3><p>换一个来源筛选看看；或者让总管新建一个 SuperAgent。</p><div class="dsh-empty-actions"><button type="button" class="btn btn-ghost btn-sm" data-action="sa-source-filter" data-source="all">查看全部 ${allSessions.length} 个</button><button type="button" class="btn btn-quiet btn-sm" data-action="sa-new-open">新建 SuperAgent</button></div></div>`;
+    }
     return `${pageHead(pageTitle, pageSub)}
       ${manager}
+      ${sourceFilterHTML}
       <div class="dsh-board-head">
-        <div><div class="section-label">SuperAgent 列表 · 宿主已连接</div><h2>${sessions.length} 个 SuperAgent</h2></div>
+        <div><div class="section-label">SuperAgent 列表 · 宿主已连接</div><h2>${sessions.length} 个 SuperAgent${filter !== "all" ? ` · ${esc(SA_SOURCE_LABELS[filter])}` : ""}</h2></div>
         <span class="dsh-live-tag">${icon("check", 13)} 真实 session list</span>
       </div>
       <div class="sa-workspace-groups">
@@ -1226,7 +1275,7 @@
           <div class="dsh-session-grid">${g.items.map((s) => renderA2UISurface(buildDshSessionMessages(s))).join("")}</div>
         </details>`).join("")}
       </div>
-      <p class="studio-note">${icon("info", 14)} 每个卡片就是一个 SuperAgent（真实 DSH Session）；点卡片进入它自己的工作区会话。总管是用户分身——所有 SuperAgent 都归它协调，但它不替你确认验收。</p>`;
+      <p class="studio-note">${icon("info", 14)} 每个卡片就是一个 SuperAgent（真实 DSH Session）；点卡片进入它自己的工作区会话。Bot 只是 SuperAgent Bot，WeLink 助手是 Bot 多出来的渠道身份。总管是用户分身——所有 SuperAgent 都归它协调，但它不替你确认验收。</p>`;
   }
 
   /* ---------- studio (prototype assistants) ---------- */
@@ -1592,17 +1641,19 @@
         ${stat(stats.failed ? "需要留意" : "状态", stats.failed || "正常", stats.failed ? "有失败任务，可重试" : "没有失败", stats.failed ? "warn" : "calm")}
       </div>
       <div class="runs-card">
-        <div class="runs-head"><h2>${scope === "local" ? "本机运行" : "服务器运行"}</h2><span class="runs-sub">${list.length} 个任务 · 选择任务查看关联需求</span></div>
+        <div class="runs-head"><h2>${scope === "local" ? "本机运行" : "服务器运行"}</h2><span class="runs-sub">${list.length} 个 SuperAgent Bot 运行 · 点 SuperAgent 链接打开对应会话${scope === "server" ? " · WeLink 助手是额外渠道" : ""}</span></div>
         <div class="runs-list">
           ${list.map((run) => {
             const st = BOT_STATUS[run.status];
             const canToggle = run.status === "running" || run.status === "paused" || run.status === "failed";
             const actionLabel = run.status === "running" ? "暂停" : run.status === "paused" ? "继续" : run.status === "failed" ? "重试" : "—";
             const actIcon = run.status === "running" ? "pause" : run.status === "failed" ? "retry" : "play";
+            const superLink = run.superagentSessionId ? `<button type="button" class="run-superlink" data-action="open-dsh-session" data-session-id="${esc(run.superagentSessionId)}" title="打开这个 Bot 对应的 SuperAgent 会话">${icon("spark", 12)}<span class="run-chip bot">${icon("cpu", 11)}SuperAgent Bot</span>${run.channel === "welink" ? `<span class="run-chip welink">${icon("chat", 11)}WeLink 助手 · ${esc(run.weLinkAssistant || "WeLink")}</span>` : ""}<span class="run-super-id">#${esc(String(run.superagentSessionId).slice(-8))}${icon("arrow", 12)}</span></button>` : "";
             return `<div class="run-row">
               <div class="run-main">
                 <span class="run-title">${esc(run.title)}</span>
                 <span class="run-meta">${run.bot}${run.req !== "—" ? ` · <button type="button" class="link-inline" data-action="open-req" data-id="${run.req}">${run.req}</button>` : " · 无关联需求"} · ${esc(run.meta)}</span>
+                <span class="run-superline">${superLink}</span>
               </div>
               <div class="run-status ${st.cls}"><i></i>${st.label}</div>
               <div class="run-time">${run.time}</div>
@@ -3284,9 +3335,11 @@
 
   function saPickRowHTML(s, selected) {
     const m = dshSessionModel(s);
+    const source = saSourceMeta(s.id);
+    const sourceText = source.type === "dsh" ? "" : ` · ${source.label}${source.weLinkAssistant ? ` · ${source.weLinkAssistant}` : source.type === "bot" && source.bot ? ` · ${source.bot}` : ""}`;
     return `<label class="sa-pick${selected ? " selected" : ""}">
       <input type="checkbox" data-sa-check="${esc(s.id)}" ${selected ? "checked" : ""}>
-      <span class="sa-pick-main"><b>${esc(m.title)}</b><small>${esc(m.workspace)} · ${esc(m.updatedLabel)} · ${esc(m.originLabel)}${m.running ? " · 运行中" : ""} · #${esc(String(s.id).slice(-8))}</small></span>
+      <span class="sa-pick-main"><b>${esc(m.title)}</b><small>${esc(m.workspace)} · ${esc(m.updatedLabel)} · ${esc(m.originLabel)}${m.running ? " · 运行中" : ""}${esc(sourceText)} · #${esc(String(s.id).slice(-8))}</small></span>
       <span class="sa-pick-state${m.running ? " on" : ""}">${esc(m.stateLabel)}</span>
     </label>`;
   }
@@ -4037,6 +4090,12 @@
         state.saSelected = new Set([...state.saSelected].filter((id) => valid.has(id)));
         state.modal = "sa-manager";
         renderModal();
+        break;
+      }
+      case "sa-source-filter": {
+        state.saSourceFilter = el.dataset.source || "all";
+        window.scrollTo(0, 0);
+        renderApp();
         break;
       }
       case "sa-select-all": {
