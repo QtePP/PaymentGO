@@ -293,6 +293,8 @@ node build.mjs
 - 本机没有 dotnet SDK / NSIS，无法直接生成本地新版 exe；Windows 打包由 GitHub Actions windows runner 完成。
 - 场景用例：`paymentgo-redesign/tests/run-scenario-smoke.cjs`（7 组：首屏/注意力坐标/插件市场/WeLink/本体对话/本体代办/无宿主降级）；`exe-cdp-smoke.cjs` + `windows-exe-smoke.ps1` 验真实 exe。本地（macOS）实测 **7/7 PASS**。
 - 本地跑：`cd paymentgo-redesign/tests && npm ci --no-audit --no-fund && node run-scenario-smoke.cjs`；可用 `PG_BROWSER_CHANNEL=msedge` 或 `PG_CHROME_PATH=…` 指定浏览器。
+- **Windows 实机结果（2026-12-15 21:46，Actions run 49554389801，全部绿）**：`Build PaymentGo x64 exe + setup exe`、`Verify PE + embedded HTML + NSIS contents`、`Browser scenario smoke (7 cases) 7/7`、`Launch packaged exe and attach to real WebView2 CDP` 全部成功。真实窗口标题 `PaymentGo · 离线演练`；WebView2 中 h1 = 交付概览、48 张需求卡、14 个门户、12 个插件、预设 pill「预设：交付优先 · 例外驱动」；CDP 断言通过（见 `shots-final/windows-exe-redesign.png` 和 `shots-final/windows-exe-board.png`）。CDP 端口只在测试环境变量 `PG_SMOKE_CDP_PORT` 设置时开启（通过 `CoreWebView2EnvironmentOptions.AdditionalBrowserArguments` 显式传递）。
+- 产物下载（本次）：`~/Downloads/PaymentGo-redesign-Windows-x64/workbench/windows/dist-redesign/` 含 `PaymentGo-x64.exe`（50MB 便携版）、`PaymentGo-Setup-x64.exe`（51MB 安装包）、`NOTICE.txt`、`SHA256SUMS.txt`、`build.json`、`versions.lock.json`。构建未企业签名；`build.json.windowsRuntimeTested` 是 build.py 构建时写的 `false`，应以本段运行日志 + 截图为准。
 
 ## 验证与假设
 
