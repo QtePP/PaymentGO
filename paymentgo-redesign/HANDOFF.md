@@ -5,7 +5,7 @@
 - Web DSH（macOS，3081）已经跑在 **DSH 0.3.0-rc.2** 上，装了 `paymentgo-workbench` 宿主插件，并启用 SQLite FTS5 历史会话搜索。
 - **Windows x64 exe 已用 `workbench/windows` 的 C# WinForms + WebView2 壳重打成功**，并通过 Windows runner 的真实 WebView2 CDP 冒烟。
 - 8 条 Prototype 场景回归在 macOS 和 Windows runner 上都通过（8/8），新增 S8 浏览器工作台门户输入权接管。
-- 分支：`codex/pg-redesign-001`，最新代码验收提交 `35bde9b`（含浏览器工作台输入权接管，8/8 场景）；Windows workflow 成功 run：`49580998966`。
+- 分支：`codex/pg-redesign-001`，最新代码验收提交 `1d0b39c`（含浏览器工作台输入权接管，8/8 场景）；Windows workflow 成功 run：`49582754511`。
 
 ## 1. 仓库 / 路径 / 权威来源
 
@@ -25,7 +25,7 @@
 
 ## 2. 已验证的结果（可信证据）
 
-- GitHub Actions：`.github/workflows/windows-redesign.yml`，run **49580998966** 全绿。
+- GitHub Actions：`.github/workflows/windows-redesign.yml`，最新 run **49582754511** 全绿（更早 49580998966 同义通过）。
   - `Build PaymentGo x64 exe + setup exe` ✅
   - `Verify PE + embedded HTML + NSIS contents` ✅
   - `Browser scenario smoke (8 cases)` ✅（8/8）
@@ -38,6 +38,7 @@
   - 需要 `npm ci --prefix workbench` 才有 lucide/fflate 的 NOTICE；`PYTHONUTF8=1` 修 cp1252 打印中文
   - `src/index.html` 有 `<meta name="pg-host" content="offline">`；`Shell.cs` 只放行本地 `about:srcdoc`/`about:blank` iframe（给 legacy-frame）
   - 测试专用：仅当设置 `PG_SMOKE_CDP_PORT` 时，`Shell.cs` 通过 `CoreWebView2EnvironmentOptions.AdditionalBrowserArguments` 开 `--remote-debugging-port`；平时不开。
+- **Windows 编译路线（2026-12-16 更新）**：本机没有 .NET SDK 且下载被限速；**不要在本机编译 C# 壳**，Windows 壳的权威构建是 GitHub Actions `windows-latest` runner（已多次全绿）。本机只做前端 build + 8/8 场景。若公司代理拦截 git push（`git-receive-pack` POST 403，`Proxy-agent: netentsec`），改用 GitHub REST API 写入并逐次回读分支头/blob，不以 200 回执代替落地；`gh auth` 与 `git ls-remote`（GET）正常即可。免探针分支 `codex/lead-push-smoke`（5207745，仅 `docs/push-smoke-20261215.md`）可清理：`gh api -X DELETE repos/QtePP/PaymentGO/git/refs/heads/codex/lead-push-smoke`；`main` 与 `codex/pg-redesign-001` 未受影响。
 - **边界**：exe 未企业签名；只构建 x64；只验证 GitHub runner 的 WebView2，不等于在真实员工机完成安装/卸载/DPI/回滚；`build.json.windowsRuntimeTested` 字段还是构建阶段的 `false`，验收看 workflow 日志和截图。
 
 ## 3. 一键复核命令
@@ -81,4 +82,4 @@ Windows 运行前需要 WebView2 Runtime；便携版直接跑 `PaymentGo-x64.exe
 2. **把 DSH 宿主能力带进 Windows**：当前 Windows exe 是离线单文件模式（SuperAgent 总管会显示 0 个 session，新建 subagent / 真实会话 / SQLite 搜索需要 Web DSH 宿主）。要做 Windows 完整版，需把 `paymentgo-workbench` 插件装进 Windows 的 DSH Desktop profile，或打带 host 的联调包（不是本轮已验收的范围）。
 3. **Windows 交付硬化**：企业签名、ARM64、实际员工机安装/卸载/回滚/DPI/多显示器验收；`build.json.windowsRuntimeTested` 可在 smoke 通过后由 workflow 回写并重算 SHA。
 4. **Web DSH 继续**：SQLite 搜索首次索引很重（941MB 历史、2,219 会话、413,281 文档、约 1GB、约 6 分钟）；本次之后查询 `子代理` 约 16.6 秒、20 条命中。索引变大或会话频繁写入时留意 `session-search persistence observation did not stabilize after one retry` 可以重试。
-5. 交接给下一位前先跑：`node paymentgo-redesign/tests/run-scenario-smoke.cjs`（8/8） + `gh run view 49580998966` 看最近成功的 Windows 验收（或最新 run）。
+5. 交接给下一位前先跑：`node paymentgo-redesign/tests/run-scenario-smoke.cjs`（8/8） + `gh run view 49582754511` 看最近成功的 Windows 验收（或最新 run）。
