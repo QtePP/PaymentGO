@@ -487,17 +487,35 @@
     { id: "analytics", name: "埋点", category: "运营", desc: "事件 / 回执 / 查询", fav: false, accent: "#b4802f", icon: "pulse", url: "analytics.local/streams" },
     { id: "bot", name: "Bot 平台", category: "团队", desc: "本机与服务器", fav: false, accent: "#3f6fd8", icon: "cpu", url: "bot.local/agents" },
     { id: "welink", name: "WeLink 消息", category: "团队", desc: "微信式消息 · 本体 / 待办 / 回复", fav: true, accent: "#2d9160", icon: "chat", url: "welink.local/messages", welink: true },
+    { id: "plugin-market", name: "内部精选插件市场", category: "内部精选", desc: "团队评审过 · 有明确场景", fav: true, accent: "#7357c9", icon: "grid", url: "market.local/curated", market: true },
     { id: "dsh-host", name: "DSH 宿主", category: "宿主", desc: "新会话 · 插件 · 自动化任务 · 更多", fav: false, accent: "#5b6b82", icon: "layers", url: "dsh://host", host: true },
     { id: "google", name: "Google", category: "外部", desc: "外部网站", fav: false, accent: "#4d7cff", icon: "search", url: "https://www.google.com", external: true },
     { id: "bilibili", name: "Bilibili", category: "外部", desc: "外部网站", fav: false, accent: "#c25788", icon: "play", url: "https://www.bilibili.com", external: true },
   ];
-  const PORTAL_CATEGORIES = ["全部", "收藏", "研发", "测试", "运维", "运营", "团队", "宿主", "外部", "自定义"];
+  const PORTAL_CATEGORIES = ["全部", "收藏", "内部精选", "研发", "测试", "运维", "运营", "团队", "宿主", "外部", "自定义"];
   const PORTAL_IMPORTABLE = [
     { name: "WeLink 协作评审版", category: "团队", desc: "浏览器标签 · 已打开", icon: "chat", accent: "#3f6fd8", url: "welink.local/review" },
     { name: "接口调试台", category: "研发", desc: "浏览器书签", icon: "code", accent: "#7b61c9", url: "api.local/debug" },
     { name: "埋点实时流", category: "运营", desc: "浏览器标签", icon: "pulse", accent: "#b4802f", url: "analytics.local/live" },
     { name: "内网发布单", category: "运维", desc: "浏览器书签", icon: "doc", accent: "#2d9160", url: "release.local/orders" },
   ];
+
+  // 内部精选插件市场：只收录团队评审过、有明确使用场景的插件；离线演示安装状态。
+  const MARKET_PLUGINS = [
+    { id: "sqlite-search", name: "SQLite 会话搜索", author: "DSH 平台组", version: "0.3.0-rc.2", category: "数据", icon: "layers", accent: "#3f6fd8", installed: true, weeklyPick: true, fresh: true, uses: "2,219 个会话", tags: ["SQLite", "FTS5", "历史会话"], desc: "用 FTS5 搜全部历史 SuperAgent 对话，返回 snippet，点开就能回到原会话。", solves: "不再全量扫 JSONL；只读派生索引，可删可重建。", guard: "只读派生索引；不改原始会话；索引可删可重建。" },
+    { id: "welink-inbox", name: "WeLink 消息接入", author: "支付交付组", version: "v0.2", category: "协作", icon: "chat", accent: "#2d9160", installed: true, uses: "4 个线程", tags: ["WeLink", "回执"], desc: "把 WeLink 当微信：线程、未读、回复、cursor 恢复，统一进网关。", solves: "外部消息 → 候选本体 / 候选待办；消息有来源可回查。", guard: "只读拉取消息；回复经确认才外发；不自动替本人确认验收。" },
+    { id: "ontology-chat", name: "用户分身 · 本体对话", author: "用户分身组", version: "v0.1", category: "协作", icon: "spark", accent: "#7b61c9", installed: true, uses: "8 组 15 个事实", tags: ["本体", "对话"], desc: "直接问本体，带来源；说「记住：pref.comm = …」先列候选，确认才写入。", solves: "回答只引用已确认本体事实；写入有确认，不编造。", guard: "只引用已确认事实；新事实先列候选，确认才写入。" },
+    { id: "twin-actions", name: "本体代办", author: "用户分身组", version: "v0.1", category: "效率", icon: "shield", accent: "#b4802f", installed: true, uses: "已接 2 类动作", tags: ["代回", "SuperAgent"], desc: "本体对话里直接代回 WeLink、新建 SuperAgent；动作先确认，边界自动拦截。", solves: "把「问」推进到「做」；不改变验收边界。", guard: "代回 / 新建都先确认；验收确认与发布确认被拦截。" },
+    { id: "delivery-preset", name: "交付优先 · 全局预设", author: "交付体验组", version: "v0.3", category: "效率", icon: "board", accent: "#2d9160", installed: true, uses: "3 个局部入口", tags: ["预设", "例外驱动"], desc: "唯一全局预设：先看例外；创造 / 极简作为局部入口，不做全局模式切换。", solves: "不增加模式选择负担；例外先浮出。", guard: "唯一全局预设；不能覆盖风险边界。" },
+    { id: "acceptance-guard", name: "验收边界守卫", author: "质量工程组", version: "v0.1", category: "质量", icon: "lock", accent: "#b4533a", installed: true, uses: "红线 2 条", tags: ["验收", "权限"], desc: "拦截「确认验收 / 验收通过 / 批准发布」的代发动作，要求本人确认。", solves: "本体再能干，也不越过确认权。", guard: "拦截代确认验收 / 发布；必须本人确认。" },
+    { id: "subagent-actions", name: "SubAgent 编排", author: "DSH 平台组", version: "0.3.0", category: "协作", icon: "cpu", accent: "#4d6aca", installed: false, fresh: true, uses: "0.3.0 特性", tags: ["Agent Teams", "subagent"], desc: "把一个目标拆给多个子代理：接单、依赖、回执、收敛。", solves: "总管从「逐个派」变成「看板式并行」。", guard: "子代理新建 / 派单需总管确认；不代替验收。" },
+    { id: "session-fork", name: "会话分叉 / Sidechat", author: "DSH 平台组", version: "0.3.0", category: "效率", icon: "code", accent: "#7b61c9", installed: false, fresh: true, uses: "0.3.0 特性", tags: ["fork", "sidechat"], desc: "从当前方案分叉一条 Sidechat，原会话不动；带回结论再合并。", solves: "探索不污染主会话，方案可并行比较。", guard: "只读原会话；新分支独立，不自动合并。" },
+    { id: "agent-preset", name: "Agent 预设切换", author: "DSH 平台组", version: "0.3.0", category: "效率", icon: "grid", accent: "#5b7a8c", installed: false, fresh: true, uses: "0.3.0 特性", tags: ["preset", "chat mode"], desc: "新建 SuperAgent 时选标准 / 研发 / 分析等预设，而不是继承一个模子。", solves: "每个 SuperAgent 从合适的起点开始。", guard: "预设不能绕过本体边界。" },
+    { id: "weekly-pulse", name: "周报摘要", author: "交付体验组", version: "v0.2", category: "数据", icon: "doc", accent: "#2f6d5b", installed: false, uses: "待验证", tags: ["周报", "证据"], desc: "从会话和需求里拼一周进展：先结论，再证据，附来源。", solves: "周报不再手工回忆；事实有链接。", guard: "只读会话 / 需求；不自动外发。" },
+    { id: "session-export", name: "会话证据导出", author: "DSH 平台组", version: "v0.1", category: "数据", icon: "import", accent: "#3d7a9c", installed: false, uses: "只读", tags: ["导出", "证据"], desc: "把一段会话导出为 Markdown 证据，保留 messageId 与时间线。", solves: "评审材料可回查，不靠截图。", guard: "导出只读；附 messageId 来源。" },
+    { id: "harmony-inspect", name: "鸿蒙真机巡检", author: "终端质量组", version: "v0.3", category: "质量", icon: "laptop", accent: "#2d9160", installed: false, uses: "HDC 可控", tags: ["鸿蒙", "真机"], desc: "读取真机日志与设备状态，失败自动收集证据包。", solves: "真机问题先有证据再找人。", guard: "只读日志；不自动改设备。" },
+  ];
+  const MARKET_CATEGORIES = ["全部", "已安装", "数据", "协作", "效率", "质量"];
 
   const state = {
     page: "board",
@@ -553,6 +571,10 @@
     portalTabs: ["wisedevops", "harmony", "cloud", "analytics"],
     portalFilter: "全部",
     portalQuery: "",
+    marketQuery: "",
+    marketFilter: "全部",
+    marketInstalled: new Set(MARKET_PLUGINS.filter((p) => p.installed).map((p) => p.id)),
+    marketDetailId: null,
     saActiveHidden: new Set(),
     planChecks: {},
     planScopes: {},
@@ -1102,6 +1124,7 @@
     const wlUnread = welinkUnreadTotal();
     return `${pageHead("快捷入口", "常用门户和活跃对话收在一处；需要时直接点标签。门户只提供入口，真正的判断和对话仍在 DSH。", `<button type="button" class="btn btn-ghost btn-sm" data-action="portal-open" data-id="welink">${icon("chat", 14)}WeLink 消息${wlUnread ? `<span class="wl-unread">${wlUnread}</span>` : ""}</button><button type="button" class="btn btn-ghost btn-sm" data-action="portal-import-open">${icon("import", 14)}从浏览器导入</button><button type="button" class="btn btn-primary btn-sm" data-action="portal-add-open">${icon("plus", 14)}添加门户</button>`)}
       ${activeHTML}
+      ${portalMarketBannerHTML()}
       <div class="portal-toolbar">
         <label class="portal-search">${icon("search", 16)}<input id="portal-search-input" type="search" value="${esc(state.portalQuery)}" placeholder="搜索门户名称、网址或别名" aria-label="搜索门户" autocomplete="off"></label>
         <span class="portal-open-count">${icon("grid", 14)}已打开 ${state.portalTabs.length}</span>
@@ -1111,6 +1134,89 @@
       </div>
       <div id="portal-grid-host">${portalGridHTML()}</div>
       <div class="portal-foot"><span id="portal-count">${filteredPortals().length} 个门户</span><button type="button" class="link-btn" data-action="portal-group-open">${icon("spark", 14)}打开研发联调组 ${icon("arrow", 13)}</button></div>`;
+  }
+
+  function filteredMarketPlugins() {
+    const q = state.marketQuery.trim().toLowerCase();
+    return MARKET_PLUGINS.filter((p) => {
+      if (state.marketFilter === "已安装") {
+        if (!state.marketInstalled.has(p.id)) return false;
+      } else if (state.marketFilter !== "全部" && p.category !== state.marketFilter) return false;
+      if (q && !`${p.name} ${p.desc} ${p.solves} ${p.author} ${p.tags.join(" ")}`.toLowerCase().includes(q)) return false;
+      return true;
+    });
+  }
+
+  function marketCardHTML(p) {
+    const on = state.marketInstalled.has(p.id);
+    return `<article class="pm-card${on ? " is-installed" : ""}${p.weeklyPick ? " is-pick" : ""}">
+      <div class="pm-card-head"><span class="pm-icon" style="--pc-accent:${esc(p.accent)}">${icon(p.icon, 20)}</span><div class="pm-title"><div class="pm-title-line"><b>${esc(p.name)}</b>${p.weeklyPick ? `<span class="pm-pick-badge">${icon("spark", 10)} 本周编辑精选</span>` : ""}${p.fresh ? `<span class="pm-fresh-badge">0.3.0</span>` : ""}</div><small>${esc(p.author)} · ${esc(p.version)}</small></div><span class="pm-verified">${icon("shield", 11)} 内部审核</span></div>
+      <p class="pm-desc">${esc(p.desc)}</p>
+      <p class="pm-solves"><span>解决</span>${esc(p.solves)}</p>
+      <div class="pm-tags">${p.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
+      <div class="pm-card-foot"><span class="pm-uses">${icon("pulse", 12)} ${esc(p.uses)}</span><div class="pm-card-actions"><button type="button" class="btn btn-quiet btn-xs" data-action="market-detail" data-id="${esc(p.id)}">详情</button><button type="button" class="btn ${on ? "btn-ghost" : "btn-primary"} btn-xs" data-action="market-toggle" data-id="${esc(p.id)}" title="${on ? "点击卸载（离线演示）" : "安装（离线演示）"}">${on ? `${icon("check", 12)} 已安装` : "安装"}</button></div></div>
+    </article>`;
+  }
+
+  function marketGridHTML() {
+    const list = filteredMarketPlugins();
+    if (!list.length) {
+      return `<div class="empty-state">${icon("search", 22)}<h3>没有符合条件的插件</h3><p>换个分类或搜索词试试；也可以回到「全部」看所有内部精选。</p><button type="button" class="btn btn-ghost btn-sm" data-action="market-clear-filters">清空筛选</button></div>`;
+    }
+    return `<div class="pm-grid">${list.map(marketCardHTML).join("")}</div>`;
+  }
+
+  function refreshMarketGridOnly() {
+    const host = document.getElementById("market-grid-host");
+    if (host) host.innerHTML = marketGridHTML();
+    const count = document.getElementById("market-count");
+    if (count) count.textContent = `${filteredMarketPlugins().length} 个插件`;
+  }
+
+  function marketDetailModalHTML() {
+    const p = MARKET_PLUGINS.find((x) => x.id === state.marketDetailId) || MARKET_PLUGINS[0];
+    const on = state.marketInstalled.has(p.id);
+    return modalShell(`
+      <div class="modal-head"><div><div class="eyebrow">内部精选插件市场 · ${esc(p.category)}</div><h2>${esc(p.name)}</h2><p class="modal-sub">${esc(p.desc)}</p></div></div>
+      <div class="modal-body pm-detail">
+        <div class="pm-detail-meta"><span class="pm-icon" style="--pc-accent:${esc(p.accent)}">${icon(p.icon, 22)}</span><div><b>${esc(p.author)}</b><small>${esc(p.version)} · 内部审核通过 · ${esc(p.uses)}</small></div><span class="pm-detail-state${on ? " on" : ""}">${on ? "已安装" : "未安装"}</span></div>
+        <section class="pm-detail-section"><h3>解决什么</h3><p>${esc(p.solves)}</p></section>
+        <section class="pm-detail-section"><h3>边界 / 权限</h3><p>${esc(p.guard)}</p></section>
+        <div class="pm-tags">${p.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
+        <div class="modal-foot"><span class="foot-note">${icon("info", 13)} 离线演示：安装状态只在本页变化，不会真的执行 DSH 插件安装。</span><div class="foot-actions"><button type="button" class="btn ${on ? "btn-ghost" : "btn-primary"} btn-sm" data-action="market-toggle" data-id="${esc(p.id)}">${on ? "卸载" : "安装"}</button><button type="button" class="btn btn-quiet btn-sm" data-action="close-modal">关闭</button></div></div>
+      </div>`, { label: p.name, wide: true });
+  }
+
+  function portalMarketBannerHTML() {
+    return `<button type="button" class="portal-market-banner" data-action="portal-open" data-id="plugin-market">
+      <span class="pm-banner-kicker">${icon("spark", 13)}内部精选插件市场</span>
+      <span class="pm-banner-copy"><b>团队评审过的插件，集中在这里</b><small>${MARKET_PLUGINS.length} 个插件 · 已安装 ${state.marketInstalled.size} · SQLite 搜索 / WeLink 接入 / 本体代办</small></span>
+      <span class="pm-banner-go">进入市场 ${icon("arrow", 13)}</span>
+    </button>`;
+  }
+
+  function pluginMarketHTML() {
+    const total = MARKET_PLUGINS.length;
+    const installed = state.marketInstalled.size;
+    const fresh = MARKET_PLUGINS.filter((p) => p.fresh).length;
+    const chips = MARKET_CATEGORIES.map((c) => {
+      const n = c === "全部" ? total : c === "已安装" ? installed : MARKET_PLUGINS.filter((p) => p.category === c).length;
+      return `<button type="button" class="pm-cat${state.marketFilter === c ? " active" : ""}" data-action="market-filter" data-cat="${esc(c)}" aria-pressed="${state.marketFilter === c}">${esc(c)} <em>${n}</em></button>`;
+    }).join("");
+    return `${pageHead("内部精选插件市场", "只收录团队评审过、解决明确问题的插件。离线原型：安装状态只在本页演练，不执行真实安装；真的接之前先小范围 dry-run。", `<button type="button" class="btn btn-ghost btn-sm" data-action="portal-tab" data-id="library">${icon("grid", 14)}返回快捷入口</button>`)}
+      <div class="pm-stats">
+        <div><span>内部精选</span><b>${total}</b><small>团队评审过</small></div>
+        <div><span>已安装</span><b>${installed}</b><small>本页模拟状态</small></div>
+        <div><span>内部审核</span><b>${total}/${total}</b><small>有明确使用场景</small></div>
+        <div><span>0.3.0 新特性</span><b>${fresh}</b><small>可直接试运行</small></div>
+      </div>
+      <div class="pm-toolbar">
+        <label class="pm-search">${icon("search", 16)}<input id="market-search-input" type="search" value="${esc(state.marketQuery)}" placeholder="搜索插件名、用途、团队或标签" aria-label="搜索内部精选插件" autocomplete="off"></label>
+        <div class="pm-cats" role="group" aria-label="插件分类">${chips}</div>
+        <span class="pm-count" id="market-count">${filteredMarketPlugins().length} 个插件</span>
+      </div>
+      <div id="market-grid-host">${marketGridHTML()}</div>
+      <p class="pm-footnote">${icon("info", 13)}「已安装」只是本页离线演示；真的安装要走 DSH 插件管理，并且先小范围 dry-run。所有插件都必须过内部评审、写清解决什么问题才收录。</p>`;
   }
 
   function welinkThread(id) {
@@ -1187,6 +1293,7 @@
   }
 
   function portalOpenHTML(p) {
+    if (p.market) return pluginMarketHTML();
     if (p.welink) return welinkPageHTML();
     if (p.host) return portalHostHTML(p);
     return `${pageHead(p.name, `${p.category} · ${p.external ? "外部网站" : "内部门户"} · ${p.url}`, `<button type="button" class="btn btn-ghost btn-sm" data-action="portal-tab" data-id="library">${icon("grid", 14)}返回快捷入口</button><button type="button" class="btn btn-quiet btn-sm" data-action="portal-close" data-id="${esc(p.id)}">关闭此页</button>`)}
@@ -1232,7 +1339,7 @@
   }
 
   function portalAddModalHTML() {
-    const cats = PORTAL_CATEGORIES.filter((c) => c !== "全部" && c !== "收藏");
+    const cats = PORTAL_CATEGORIES.filter((c) => c !== "全部" && c !== "收藏" && c !== "内部精选");
     return modalShell(`
       <div class="modal-head"><div><div class="eyebrow">快捷入口</div><h2>添加门户</h2><p class="modal-sub">给常用系统留一个固定入口。离线原型只保存标题、地址和分类，不会发起网络请求。</p></div></div>
       <div class="modal-body portal-form">
@@ -3848,6 +3955,7 @@
     else if (state.modal === "sa-ontology") modalRoot.innerHTML = saOntologyModalHTML();
     else if (state.modal === "ontology-chat") modalRoot.innerHTML = ontologyChatModalHTML();
     else if (state.modal === "preset-info") modalRoot.innerHTML = presetInfoModalHTML();
+    else if (state.modal === "market-detail") modalRoot.innerHTML = marketDetailModalHTML();
     syncBodyLock();
   }
 
@@ -4312,6 +4420,20 @@
         portal.fav = !portal.fav;
         renderApp();
         toast(portal.fav ? `已收藏 ${portal.name}` : `已取消收藏 ${portal.name}`);
+        break;
+      }
+      case "market-filter": state.marketFilter = el.dataset.cat || "全部"; renderApp(); break;
+      case "market-clear-filters": state.marketFilter = "全部"; state.marketQuery = ""; renderApp(); break;
+      case "market-detail": state.marketDetailId = el.dataset.id || null; state.modal = "market-detail"; renderModal(); break;
+      case "market-toggle": {
+        const plugin = MARKET_PLUGINS.find((x) => x.id === el.dataset.id);
+        if (!plugin) break;
+        const wasInstalled = state.marketInstalled.has(plugin.id);
+        if (wasInstalled) state.marketInstalled.delete(plugin.id);
+        else state.marketInstalled.add(plugin.id);
+        renderApp();
+        if (state.modal === "market-detail") renderModal();
+        toast(wasInstalled ? `已卸载 ${plugin.name}（离线演示）` : `已安装 ${plugin.name}（离线演示）`);
         break;
       }
       case "portal-filter": state.portalFilter = el.dataset.cat || "全部"; renderApp(); break;
@@ -4931,6 +5053,9 @@
     } else if (t.id === "portal-search-input") {
       state.portalQuery = t.value;
       refreshPortalGridOnly();
+    } else if (t.id === "market-search-input") {
+      state.marketQuery = t.value;
+      refreshMarketGridOnly();
     } else if (t.id === "welink-input") {
       state.welinkDraft = t.value;
     } else if (t.id === "sa-history-search") {
