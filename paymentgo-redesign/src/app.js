@@ -1363,6 +1363,9 @@
           <div class="eyebrow">DSH SuperAgent · 用户分身</div>
           <h2>总管所有 ${sessions.length} 个 SuperAgent</h2>
           <p>${running} 个运行中 · ${workspaces} 个工作区 · 本体 ${SUPERAGENT_ONTOLOGY.version}：${SUPERAGENT_ONTOLOGY.groups.length} 组 ${factCount} 个事实</p>
+          <button type="button" class="sa-preset-pill" data-action="open-preset-info" title="查看唯一的全局预设和局部入口">
+            ${icon("shield", 12)}<span>预设：<b>交付优先 · 例外驱动</b></span><em>唯一全局预设</em>${icon("chevron", 12)}
+          </button>
         </div>
         <div class="sa-manager-actions">
           <button type="button" class="btn btn-ghost btn-sm" data-action="ontology-chat-open">${icon("chat", 14)}和本体对话</button>
@@ -3699,6 +3702,22 @@
       </div>`, { label: "和本体对话", wide: true });
   }
 
+  function presetInfoModalHTML() {
+    return modalShell(`
+      <div class="modal-head"><div><div class="eyebrow">SuperAgent 总管 · 运行预设</div><h2>预设：交付优先 · 例外驱动</h2><p class="modal-sub">这是唯一的全局预设，不需要切换。能自动推进的不打扰；需要你决定的才浮出来。创造 / 极简不是全局模式，只在这里按需进入。</p></div></div>
+      <div class="modal-body preset-modal">
+        <div class="preset-hero">${icon("shield", 20)}<div><b>全局默认 · 一直生效</b><p>先结论后证据 · 没证据不拍板 · 不替你确认验收 · 不伪造回执 · A2UI / 直接操作优先 · WeLink 先出候选再确认</p></div></div>
+        <div class="preset-local-grid">
+          <section class="preset-local-card"><div class="preset-local-head">${icon("spark", 16)}<b>创造 · 局部入口</b><span>只在新建 / 探索时用</span></div><p>多给候选、对比、发散，不越过确认边界。</p><div class="preset-local-actions"><button type="button" class="btn btn-ghost btn-sm" data-action="open-new">${icon("plus", 13)}新建需求</button><button type="button" class="btn btn-ghost btn-sm" data-action="preset-go" data-page="studio">${icon("spark", 13)}去原型工坊</button></div></section>
+          <section class="preset-local-card"><div class="preset-local-head">${icon("filter", 16)}<b>极简 · 局部入口</b><span>只是视图过滤，不是模式</span></div><p>只看需要你处理的事；安静推进的不占注意力。</p><div class="preset-local-actions"><button type="button" class="btn btn-ghost btn-sm" data-action="preset-minimal">${icon("board", 13)}只看需我处理</button><button type="button" class="btn btn-ghost btn-sm" data-action="preset-go" data-page="ops">${icon("pulse", 13)}运行中心</button></div></section>
+          <section class="preset-local-card"><div class="preset-local-head">${icon("shield", 16)}<b>证据优先 · 阶段预设</b><span>验收 / 发布时自动带出</span></div><p>先看证据、清单与风险；不越过本体边界。</p><div class="preset-local-actions"><button type="button" class="btn btn-ghost btn-sm" data-action="preset-go" data-page="board">${icon("board", 13)}看交付概览</button></div></section>
+          <section class="preset-local-card"><div class="preset-local-head">${icon("repeat", 16)}<b>深度复盘 · 局部入口</b><span>按需</span></div><p>把一个成功案例复盘成可复用的团队方法。</p><div class="preset-local-actions"><button type="button" class="btn btn-ghost btn-sm" data-action="preset-go" data-page="reflow">${icon("repeat", 13)}案例回流</button></div></section>
+        </div>
+        <p class="preset-footnote">${icon("info", 13)}总管默认按「全局默认 + 当前阶段 / 任务 + 用户本体」决定动作；只有覆盖连续出现，才会提议写进本体。风险边界不能被模式覆盖。</p>
+        <div class="modal-foot"><span class="foot-note">${icon("shield", 13)}当前只是演示静态预设；切到局部入口不会改变本体边界。</span><div class="foot-actions"><button type="button" class="btn btn-primary btn-sm" data-action="close-modal">知道了</button></div></div>
+      </div>`, { label: "预设：交付优先 · 例外驱动", wide: true });
+  }
+
   function attentionMapModalHTML() {
     const groups = attentionMapGroups();
     const attn = groups.attn.length;
@@ -3783,6 +3802,7 @@
     else if (state.modal === "sa-new") modalRoot.innerHTML = saNewModalHTML();
     else if (state.modal === "sa-ontology") modalRoot.innerHTML = saOntologyModalHTML();
     else if (state.modal === "ontology-chat") modalRoot.innerHTML = ontologyChatModalHTML();
+    else if (state.modal === "preset-info") modalRoot.innerHTML = presetInfoModalHTML();
     syncBodyLock();
   }
 
@@ -4422,6 +4442,32 @@
         break;
       }
       case "close-chat": state.chatFor = null; state.drawerTab = "work"; renderDrawer(); break;
+      case "open-preset-info": {
+        state.modal = "preset-info";
+        renderModal();
+        break;
+      }
+      case "preset-go": {
+        const page = el.dataset.page || "board";
+        closeModal();
+        state.page = page;
+        state.drawer = null;
+        window.scrollTo(0, 0);
+        renderApp();
+        break;
+      }
+      case "preset-minimal": {
+        closeModal();
+        state.page = "board";
+        state.view = "stage";
+        state.filters = { q: "", business: "all", version: "all" };
+        state.focus = true;
+        state.drawer = null;
+        window.scrollTo(0, 0);
+        renderApp();
+        toast("极简：只看需要你处理的事");
+        break;
+      }
       case "open-import": openModal("import"); break;
       case "open-new": openModal("new"); break;
       case "open-about": openModal("about"); break;
