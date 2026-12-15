@@ -543,6 +543,11 @@
     ontologyChat: [],
     ontologyChatPending: "",
     ontologyPendingAction: null,
+    saSearchQuery: "",
+    saSearchResults: [],
+    saSearchError: "",
+    saSearchLoading: false,
+    saSearchRequestId: 0,
     portals: PORTAL_SEED.map((p) => ({ ...p })),
     portalTab: "library",
     portalTabs: ["wisedevops", "harmony", "cloud", "analytics"],
@@ -1392,6 +1397,45 @@
     return [...groups.values()].sort((a, b) => b.items.length - a.items.length || a.label.localeCompare(b.label, "zh-Hans-CN"));
   }
 
+  function runSaHistorySearch(explicitQuery) {
+    const q = String(explicitQuery ?? state.saSearchQuery ?? "").trim();
+    if (!q) { toast("输入要搜索的历史关键词"); return; }
+    if (!(window.parent && window.parent !== window)) { toast("独立 HTML 没有宿主 SQLite FTS5 索引；请在 DSH 插件里搜索"); return; }
+    state.saSearchQuery = q;
+    state.saSearchLoading = true;
+    state.saSearchError = "";
+    state.saSearchResults = [];
+    state.saSearchRequestId = Number(state.saSearchRequestId || 0) + 1;
+    renderApp();
+    window.parent.postMessage({ type: "paymentgo:search-sessions", source: "paymentgo-redesign", requestId: state.saSearchRequestId, query: q }, "*");
+    requestAnimationFrame(() => document.getElementById("sa-history-search")?.focus());
+  }
+
+  function saSearchMeta(sessionId) {
+    const s = (state.dshSessions || []).find((x) => x.id === sessionId);
+    if (!s) return { title: sessionId, meta: "历史会话 · 不在当前 36 条列表内" };
+    const m = dshSessionModel(s);
+    return { title: m.title, meta: `${m.workspace} · ${m.updatedLabel}` };
+  }
+
+  function saSearchHTML() {
+    const q = state.saSearchQuery.trim();
+    const items = Array.isArray(state.saSearchResults) ? state.saSearchResults : [];
+    return `<div class="sa-search-box">
+      <label class="sa-search-input">${icon("search", 16)}<input id="sa-history-search" type="search" value="${esc(state.saSearchQuery)}" placeholder="搜索全部历史 SuperAgent 对话内容（SQLite FTS5）…" autocomplete="off" aria-label="搜索历史 SuperAgent 会话"><kbd>Enter</kbd></label>
+      <button type="button" class="btn btn-primary btn-sm" data-action="sa-search-run">${icon("search", 14)}搜索历史</button>
+      ${q ? `<button type="button" class="btn btn-quiet btn-sm" data-action="sa-search-clear">清空</button>` : ""}
+      <span class="sa-search-eng">${icon("layers", 13)}SQLite FTS5 · 0.3.0-rc.2</span>
+    </div>
+    ${q ? `<div class="sa-search-results" aria-live="polite">
+      <div class="sa-search-results-head"><div><div class="section-label">SQLite 历史会话搜索</div><b>「${esc(q)}」${state.saSearchLoading ? " · 搜索中…" : state.saSearchError ? "" : ` · ${items.length} 条命中`}</b></div>${state.saSearchError ? "" : `<span>${icon("lock", 12)}只读 FTS5 索引 · 不改会话</span>`}</div>
+      ${state.saSearchError ? `<div class="sa-search-error">${icon("alert", 15)}<span>${esc(state.saSearchError)}</span></div>` : state.saSearchLoading ? `<div class="sa-search-loading">${icon("clock", 15)}正在通过 SQLite FTS5 查历史会话…</div>` : items.length ? `<div class="sa-search-hit-list">${items.map((it) => { const meta = saSearchMeta(it.sessionId); return `<button type="button" class="sa-search-hit" data-action="open-dsh-session" data-session-id="${esc(it.sessionId)}">
+        <span class="sa-hit-main"><b>${esc(meta.title)}</b><small>${esc(meta.meta)}</small><span class="sa-hit-snippet">${esc(it.snippet || "")}</span></span>
+        <span class="sa-hit-cta">打开 SuperAgent ${icon("arrow", 13)}</span>
+      </button>`; }).join("")}</div>` : `<div class="sa-search-loading">${icon("search", 15)}没有命中。换一个短语试试；SQLite FTS5 按 token / 短语匹配。</div>`}
+    </div>` : ""}`;
+  }
+
   function dshPageHTML() {
     const allSessions = Array.isArray(state.dshSessions) ? state.dshSessions : [];
     const manager = superAgentManagerPanelHTML(allSessions);
@@ -1426,6 +1470,7 @@
     return `${pageHead(pageTitle, pageSub)}
       ${manager}
       ${sourceFilterHTML}
+      ${saSearchHTML()}
       <div class="dsh-board-head">
         <div><div class="section-label">SuperAgent 列表 · 宿主已连接</div><h2>${sessions.length} 个 SuperAgent${filter !== "all" ? ` · ${esc(SA_SOURCE_LABELS[filter])}` : ""}</h2></div>
         <span class="dsh-live-tag">${icon("check", 13)} 真实 session list</span>
@@ -4540,6 +4585,19 @@
         renderApp();
         break;
       }
+      case "sa-search-run": {
+        const input = document.getElementById("sa-history-search");
+        runSaHistorySearch(input ? input.value : state.saSearchQuery);
+        break;
+      }
+      case "sa-search-clear": {
+        state.saSearchQuery = "";
+        state.saSearchResults = [];
+        state.saSearchError = "";
+        state.saSearchLoading = false;
+        renderApp();
+        break;
+      }
       case "sa-active-hide": {
         const id = el.dataset.sessionId;
         if (id) {
@@ -4875,6 +4933,8 @@
       refreshPortalGridOnly();
     } else if (t.id === "welink-input") {
       state.welinkDraft = t.value;
+    } else if (t.id === "sa-history-search") {
+      state.saSearchQuery = t.value;
     }
   });
 
@@ -4903,6 +4963,11 @@
       sendProto(state.drawer);
       return;
     }
+    if (target instanceof HTMLElement && target.id === "sa-history-search" && e.key === "Enter") {
+      e.preventDefault();
+      runSaHistorySearch(target.value);
+      return;
+    }
     if (target instanceof HTMLElement && target.id === "ontology-chat-input" && e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
       if (submitOntologyChat(target.value)) {
@@ -4925,6 +4990,14 @@
     if (!data || data.source !== "paymentgo-host") return;
     if (data.type === "paymentgo:superagent-result") {
       toast(data.message || "SuperAgent 总管已执行");
+      return;
+    }
+    if (data.type === "paymentgo:session-search-result") {
+      if (data.requestId !== state.saSearchRequestId) return;
+      state.saSearchLoading = false;
+      state.saSearchError = data.error ? String(data.error) : "";
+      state.saSearchResults = Array.isArray(data.items) ? data.items : [];
+      if (state.page === "dsh") renderApp();
       return;
     }
     if (data.type === "paymentgo:host-mode" && data.hostRail) {

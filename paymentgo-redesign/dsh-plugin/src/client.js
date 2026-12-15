@@ -392,6 +392,42 @@ function apply(ctx) {
     }
   };
 
+  let sessionSearchAbort = null;
+  const runSessionSearch = async (data) => {
+    const requestId = data.requestId;
+    const query = typeof data.query === "string" ? data.query.trim() : "";
+    if (!query) {
+      notifyApp({ type: "paymentgo:session-search-result", requestId, query, error: "搜索关键词为空" });
+      return;
+    }
+    if (sessionSearchAbort) sessionSearchAbort.abort();
+    const abort = new AbortController();
+    sessionSearchAbort = abort;
+    try {
+      if (!ctx.sessions || typeof ctx.sessions.search !== "function") {
+        notifyApp({ type: "paymentgo:session-search-result", requestId, query, error: "当前 DSH 客户端没有 ctx.sessions.search" });
+        return;
+      }
+      const result = await ctx.sessions.search(query, abort.signal);
+      if (abort.signal.aborted) return;
+      if (result && result.ok === true) {
+        notifyApp({
+          type: "paymentgo:session-search-result", requestId, query,
+          items: (result.value && result.value.items) || [],
+          hasMore: !!(result.value && result.value.hasMore),
+        });
+      } else {
+        const failure = result && result.error;
+        const text = [failure && failure.code, failure && failure.message].filter(Boolean).join(" · ") || "SQLite 会话搜索失败";
+        notifyApp({ type: "paymentgo:session-search-result", requestId, query, error: text });
+      }
+    } catch (error) {
+      if (!abort.signal.aborted) {
+        notifyApp({ type: "paymentgo:session-search-result", requestId, query, error: String(error && error.message || error) });
+      }
+    }
+  };
+
   ctx.effect(() => {
     const onMessage = (event) => {
       const data = event && event.data;
@@ -419,6 +455,7 @@ function apply(ctx) {
       }
       if (data.type === "paymentgo:host-command") runHostCommand(data);
       if (data.type === "paymentgo:superagent-command") void runSuperAgentCommand(data);
+      if (data.type === "paymentgo:search-sessions") void runSessionSearch(data);
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
