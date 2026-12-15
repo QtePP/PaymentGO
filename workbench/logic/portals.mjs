@@ -379,19 +379,17 @@ export function canEdit(doc) {
 export function portalTick(req, tab) {
   if (!belongs(req, tab) || tab.doc.mode !== "running") return false;
   const doc = tab.doc;
-  const { rows } = scenario(req, doc.key);
+  const rows = matchingRows(scenario(req, doc.key).rows, doc.query);
   if (doc.step === 0) {
-    doc.query = "";
-    doc.selected = -1;
     log(doc, "定位当前页的 " + rows.length + " 项记录");
   } else if (doc.step <= rows.length) {
-    doc.selected = doc.step - 1;
-    const match = rows[doc.selected];
+    const match = rows[doc.step - 1];
+    doc.selected = match.index;
     log(doc, match.label + " · " + match.status);
   } else {
     doc.mode = "done";
     const pending = rows.filter((r) => r.tone === wait);
-    log(doc, pending.length ? "仍需关注 " + pending.map((r) => r.label).join("、") : "本页样例已读完");
+    log(doc, !rows.length ? "当前筛选没有匹配记录" : pending.length ? "仍需关注 " + pending.map((r) => r.label).join("、") : "本页样例已读完");
   }
   doc.step++;
   return true;
@@ -414,10 +412,15 @@ export function portalAction(library, req, tab, name, ctx = {}) {
   }
   if (ctx.doc !== doc.id || ctx.rev !== doc.rev) return "页面已更新，请重新选择操作";
   if (name === "portal.run" && canEdit(doc)) {
+    const handback = doc.mode === "human" && doc.rev > 0;
+    const changed = doc.runQuery !== doc.query;
     doc.rev++;
-    doc.step = 0;
+    if (!handback || changed) doc.step = 0;
+    doc.runQuery = doc.query;
     doc.mode = "running";
-    log(doc, "助手开始读取当前页");
+    log(doc, !handback ? "助手开始读取当前页" : changed
+      ? "已交还给 Agent，按当前筛选重新核对"
+      : "已交还给 Agent，继续上次进度");
   } else if (name === "portal.pause" && doc.mode === "running") {
     doc.rev++;
     doc.mode = "paused";

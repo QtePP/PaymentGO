@@ -228,7 +228,7 @@ function controls(doc, ctx, total) {
     tag(state, tone),
     canEdit(doc)
       ? btn(
-          ready ? (doc.step > 0 || doc.rev > 0 ? "交还助手" : "让助手操作") : "再次核对",
+          ready ? (doc.step > 0 || doc.rev > 0 ? "交还给 Agent" : "让助手操作") : "再次核对",
           "portal.run",
           ctx,
           "btn primary sm",
@@ -349,7 +349,7 @@ function trajectory(doc) {
         )
       : txt("助手只会读取此页的样例记录。可以随时暂停或接管。", "sub"),
     doc.mode === "paused" && txt("返回当前页后，需要你明确继续。", "small amber"),
-    (doc.mode === "human" && doc.history.length && txt("交还助手后会从本页第一项重新核对。", "sub small")) || null,
+    (doc.mode === "human" && doc.rev > 0 && txt(doc.runQuery === doc.query ? "交还给 Agent 后继续上次进度，保留备注。" : "筛选已改变，交还后只核对当前结果，保留备注。", "sub small")) || null,
     txt("切换标签或工作区时自动暂停。", "pt-hint small muted"),
   );
 }
@@ -371,7 +371,7 @@ export function portalView(library, req, tab) {
         txt(route(p, req), "mono small"),
         txt("演练", "pt-demo small"),
       ),
-      controls(doc, ctx, table.rows.length + 2),
+      controls(doc, ctx, matchingRows(table.rows, doc.query).length + 2),
     ),
     box("pt-split", activePage(req, p, doc, table, ctx), trajectory(doc)),
   );

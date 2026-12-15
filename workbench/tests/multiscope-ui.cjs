@@ -262,7 +262,15 @@ async function main() {
     assert.equal(await note.inputValue(), noteA);
     assert.equal(await search.inputValue(), "领券成功");
     assert.equal(await portalStatus.innerText(), "手工操作");
-    console.log("PASS pause, resume, takeover and manual edits stay in the visible document");
+    await page.getByRole("button", { name: "交还给 Agent", exact: true }).click();
+    assert.ok(await note.isDisabled());
+    await page.clock.runFor(3000);
+    assert.equal(await search.inputValue(), "领券成功");
+    assert.equal(await note.inputValue(), noteA);
+    assert.match(await page.locator(".pt-detail").innerText(), /2 条/);
+    await action("portal.take").click();
+    assert.ok(await note.isEnabled());
+    console.log("PASS pause, takeover, filtered handback and second takeover in the same tab");
 
     assert.equal(await openEvents(), eventUrl);
     assert.equal(await tabs("埋点").count(), 2);

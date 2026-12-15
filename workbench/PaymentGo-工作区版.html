@@ -15893,19 +15893,17 @@ if __name__ == "__main__":
   function portalTick(req, tab) {
     if (!belongs(req, tab) || tab.doc.mode !== "running") return false;
     const doc = tab.doc;
-    const { rows } = scenario(req, doc.key);
+    const rows = matchingRows(scenario(req, doc.key).rows, doc.query);
     if (doc.step === 0) {
-      doc.query = "";
-      doc.selected = -1;
       log(doc, "\u5B9A\u4F4D\u5F53\u524D\u9875\u7684 " + rows.length + " \u9879\u8BB0\u5F55");
     } else if (doc.step <= rows.length) {
-      doc.selected = doc.step - 1;
-      const match = rows[doc.selected];
+      const match = rows[doc.step - 1];
+      doc.selected = match.index;
       log(doc, match.label + " \xB7 " + match.status);
     } else {
       doc.mode = "done";
       const pending2 = rows.filter((r) => r.tone === wait);
-      log(doc, pending2.length ? "\u4ECD\u9700\u5173\u6CE8 " + pending2.map((r) => r.label).join("\u3001") : "\u672C\u9875\u6837\u4F8B\u5DF2\u8BFB\u5B8C");
+      log(doc, !rows.length ? "\u5F53\u524D\u7B5B\u9009\u6CA1\u6709\u5339\u914D\u8BB0\u5F55" : pending2.length ? "\u4ECD\u9700\u5173\u6CE8 " + pending2.map((r) => r.label).join("\u3001") : "\u672C\u9875\u6837\u4F8B\u5DF2\u8BFB\u5B8C");
     }
     doc.step++;
     return true;
@@ -15927,10 +15925,13 @@ if __name__ == "__main__":
     }
     if (ctx2.doc !== doc.id || ctx2.rev !== doc.rev) return "\u9875\u9762\u5DF2\u66F4\u65B0\uFF0C\u8BF7\u91CD\u65B0\u9009\u62E9\u64CD\u4F5C";
     if (name === "portal.run" && canEdit(doc)) {
+      const handback = doc.mode === "human" && doc.rev > 0;
+      const changed = doc.runQuery !== doc.query;
       doc.rev++;
-      doc.step = 0;
+      if (!handback || changed) doc.step = 0;
+      doc.runQuery = doc.query;
       doc.mode = "running";
-      log(doc, "\u52A9\u624B\u5F00\u59CB\u8BFB\u53D6\u5F53\u524D\u9875");
+      log(doc, !handback ? "\u52A9\u624B\u5F00\u59CB\u8BFB\u53D6\u5F53\u524D\u9875" : changed ? "\u5DF2\u4EA4\u8FD8\u7ED9 Agent\uFF0C\u6309\u5F53\u524D\u7B5B\u9009\u91CD\u65B0\u6838\u5BF9" : "\u5DF2\u4EA4\u8FD8\u7ED9 Agent\uFF0C\u7EE7\u7EED\u4E0A\u6B21\u8FDB\u5EA6");
     } else if (name === "portal.pause" && doc.mode === "running") {
       doc.rev++;
       doc.mode = "paused";
@@ -24142,7 +24143,7 @@ if __name__ == "__main__":
       "pt-actions wrap gap8",
       tag(state, tone),
       canEdit(doc) ? btn(
-        ready ? doc.step > 0 || doc.rev > 0 ? "\u4EA4\u8FD8\u52A9\u624B" : "\u8BA9\u52A9\u624B\u64CD\u4F5C" : "\u518D\u6B21\u6838\u5BF9",
+        ready ? doc.step > 0 || doc.rev > 0 ? "\u4EA4\u8FD8\u7ED9 Agent" : "\u8BA9\u52A9\u624B\u64CD\u4F5C" : "\u518D\u6B21\u6838\u5BF9",
         "portal.run",
         ctx2,
         "btn primary sm",
@@ -24254,7 +24255,7 @@ if __name__ == "__main__":
         )
       ) : txt("\u52A9\u624B\u53EA\u4F1A\u8BFB\u53D6\u6B64\u9875\u7684\u6837\u4F8B\u8BB0\u5F55\u3002\u53EF\u4EE5\u968F\u65F6\u6682\u505C\u6216\u63A5\u7BA1\u3002", "sub"),
       doc.mode === "paused" && txt("\u8FD4\u56DE\u5F53\u524D\u9875\u540E\uFF0C\u9700\u8981\u4F60\u660E\u786E\u7EE7\u7EED\u3002", "small amber"),
-      doc.mode === "human" && doc.history.length && txt("\u4EA4\u8FD8\u52A9\u624B\u540E\u4F1A\u4ECE\u672C\u9875\u7B2C\u4E00\u9879\u91CD\u65B0\u6838\u5BF9\u3002", "sub small") || null,
+      doc.mode === "human" && doc.rev > 0 && txt(doc.runQuery === doc.query ? "\u4EA4\u8FD8\u7ED9 Agent \u540E\u7EE7\u7EED\u4E0A\u6B21\u8FDB\u5EA6\uFF0C\u4FDD\u7559\u5907\u6CE8\u3002" : "\u7B5B\u9009\u5DF2\u6539\u53D8\uFF0C\u4EA4\u8FD8\u540E\u53EA\u6838\u5BF9\u5F53\u524D\u7ED3\u679C\uFF0C\u4FDD\u7559\u5907\u6CE8\u3002", "sub small") || null,
       txt("\u5207\u6362\u6807\u7B7E\u6216\u5DE5\u4F5C\u533A\u65F6\u81EA\u52A8\u6682\u505C\u3002", "pt-hint small muted")
     );
   }
@@ -24274,7 +24275,7 @@ if __name__ == "__main__":
           txt(route(p, req), "mono small"),
           txt("\u6F14\u7EC3", "pt-demo small")
         ),
-        controls(doc, ctx2, table.rows.length + 2)
+        controls(doc, ctx2, matchingRows(table.rows, doc.query).length + 2)
       ),
       box("pt-split", activePage(req, p, doc, table, ctx2), trajectory(doc))
     );

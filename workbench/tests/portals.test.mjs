@@ -195,10 +195,14 @@ test("手工暂停、页面切出均冻结进度，迟到的继续和交还不�
   page.input("note." + tab.doc.id, "需复核汇总");
   page.invoke("portal.write");
   assert.equal(tab.doc.memo, "需复核汇总");
-  assert.match(page.strings(), /交还助手/);
+  assert.match(page.strings(), /交还给 Agent/);
   page.invoke("portal.run");
   assert.equal(tab.doc.mode, "running");
   assert.equal(tab.doc.step, 0);
+  portalTick(req, tab);
+  assert.equal(tab.doc.query, "领券");
+  assert.equal(tab.doc.selected, 1);
+  assert.equal(tab.doc.memo, "需复核汇总");
   assert.throws(() => page.input("find." + tab.doc.id, "test"), /操作已失效/);
 });
 
@@ -251,4 +255,29 @@ test("切换和关闭走宿主标签逻辑，恢复同一网址不自动续跑�
   closeTab(ws, reopened.id);
   closeTab(ws, b.id);
   assert.equal(ws.active, null);
+});
+
+test("原筛选交还后续跑，不接受上次的交还动作", () => {
+  const lib = initPortals();
+  const tab = open(lib, "events");
+  const page = screen(lib, tab);
+  page.invoke("portal.run");
+  portalTick(req, tab);
+  portalTick(req, tab);
+  page.invoke("portal.take");
+  const stale = page.select("portal.run").action.event.context;
+  page.invoke("portal.run");
+  assert.equal(tab.doc.step, 2);
+  portalTick(req, tab);
+  assert.equal(tab.doc.selected, 1);
+  page.invoke("portal.take");
+  assert.match(portalAction(lib, req, tab, "portal.run", stale), /页面已更新/);
+  assert.equal(tab.doc.mode, "human");
+  page.input("find." + tab.doc.id, "完全没有此结果");
+  page.invoke("portal.run");
+  portalTick(req, tab);
+  portalTick(req, tab);
+  assert.equal(tab.doc.mode, "done");
+  assert.equal(tab.doc.selected, -1);
+  assert.match(page.strings(), /当前筛选没有匹配记录/);
 });
