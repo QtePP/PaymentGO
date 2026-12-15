@@ -97,3 +97,4 @@ jobs:
             workbench/windows/dist-redesign/NOTICE.txt
             workbench/windows/dist-redesign/versions.lock.json
             paymentgo-redesign/tests/exe-redesign-smoke.png
+            paymentgo-redesign/tests/exe-startup-diagnostics.png

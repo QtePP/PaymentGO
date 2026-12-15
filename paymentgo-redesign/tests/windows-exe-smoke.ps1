@@ -6,10 +6,41 @@ $ErrorActionPreference = 'Stop'
 $exePath = (Resolve-Path -LiteralPath $Exe).Path
 $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = "--remote-debugging-port=$Port"
 $cdp = "http://127.0.0.1:$Port"
+Write-Output "CDP args env: $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS"
+$runtimeKeys = @(
+  'HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}',
+  'HKLM:\SOFTWARE\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}',
+  'HKCU:\Software\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}'
+)
+foreach ($key in $runtimeKeys) {
+  if (Test-Path $key) { $item = Get-ItemProperty -Path $key; Write-Output "WebView2 runtime: $($item.pv) $($item.name)" }
+}
 $proc = Start-Process -FilePath $exePath -WorkingDirectory (Split-Path $exePath) -PassThru
+$sleepReached = $false
 try {
   $ready = $false
-  for ($i = 0; $i -lt 120; $i++) {
+  for ($i = 0; $i -lt 45; $i++) {
+    if ($i -eq 5 -and -not $sleepReached) {
+      $sleepReached = $true
+      $proc.Refresh()
+      Write-Output "After ~8s: exited=$($proc.HasExited) title=$($proc.MainWindowTitle) hwnd=$($proc.MainWindowHandle)"
+      Get-CimInstance Win32_Process -Filter "ParentProcessId=$($proc.Id)" -ErrorAction SilentlyContinue |
+        ForEach-Object { Write-Output "child: $($_.ProcessId) $($_.Name)" }
+      Get-Process msedgewebview2 -ErrorAction SilentlyContinue | Select-Object -First 8 |
+        ForEach-Object { Write-Output "webview2 process: $($_.Id) $($_.Path)" }
+      try {
+        Add-Type -AssemblyName System.Windows.Forms
+        Add-Type -AssemblyName System.Drawing
+        $bounds = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+        $bmp = New-Object System.Drawing.Bitmap $bounds.Width, $bounds.Height
+        $g = [System.Drawing.Graphics]::FromImage($bmp)
+        $g.CopyFromScreen($bounds.Location, [System.Drawing.Point]::Empty, $bounds.Size)
+        $shot = Join-Path $PSScriptRoot 'exe-startup-diagnostics.png'
+        $bmp.Save($shot, [System.Drawing.Imaging.ImageFormat]::Png)
+        $g.Dispose(); $bmp.Dispose()
+        Write-Output "screenshot: $shot"
+      } catch { Write-Output "screenshot failed: $_" }
+    }
     if ($proc.HasExited) { throw "PaymentGo.exe exited early with code $($proc.ExitCode)" }
     try {
       $version = Invoke-RestMethod -Uri "$cdp/json/version" -TimeoutSec 1
