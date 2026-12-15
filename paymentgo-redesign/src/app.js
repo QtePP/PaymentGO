@@ -40,6 +40,7 @@
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.4v.3"/>',
     shield: '<path d="M12 3 4.5 6v6c0 4.6 3.2 8 7.5 9 4.3-1 7.5-4.4 7.5-9V6z"/><path d="m8.7 12 2.3 2.3 4.3-4.6"/>',
     layers: '<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/>',
+    folder: '<path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/>',
     repeat: '<path d="m17 2 4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="m7 22-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>',
     lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
     grid: '<rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/>',
@@ -1176,6 +1177,20 @@
     </section>`;
   }
 
+  function saWorkspaceGroups(sessions) {
+    const groups = new Map();
+    for (const s of sessions) {
+      const key = String(s.cwd || "");
+      if (!groups.has(key)) groups.set(key, {
+        key, label: key ? dshWorkspaceLabel(key) : "未分组", cwd: key, items: [], running: 0,
+      });
+      const g = groups.get(key);
+      g.items.push(s);
+      if (s.running) g.running++;
+    }
+    return [...groups.values()].sort((a, b) => b.items.length - a.items.length || a.label.localeCompare(b.label, "zh-Hans-CN"));
+  }
+
   function dshPageHTML() {
     const sessions = Array.isArray(state.dshSessions) ? state.dshSessions : [];
     const manager = superAgentManagerPanelHTML(sessions);
@@ -1200,8 +1215,16 @@
         <div><div class="section-label">SuperAgent 列表 · 宿主已连接</div><h2>${sessions.length} 个 SuperAgent</h2></div>
         <span class="dsh-live-tag">${icon("check", 13)} 真实 session list</span>
       </div>
-      <div class="dsh-session-grid">
-        ${sessions.map((s) => renderA2UISurface(buildDshSessionMessages(s))).join("")}
+      <div class="sa-workspace-groups">
+        ${saWorkspaceGroups(sessions).map((g) => `<details class="sa-ws-group" open>
+          <summary class="sa-ws-head">
+            <span class="sa-ws-chevron">${icon("chevron", 14)}</span>
+            <span class="sa-ws-ico">${icon("folder", 18)}</span>
+            <span class="sa-ws-name"><b>${esc(g.label)}</b><small>${esc(g.cwd || "未绑定工作区")}</small></span>
+            <span class="sa-ws-count">${g.items.length} 个 SuperAgent${g.running ? ` · ${g.running} 运行中` : ""}</span>
+          </summary>
+          <div class="dsh-session-grid">${g.items.map((s) => renderA2UISurface(buildDshSessionMessages(s))).join("")}</div>
+        </details>`).join("")}
       </div>
       <p class="studio-note">${icon("info", 14)} 每个卡片就是一个 SuperAgent（真实 DSH Session）；点卡片进入它自己的工作区会话。总管是用户分身——所有 SuperAgent 都归它协调，但它不替你确认验收。</p>`;
   }
@@ -3279,7 +3302,7 @@
       <div class="modal-body sa-manager-modal">
         <div class="sa-onto-strip">${icon("layers", 14)}<span>本体建模 · ${SUPERAGENT_ONTOLOGY.groups.length} 组 ${factCount} 个事实 · 用于分身派单</span><button type="button" class="link-btn" data-action="open-sa-ontology">查看本体</button></div>
         <div class="sa-pick-head"><b>选择 SuperAgent</b><span id="sa-sel-count">已选 ${selectedIds.length} / ${sessions.length}</span><div><button type="button" class="link-btn" data-action="sa-select-all">全选</button><button type="button" class="link-btn" data-action="sa-select-clear">清空</button></div></div>
-        <div class="sa-pick-list">${sessions.map((s) => saPickRowHTML(s, selectedIds.includes(s.id))).join("")}</div>
+        <div class="sa-pick-list">${saWorkspaceGroups(sessions).map((g) => `<div class="sa-pick-group"><div class="sa-pick-group-head">${icon("folder", 13)}<b>${esc(g.label)}</b><span>${g.items.length}</span></div>${g.items.map((s) => saPickRowHTML(s, selectedIds.includes(s.id))).join("")}</div>`).join("")}</div>
         <label class="field-label" for="sa-prompt">给选中的 SuperAgent 派任务</label>
         <textarea id="sa-prompt" class="sa-prompt" rows="3" placeholder="例如：汇总你当前的进度与卡点；或检查这个需求还缺哪条验收证据。"></textarea>
         <p class="sa-modal-error" id="sa-error" role="alert" hidden></p>
