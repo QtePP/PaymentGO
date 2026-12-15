@@ -1,0 +1,13 @@
+{
+  "name": "paymentgo-redesign-scenarios",
+  "private": true,
+  "version": "0.0.0",
+  "description": "PaymentGo redesign prototype scenario smoke tests",
+  "devDependencies": {
+    "playwright-core": "1.62.1"
+  },
+  "scripts": {
+    "test": "node run-scenario-smoke.cjs",
+    "test:cdp": "node exe-cdp-smoke.cjs"
+  }
+}

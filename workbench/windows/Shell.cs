@@ -132,7 +132,9 @@ internal sealed class Workspace : Form
         web.Settings.AreDefaultContextMenusEnabled = false;
         web.Settings.IsWebMessageEnabled = false;
         web.NewWindowRequested += (_, e) => e.Handled = true;
-        web.FrameNavigationStarting += (_, e) => e.Cancel = true;
+        // The redesigned workbench embeds its legacy bundles through one srcdoc iframe.
+        // Only local about: documents are allowed; all other nested navigation stays blocked.
+        web.FrameNavigationStarting += (_, e) => e.Cancel = e.Uri is not ("about:srcdoc" or "about:blank");
         web.LaunchingExternalUriScheme += (_, e) => e.Cancel = true;
         web.PermissionRequested += (_, e) => e.State = CoreWebView2PermissionState.Deny;
         web.NavigationStarting += (_, e) => e.Cancel = !Boundary.Matches(start, e.Uri, true);

@@ -85,7 +85,9 @@ def publish(args, stage, cache):
     original = args.html.resolve()
     shutil.copyfile(original, page)
     source = page.read_text(encoding="utf-8")
-    check('name="pg-host" content="offline"' in source and "<iframe" not in source.lower(), "请选择独立工作台单文件")
+    check('name="pg-host" content="offline"' in source, "请选择独立工作台单文件")
+    check(source.lower().count("<iframe") <= 1 and ("<iframe" not in source.lower() or 'id="legacy-frame"' in source),
+          "页面只允许一个本地 legacy-frame iframe")
     check(DOTNET and NSIS, "请设置 DOTNET 和 MAKENSIS")
     version = run([DOTNET, "--version"], capture_output=True, text=True).stdout.strip()
     check(version == LOCK["sdk"], "需要锁定版本的 .NET SDK " + LOCK["sdk"])
