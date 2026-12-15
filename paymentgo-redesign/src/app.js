@@ -486,6 +486,7 @@
     portalTabs: ["wisedevops", "harmony", "cloud", "analytics"],
     portalFilter: "全部",
     portalQuery: "",
+    saActiveHidden: new Set(),
     planChecks: {},
     planScopes: {},
     protoKnobs: {},
@@ -551,7 +552,7 @@
         </nav>
         <div class="rail-section">按需进入</div>
         <nav class="rail-nav">
-          ${nav("portals", "grid", "门户库")}
+          ${nav("portals", "grid", "快捷入口")}
           ${nav("studio", "spark", "原型工坊")}
           ${nav("reflow", "repeat", "案例回流")}
           ${nav("ops", "pulse", "运行中心")}
@@ -943,7 +944,7 @@
       </div>`;
   }
 
-  /* ---------- 门户库：tab 化的常用门户入口；每张门户卡由 A2UI PortalCard 生成 ---------- */
+  /* ---------- 快捷入口：tab 化的常用门户入口；每张门户卡由 A2UI PortalCard 生成 ---------- */
   function portalById(id) {
     return state.portals.find((p) => p.id === id);
   }
@@ -994,21 +995,45 @@
     if (count) count.textContent = `${filteredPortals().length} 个门户`;
   }
 
+  function activeConversationSessions() {
+    const sessions = Array.isArray(state.dshSessions) ? state.dshSessions : [];
+    return [...sessions]
+      .filter((s) => !state.saActiveHidden.has(s.id))
+      .sort((a, b) => Number(!!b.running) - Number(!!a.running) || (b.updatedAt || 0) - (a.updatedAt || 0))
+      .slice(0, 4);
+  }
+
   function portalTabStripHTML() {
     const items = state.portalTabs.map(portalById).filter(Boolean);
-    return `<div class="portal-tabs" role="tablist" aria-label="工作台标签">
-      <button type="button" role="tab" class="ptab ${state.portalTab === "library" ? "active" : ""}" data-action="portal-tab" data-id="library" aria-selected="${state.portalTab === "library"}">${icon("grid", 15)}门户库</button>
+    const active = activeConversationSessions();
+    return `<div class="portal-tabs" role="tablist" aria-label="快捷入口标签">
+      <button type="button" role="tab" class="ptab ${state.portalTab === "library" ? "active" : ""}" data-action="portal-tab" data-id="library" aria-selected="${state.portalTab === "library"}">${icon("grid", 15)}快捷入口</button>
       ${items.map((p) => `<div class="ptab-item ${state.portalTab === p.id ? "active" : ""}">
         <button type="button" role="tab" class="ptab" data-action="portal-tab" data-id="${esc(p.id)}" aria-selected="${state.portalTab === p.id}"><span class="ptab-ic" style="--pc-accent:${esc(p.accent)}">${icon(p.icon || "grid", 14)}</span><span>${esc(p.name)}</span></button>
         <button type="button" class="ptab-x" data-action="portal-close" data-id="${esc(p.id)}" aria-label="关闭 ${esc(p.name)}">×</button>
       </div>`).join("")}
-      <span class="ptab-count">${icon("grid", 13)}全部 ${items.length}</span>
+      ${active.length ? `<span class="ptab-sep" aria-hidden="true"></span><span class="ptab-group-label">${icon("spark", 13)}活跃对话</span>${active.map((s) => { const m = dshSessionModel(s); return `<div class="ptab-item ptab-session-item${m.running ? " running" : ""}">
+        <button type="button" role="tab" class="ptab ptab-session" data-action="open-dsh-session" data-session-id="${esc(s.id)}" aria-selected="false" title="${esc(m.title)} · ${esc(m.sessionId)} · 打开 SuperAgent"><span class="ptab-ic" style="--pc-accent:${m.running ? "var(--blue)" : "var(--muted)"}">${icon("chat", 14)}</span><span class="ptab-session-title">${esc(m.title)}</span><span class="ptab-session-tail">#${esc(String(s.id).slice(-4))}</span><i class="ptab-live-dot" aria-hidden="true"></i></button>
+        <button type="button" class="ptab-x" data-action="sa-active-hide" data-session-id="${esc(s.id)}" aria-label="从活跃对话中移除 ${esc(m.title)}（会话保留）">×</button>
+      </div>`; }).join("")}` : ""}
+      <span class="ptab-count">${icon("grid", 13)}门户 ${items.length}${active.length ? ` · 活跃对话 ${active.length}` : ""}</span>
     </div>`;
   }
 
   function portalLibraryHTML() {
     const cats = PORTAL_CATEGORIES;
-    return `${pageHead("门户库", "把常用门户收在一处；需要时直接切标签。门户只提供入口，真正的判断和对话仍在 DSH。", `<button type="button" class="btn btn-ghost btn-sm" data-action="portal-import-open">${icon("import", 14)}从浏览器导入</button><button type="button" class="btn btn-primary btn-sm" data-action="portal-add-open">${icon("plus", 14)}添加门户</button>`)}
+    const active = activeConversationSessions();
+    const activeHTML = active.length ? `<section class="portal-active" aria-label="活跃对话">
+      <div class="portal-active-head"><div><div class="section-label">活跃对话</div><b>运行中 / 最近活跃的 SuperAgent</b></div><button type="button" class="link-btn" data-action="nav" data-page="dsh">全部 ${state.dshSessions.length} 个 SuperAgent ${icon("arrow", 13)}</button></div>
+      <div class="portal-active-grid">${active.map((s) => { const m = dshSessionModel(s); return `<button type="button" class="portal-active-card" data-action="open-dsh-session" data-session-id="${esc(s.id)}" aria-label="打开 SuperAgent ${esc(m.title)}">
+        <span class="portal-active-ico">${icon(m.running ? "pulse" : "chat", 16)}</span>
+        <span class="portal-active-main"><b>${esc(m.title)} <em>#${esc(String(s.id).slice(-4))}</em></b><small>${esc(m.workspace)} · ${esc(m.updatedLabel)}${m.sourceType === "welink" ? ` · WeLink 助手${m.sourceDetail ? ` · ${esc(m.sourceDetail)}` : ""}` : m.sourceType === "bot" ? ` · SuperAgent Bot${m.sourceDetail ? ` · ${esc(m.sourceDetail)}` : ""}` : ""}</small></span>
+        <span class="portal-active-state${m.running ? " on" : ""}">${esc(m.stateLabel)}</span>
+        <span class="portal-active-go">${icon("arrow", 14)}</span>
+      </button>`; }).join("")}</div>
+    </section>` : "";
+    return `${pageHead("快捷入口", "常用门户和活跃对话收在一处；需要时直接点标签。门户只提供入口，真正的判断和对话仍在 DSH。", `<button type="button" class="btn btn-ghost btn-sm" data-action="portal-import-open">${icon("import", 14)}从浏览器导入</button><button type="button" class="btn btn-primary btn-sm" data-action="portal-add-open">${icon("plus", 14)}添加门户</button>`)}
+      ${activeHTML}
       <div class="portal-toolbar">
         <label class="portal-search">${icon("search", 16)}<input id="portal-search-input" type="search" value="${esc(state.portalQuery)}" placeholder="搜索门户名称、网址或别名" aria-label="搜索门户" autocomplete="off"></label>
         <span class="portal-open-count">${icon("grid", 14)}已打开 ${state.portalTabs.length}</span>
@@ -1022,7 +1047,7 @@
 
   function portalOpenHTML(p) {
     if (p.host) return portalHostHTML(p);
-    return `${pageHead(p.name, `${p.category} · ${p.external ? "外部网站" : "内部门户"} · ${p.url}`, `<button type="button" class="btn btn-ghost btn-sm" data-action="portal-tab" data-id="library">${icon("grid", 14)}返回门户库</button><button type="button" class="btn btn-quiet btn-sm" data-action="portal-close" data-id="${esc(p.id)}">关闭此页</button>`)}
+    return `${pageHead(p.name, `${p.category} · ${p.external ? "外部网站" : "内部门户"} · ${p.url}`, `<button type="button" class="btn btn-ghost btn-sm" data-action="portal-tab" data-id="library">${icon("grid", 14)}返回快捷入口</button><button type="button" class="btn btn-quiet btn-sm" data-action="portal-close" data-id="${esc(p.id)}">关闭此页</button>`)}
       <div class="portal-frame">
         <div class="portal-frame-bar">${icon(p.icon || "grid", 16)}<span class="portal-url">${esc(p.external ? p.url : "portal://" + p.id)}</span><span class="portal-frame-type">${p.external ? "外部网站" : "内部门户"}</span></div>
         <div class="portal-frame-body">
@@ -1032,7 +1057,7 @@
           <div class="portal-placeholder-grid"><span>${esc(p.category)}</span><span>${esc(p.desc)}</span><span>${esc(p.url)}</span></div>
           <div class="portal-placeholder-actions">
             ${p.external ? `<a class="btn btn-ghost btn-sm" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${icon("arrow", 14)}在新窗口打开地址</a>` : `<span class="portal-url-chip">${icon("lock", 13)}门户内容由宿主提供</span>`}
-            <button type="button" class="btn btn-quiet btn-sm" data-action="portal-tab" data-id="library">${icon("grid", 14)}回门户库</button>
+            <button type="button" class="btn btn-quiet btn-sm" data-action="portal-tab" data-id="library">${icon("grid", 14)}回快捷入口</button>
           </div>
         </div>
       </div>`;
@@ -1045,7 +1070,7 @@
       { command: "panel:自动化任务", label: "自动化任务", desc: "打开 DSH 的宿主任务 / 排程面板。", ic: "clock" },
       { command: "panel:更多", label: "更多", desc: "打开 DSH 的其他全局面板入口。", ic: "layers" },
     ];
-    return `${pageHead("DSH 宿主", "原 DSH 宿主侧栏的功能收进门户库：用下面的入口按需打开宿主弹窗 / 面板；PaymentGo 的常驻左栏不受影响。", `<button type="button" class="btn btn-ghost btn-sm" data-action="portal-tab" data-id="library">${icon("grid", 14)}返回门户库</button><button type="button" class="btn btn-quiet btn-sm" data-action="portal-close" data-id="${esc(p.id)}">关闭此页</button>`)}
+    return `${pageHead("DSH 宿主", "原 DSH 宿主侧栏的功能收进快捷入口：用下面的入口按需打开宿主弹窗 / 面板；PaymentGo 的常驻左栏不受影响。", `<button type="button" class="btn btn-ghost btn-sm" data-action="portal-tab" data-id="library">${icon("grid", 14)}返回快捷入口</button><button type="button" class="btn btn-quiet btn-sm" data-action="portal-close" data-id="${esc(p.id)}">关闭此页</button>`)}
       <div class="portal-host-panel">
         <div class="portal-host-head"><span class="portal-ic" style="--pc-accent:${esc(p.accent)}">${icon(p.icon || "layers", 22)}</span><div><b>DSH 宿主入口</b><small>原宿主不再占左侧栏；这些功能保持可调用。</small></div></div>
         <div class="portal-host-grid">
@@ -1067,13 +1092,13 @@
   function portalAddModalHTML() {
     const cats = PORTAL_CATEGORIES.filter((c) => c !== "全部" && c !== "收藏");
     return modalShell(`
-      <div class="modal-head"><div><div class="eyebrow">门户库</div><h2>添加门户</h2><p class="modal-sub">给常用系统留一个固定入口。离线原型只保存标题、地址和分类，不会发起网络请求。</p></div></div>
+      <div class="modal-head"><div><div class="eyebrow">快捷入口</div><h2>添加门户</h2><p class="modal-sub">给常用系统留一个固定入口。离线原型只保存标题、地址和分类，不会发起网络请求。</p></div></div>
       <div class="modal-body portal-form">
         <label>名称<input id="portal-add-name" type="text" placeholder="例如：接口调试台" autocomplete="off"></label>
         <label>网址 / 别名<input id="portal-add-url" type="text" placeholder="例如：api.local/debug" autocomplete="off"></label>
         <label>分类<select id="portal-add-cat">${cats.map((c) => `<option ${c === "研发" ? "selected" : ""}>${esc(c)}</option>`).join("")}</select></label>
         <p class="portal-form-error" id="portal-add-error" hidden></p>
-        <div class="modal-foot"><span class="foot-note">${icon("info", 13)} 保存后出现在门户库，可收藏、搜索、关闭。</span><div class="foot-actions"><button type="button" class="btn btn-ghost btn-sm" data-action="close-modal">取消</button><button type="button" class="btn btn-primary btn-sm" data-action="portal-add-save">添加门户</button></div></div>
+        <div class="modal-foot"><span class="foot-note">${icon("info", 13)} 保存后出现在快捷入口，可收藏、搜索、关闭。</span><div class="foot-actions"><button type="button" class="btn btn-ghost btn-sm" data-action="close-modal">取消</button><button type="button" class="btn btn-primary btn-sm" data-action="portal-add-save">添加门户</button></div></div>
       </div>`, { label: "添加门户" });
   }
 
@@ -1083,11 +1108,11 @@
       return `<div class="portal-import-row">
         <span class="portal-ic" style="--pc-accent:${esc(d.accent)}">${icon(d.icon, 20)}</span>
         <div><b>${esc(d.name)}</b><small>${esc(d.category)} · ${esc(d.desc)}</small></div>
-        ${exists ? `<span class="portal-imported">已在门户库</span>` : `<button type="button" class="btn btn-ghost btn-sm" data-action="portal-import-one" data-name="${esc(d.name)}">导入</button>`}
+        ${exists ? `<span class="portal-imported">已在快捷入口</span>` : `<button type="button" class="btn btn-ghost btn-sm" data-action="portal-import-one" data-name="${esc(d.name)}">导入</button>`}
       </div>`;
     }).join("");
     return modalShell(`
-      <div class="modal-head"><div><div class="eyebrow">门户库</div><h2>从浏览器导入</h2><p class="modal-sub">模拟当前浏览器里发现的书签与已打开标签；逐条导入到门户库。</p></div></div>
+      <div class="modal-head"><div><div class="eyebrow">快捷入口</div><h2>从浏览器导入</h2><p class="modal-sub">模拟当前浏览器里发现的书签与已打开标签；逐条导入到快捷入口。</p></div></div>
       <div class="modal-body portal-import-list">${rows}
         <div class="modal-foot"><span class="foot-note">${icon("info", 13)} 离线原型只读取本地模拟清单。</span><div class="foot-actions"><button type="button" class="btn btn-ghost btn-sm" data-action="close-modal">关闭</button></div></div>
       </div>`, { label: "从浏览器导入门户" });
@@ -3438,7 +3463,7 @@
     const kits = [
       ["ConversationProgress", "原型工坊 · 对话进度看板", "1 个根组件 + 数据（阶段 / 进度 / 当前 / 下一步 / 证据）；整张卡点击跳到详细对话 Tab。", "3 条消息 · 1 个组件"],
       ["Blocks · 生成式", "对话轨迹 / 案例详情", "一个根组件消费 blocks[]：heading / kpiGrid / chips / split / navList / detailPanel / candidateList / keyValueGrid / dataTable / toolChain / bullets / note；未识别块落 JSON 兜底，不崩。", "14 种块类型 · 生成式"],
-      ["PortalCard", "门户库 · 门户卡片", "1 个根组件 + portal 数据（name / category / subtitle / fav / accent / icon）；打开状态与收藏由数据驱动，搜索 / 分类筛选即时重建网格。", "1 个 surface / 门户"],
+      ["PortalCard", "快捷入口 · 门户卡片", "1 个根组件 + portal 数据（name / category / subtitle / fav / accent / icon）；打开状态与收藏由数据驱动，搜索 / 分类筛选即时重建网格。", "1 个 surface / 门户"],
       ["FocusBand · AttentionMap", "交付概览 · 焦点条 / 注意力坐标", "FocusBand 根组件 + 数据（attnCount / blockedCount / okCount / items）：大数字、坐标系、图例、焦点列表同源；说明弹窗用 AttentionMap surface（逐条需求点 + 象限 groups + selectedQuadrant / selectedReq），点/象限/图例都能切换下面列出的对话。", "1 个根组件 · 48 个逐条点 · 4 个象限"],
       ["RequirementCard × 8", "交付概览 · 按阶段 / 按版本", "BoardColumns → StageColumn / BoardVersion → VersionLane → CommuteCard…GenericCard；每张卡只需 /cards/{id}。", "1 个 surface · 48 个卡组件"],
       ["TestPlanWorkbench", "方案阶段 · 测试方案 Tab", "PlanProgress + PlanCheck + PlanScope + RoleItem + A2UI Button；勾选检查点 / 切换范围即时重算覆盖率。", "数据：checks / scopes / roles"],
@@ -3957,7 +3982,7 @@
         const error = document.getElementById("portal-add-error");
         const fail = (msg) => { if (error) { error.hidden = false; error.textContent = msg; } };
         if (!name) { fail("请先填写门户名称"); break; }
-        if (state.portals.some((p) => p.name === name)) { fail("门户库里已经有同名门户"); break; }
+        if (state.portals.some((p) => p.name === name)) { fail("快捷入口里已经有同名门户"); break; }
         state.portals.push({
           id: `custom-${Date.now()}`, name, category, desc: url ? `自定义 · ${url}` : "自定义门户",
           fav: false, accent: "#5b6b82", icon: "grid", url: url || "custom.local",
@@ -3972,7 +3997,7 @@
       case "portal-import-one": {
         const found = PORTAL_IMPORTABLE.find((x) => x.name === el.dataset.name);
         if (!found) break;
-        if (state.portals.some((p) => p.name === found.name)) { toast("这个门户已在门户库"); break; }
+        if (state.portals.some((p) => p.name === found.name)) { toast("这个门户已在快捷入口"); break; }
         state.portals.push({ ...found, id: `custom-${Date.now()}`, fav: false });
         state.modal = null;
         renderModal();
@@ -4096,6 +4121,15 @@
         state.saSourceFilter = el.dataset.source || "all";
         window.scrollTo(0, 0);
         renderApp();
+        break;
+      }
+      case "sa-active-hide": {
+        const id = el.dataset.sessionId;
+        if (id) {
+          state.saActiveHidden.add(id);
+          renderApp();
+          toast("已从活跃对话移除 · Session 仍在 SuperAgent 列表里");
+        }
         break;
       }
       case "sa-select-all": {

@@ -32,7 +32,7 @@ const PAGE_ITEMS = [
   { page: "dsh", label: "SuperAgent", icon: "chat", badge: "dsh" },
   { page: "board", label: "交付概览", icon: "board" },
   { page: "todos", label: "我的待办", icon: "todo", badge: "todos" },
-  { page: "portals", label: "门户库", icon: "grid" },
+  { page: "portals", label: "快捷入口", icon: "grid" },
   { page: "studio", label: "原型工坊", icon: "spark" },
   { page: "reflow", label: "案例回流", icon: "repeat" },
   { page: "ops", label: "运行中心", icon: "pulse" },
