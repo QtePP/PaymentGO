@@ -170,6 +170,14 @@
   - 首次搜索需要为历史会话建立 FTS5 索引，可能等待较久；之后命中更快。**实测**：2026-12-15 首次在 941MB 历史上建索引，处理 **2,219 个会话 / 413,281 条文档**，索引约 **1GB**，耗时约 6 分钟；随后同一查询 `子代理` → **20 条命中、约 16.6 秒**。首次索引期间若会话仍在写入，可能返回 `session-search persistence observation did not stabilize after one retry`（`gateway/internal`），重试即可；建完索引后结果正常。
   - 实测点第一条结果 → 进入真实 DSH Session `session-23da9efa-…`，宿主左栏仍常驻并高亮 SuperAgent；0 console errors。搜索结果是跨全部历史（不止当前 36 条），不在当前列表里的结果会显示 sessionId + 片段。
 
+### DSH 新特性 · 持续关注
+
+后续每个 DSH release 到来时先看：`docs/upgrade-guide` 的 breaking changes；`session-query` / `session-controller` / `preset` / `team` / CUA 的新 surfaces；以及它是否能让「交付优先 · 例外驱动」更省注意力、更可信、更可验。
+
+- 0.3.0-rc.2 已用：**SQLite FTS5 `session-query-sqlite` + `ctx.sessions.search`**（历史会话全文搜索，覆盖全部历史，不只看当前列表）。
+- 待评估：Agent preset / chat mode（新建 SuperAgent 时选 preset）、Agent Teams / subagent tree、session fork / sidechat、SQLite 更多过滤条件与中文分词、CUA native、插件管理新入口。
+- 取舍原则：先小范围 dry-run；每个新特性必须说清「解决哪个现有问题」；不增加全局模式；不突破本体边界（不代确认验收等）。
+
 ## DSH 插件：从看板跳到真实 DSH 对话
 
 **DSH 是底座**：会话 / session list、工作区、对话与打开会话（`ctx.uiWorkspace.openSession`）都来自 DSH；A2UI 看板只是构建在 DSH 上的视图层，PaymentGo 是目前挂载的样例业务内容，不是独立应用。这版前端是 **DSH（Windows 下）的客户端插件**。A2UI 看板只承载从对话里派生的**可枚举确定事项**（阶段、进度、清单、证据）；开放式讨论、判断和跨需求修改仍必须回到对应的 **DSH 对话** 继续。因此所有「对话 / 和 SE 助手对话 / 和原型助手对话」入口在插件里都打开真实 DSH 会话，而不是停在原型内模拟 chat。
