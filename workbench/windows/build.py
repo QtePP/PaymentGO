@@ -38,7 +38,10 @@ def restore_and_publish(stage, arch, page, dsh):
         if ".win-" in name and (".win-" + arch + ".") not in name:
             continue
         source = next(packages.glob("*/*/" + name), None)
-        check(source and digest(source) == checksum, "NuGet 锁定版本或摘要不符 " + name)
+        actual = digest(source) if source else None
+        check(source and actual == checksum,
+              "NuGet 锁定版本或摘要不符 " + name + " source=" + repr(str(source)) + " sha=" + repr(actual)
+              + " candidates=" + repr([str(p) for p in packages.glob("*/*/" + name)]))
         verified.append(source)
     if not dsh:
         run([DOTNET, "nuget", "verify", "--all", *verified], stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
