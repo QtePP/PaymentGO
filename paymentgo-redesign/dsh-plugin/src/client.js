@@ -29,7 +29,7 @@ const railStateListeners = new Set();
 const iframeNavHandlers = new Set();
 
 const PAGE_ITEMS = [
-  { page: "dsh", label: "DSH 对话", icon: "chat", badge: "dsh" },
+  { page: "dsh", label: "SuperAgent", icon: "chat", badge: "dsh" },
   { page: "board", label: "交付概览", icon: "board" },
   { page: "todos", label: "我的待办", icon: "todo", badge: "todos" },
   { page: "portals", label: "门户库", icon: "grid" },
@@ -308,6 +308,90 @@ function apply(ctx) {
     }
   };
 
+  const notifyApp = (payload) => {
+    try {
+      for (const frame of document.querySelectorAll("iframe")) {
+        if (frame.title === "DSH 看板 · PaymentGo 样例" && frame.contentWindow) {
+          frame.contentWindow.postMessage({ source: "paymentgo-host", ...payload }, "*");
+        }
+      }
+    } catch (error) {
+      console.error("[paymentgo-workbench] notify app failed", error);
+    }
+  };
+
+  // DSH SuperAgent 总管（用户分身）对真实 Session 的动作。全部走客户端公开的
+  // session face：prompt / cancel / create；不碰 session 文件，不伪造回执。
+  const runSuperAgentCommand = async (data) => {
+    const command = typeof data.command === "string" ? data.command : "";
+    const ids = Array.isArray(data.ids) ? data.ids.filter((id) => typeof id === "string") : [];
+    try {
+      if (command === "new") {
+        const text = typeof data.text === "string" ? data.text.trim() : "";
+        const snapshot = ctx.sessions.list.getSnapshot();
+        const recent = snapshot.ids
+          .map((id) => snapshot.byId[id])
+          .filter((s) => s && !s.blank && s.cwd)
+          .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))[0];
+        const newId = await ctx.sessions.create(recent && recent.cwd ? { cwd: recent.cwd } : {});
+        if (text) {
+          let ref;
+          try {
+            ref = ctx.sessions.retain(newId, { source: "controllerOperation" });
+            await ref.ready;
+            const result = await ref.binding.session.prompt([{ type: "text", text }], "queue");
+            if (result && result.ok === false) throw new Error(result.error && result.error.message || "新 SuperAgent 的 prompt 被拒绝");
+          } finally {
+            try { if (ref && typeof ref.release === "function") ref.release(); } catch (error) { console.error("[paymentgo-workbench] release new session failed", error); }
+          }
+        }
+        notifyApp({ type: "paymentgo:superagent-result", command, message: `总管已新建 SuperAgent · ${String(newId).slice(-8)}${text ? " · 已派出首个任务" : " · 空白会话"}` });
+        activePage = "dsh";
+        broadcastRail();
+        ctx.uiWorkspace.openSession(newId);
+        return;
+      }
+      if (command === "prompt" || command === "cancel") {
+        const text = typeof data.text === "string" ? data.text.trim() : "";
+        if (command === "prompt" && !text) {
+          notifyApp({ type: "paymentgo:superagent-result", command, message: "派任务需要任务文本" });
+          return;
+        }
+        const results = await Promise.all(ids.map(async (id) => {
+          let ref;
+          try {
+            ref = ctx.sessions.retain(id, { source: "controllerOperation" });
+            await ref.ready;
+            const session = ref.binding && ref.binding.session;
+            if (!session) throw new Error("Session 还未就绪");
+            const result = command === "prompt"
+              ? await session.prompt([{ type: "text", text }], "queue")
+              : await session.cancel();
+            if (result && result.ok === false) throw new Error(result.error && result.error.message || "宿主拒绝");
+            return { id, ok: true };
+          } catch (error) {
+            return { id, ok: false, message: String(error && error.message || error) };
+          } finally {
+            try { if (ref && typeof ref.release === "function") ref.release(); } catch (error) { console.error("[paymentgo-workbench] release session failed", error); }
+          }
+        }));
+        const ok = results.filter((r) => r.ok).length;
+        const failures = results.filter((r) => !r.ok);
+        if (failures.length) console.warn("[paymentgo-workbench] superagent failures", failures);
+        notifyApp({
+          type: "paymentgo:superagent-result", command, ok, total: ids.length,
+          message: command === "prompt"
+            ? `总管已派发 ${ok}/${ids.length} 个 SuperAgent${failures.length ? ` · ${failures.length} 个失败` : ""}`
+            : `总管已停止 ${ok}/${ids.length} 个 SuperAgent${failures.length ? ` · ${failures.length} 个失败` : ""}`,
+        });
+        return;
+      }
+    } catch (error) {
+      console.error("[paymentgo-workbench] superagent command failed", error);
+      notifyApp({ type: "paymentgo:superagent-result", command, message: `总管执行失败：${String(error && error.message || error)}` });
+    }
+  };
+
   ctx.effect(() => {
     const onMessage = (event) => {
       const data = event && event.data;
@@ -334,6 +418,7 @@ function apply(ctx) {
         return;
       }
       if (data.type === "paymentgo:host-command") runHostCommand(data);
+      if (data.type === "paymentgo:superagent-command") void runSuperAgentCommand(data);
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);

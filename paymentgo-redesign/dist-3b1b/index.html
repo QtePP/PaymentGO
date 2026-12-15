@@ -1466,6 +1466,52 @@ html[data-host-rail="1"] .rail{display:none}
 .ws-session-empty h3{margin:2px 0 0;font-size:14px;color:var(--ink);font-weight:600}
 .ws-session-empty p{margin:0;font-size:10.5px;line-height:1.65;max-width:480px}
 
+/* ============ SuperAgent 总管 · 用户分身 ============ */
+.sa-manager{margin:2px 0 16px;padding:16px 18px 12px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(120deg,var(--surface),var(--paper));box-shadow:0 6px 18px rgba(16,25,40,.04)}
+.sa-manager-main{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sa-manager-avatar{width:44px;height:44px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;background:var(--blue-soft);color:var(--blue);flex:none;border:1px solid color-mix(in srgb,var(--blue) 22%,var(--line))}
+.sa-manager-copy{flex:1;min-width:260px}
+.sa-manager-copy h2{margin:0 0 3px;font-size:17px;line-height:1.3;letter-spacing:-.01em;font-weight:650;color:var(--ink)}
+.sa-manager-copy p{margin:0;font-size:10.5px;line-height:1.55;color:var(--sub)}
+.sa-manager-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sa-manager-chips{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);font-size:9.5px;color:var(--muted)}
+.sa-manager-chips span{font-weight:650;color:var(--sub)}
+.sa-manager-chips i{font-style:normal;padding:2px 7px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--sub)}
+.sa-onto-strip{display:flex;align-items:center;gap:6px;margin-bottom:10px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--paper);font-size:10px;color:var(--sub)}
+.sa-onto-strip .link-btn{margin-left:auto}
+.sa-pick-head{display:flex;align-items:center;gap:8px;margin:2px 0 7px;font-size:10.5px;color:var(--sub)}
+.sa-pick-head b{font-size:11.5px;font-weight:650;color:var(--ink)}
+.sa-pick-head > div{margin-left:auto;display:flex;gap:8px}
+.sa-pick-list{display:flex;flex-direction:column;gap:3px;max-height:230px;overflow-y:auto;padding:2px 4px 2px 0;margin-bottom:13px}
+.sa-pick{display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid transparent;border-radius:8px;background:var(--paper);cursor:pointer}
+.sa-pick:hover{border-color:var(--line)}
+.sa-pick.selected{border-color:color-mix(in srgb,var(--blue) 30%,var(--line));background:var(--blue-soft)}
+.sa-pick input{flex:none;width:13px;height:13px;accent-color:var(--blue)}
+.sa-pick-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.sa-pick-main b{font-size:10.5px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sa-pick-main small{font-size:9px;color:var(--muted)}
+.sa-pick-state{flex:none;font-family:var(--mono);font-size:8.5px;color:var(--muted)}
+.sa-pick-state.on{color:var(--blue);font-weight:650}
+.sa-prompt{display:block;width:100%;min-height:76px;padding:10px 12px;border:1px solid var(--line-2);border-radius:10px;background:var(--surface);font:inherit;font-size:12px;line-height:1.6;color:var(--ink);resize:vertical;outline:none}
+.sa-prompt:focus{border-color:#9eb2e3;box-shadow:0 0 0 3px rgba(61,99,204,.1)}
+.sa-modal-error{margin:8px 0 0;font-size:11px;color:#a83526}
+.sa-onto-meta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:11px;font-size:10px;color:var(--muted)}
+.sa-onto-meta b{font-family:var(--mono);font-weight:650;color:var(--sub)}
+.sa-onto-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.sa-onto-card{padding:10px 11px;border:1px solid var(--line);border-radius:11px;background:var(--paper)}
+.sa-onto-card-head{display:flex;align-items:center;gap:6px;margin-bottom:6px;font-size:11px;color:var(--sub)}
+.sa-onto-card-head b{font-weight:650;color:var(--ink)}
+.sa-onto-card ul{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.sa-onto-card li{display:flex;flex-direction:column;gap:1px;font-size:10.5px;line-height:1.5;color:var(--ink-2)}
+.sa-onto-card code{font-family:var(--mono);font-size:8.5px;color:var(--blue);letter-spacing:.01em}
+.sa-onto-card em{font-style:normal;font-size:8.5px;color:var(--muted)}
+.sa-onto-rule{display:flex;align-items:flex-start;gap:7px;margin-top:12px;padding:9px 11px;border:1px solid color-mix(in srgb,var(--amber) 35%,var(--line));border-radius:10px;background:color-mix(in srgb,var(--amber) 7%,var(--surface));font-size:10.5px;line-height:1.6;color:var(--sub)}
+.sa-onto-rule b{color:var(--ink)}
+@media (max-width:700px){
+  .sa-onto-grid{grid-template-columns:1fr}
+  .sa-manager-main{align-items:flex-start}
+}
+
 /* ============ responsive ============ */
 @media (max-width:1180px){
   .rail{width:190px}
@@ -2646,6 +2692,7 @@ html[data-theme="3b1b"] .attention-map-modal{--fm-ink:#eaf4ff;--fm-muted:#9cb3cb
     amQuadrant: "attn",
     amReq: "",
     wsPickerFor: "",
+    saSelected: new Set(),
     portals: PORTAL_SEED.map((p) => ({ ...p })),
     portalTab: "library",
     portalTabs: ["wisedevops", "harmony", "cloud", "analytics"],
@@ -2710,7 +2757,7 @@ html[data-theme="3b1b"] .attention-map-modal{--fm-ink:#eaf4ff;--fm-muted:#9cb3cb
         </div>
         <div class="rail-section">每天看</div>
         <nav class="rail-nav">
-          ${nav("dsh", "chat", "DSH 对话", state.dshSessions.length ? String(state.dshSessions.length) : "")}
+          ${nav("dsh", "chat", "SuperAgent", state.dshSessions.length ? String(state.dshSessions.length) : "")}
           ${nav("board", "board", "交付概览")}
           ${nav("todos", "todo", "我的待办", todoCount)}
         </nav>
@@ -3275,6 +3322,47 @@ html[data-theme="3b1b"] .attention-map-modal{--fm-ink:#eaf4ff;--fm-muted:#9cb3cb
     return parts[parts.length - 1] || cwd;
   }
 
+  // 用户分身本体（离线演练数据）：总管做判断 / 派任务时只引用这里已确认的事实。
+  // 谓词沿用本体建模的 predicate 记法（identity.* / goal.* / pref.* / ...）。
+  const SUPERAGENT_ONTOLOGY = {
+    version: "v0.1",
+    updated: "2026-12-15 11:20",
+    groups: [
+      { key: "identity", label: "身份", icon: "user", facts: [
+        { p: "identity.role", v: "产品 · 支付业务 · 林芮（演练用户）", src: "演练画像" },
+        { p: "identity.owns", v: "PG-243 / PG-247 / PG-248 的验收与拍板", src: "交付看板" },
+      ] },
+      { key: "goal", label: "目标", icon: "pulse", facts: [
+        { p: "goal.active", v: "每条需求从澄清到交付可追溯；先处理需要我决定的事", src: "当前焦点" },
+      ] },
+      { key: "value", label: "价值 / 判断", icon: "shield", facts: [
+        { p: "value.core", v: "没有证据不拍板", src: "决策记录" },
+        { p: "value.core", v: "自动推进不打扰，只在需要时出现", src: "看板设计" },
+      ] },
+      { key: "pref", label: "偏好", icon: "spark", facts: [
+        { p: "pref.comm", v: "先结论后证据；可点击、可回查，不写长文", src: "历史对话" },
+        { p: "pref.attention", v: "一次只看几件需要我决定的事", src: "焦点条" },
+      ] },
+      { key: "decision", label: "决策风格", icon: "board", facts: [
+        { p: "decision.style", v: "待验收必须本人确认；外部等待只需提醒", src: "验收流程" },
+        { p: "decision.style", v: "高风险优先；没把握就先列选项再问", src: "历史决定" },
+      ] },
+      { key: "relation", label: "关系", icon: "layers", facts: [
+        { p: "relation.se", v: "高远 · SE 测试方案", src: "协作记录" },
+        { p: "relation.cloud", v: "顾川 · 云侧", src: "协作记录" },
+        { p: "relation.test", v: "沈越 · 测试验收", src: "协作记录" },
+      ] },
+      { key: "risk", label: "边界 / 禁区", icon: "lock", facts: [
+        { p: "risk.boundary", v: "不代替本人确认验收", src: "权限规则" },
+        { p: "risk.boundary", v: "不伪造回执、不越过权限", src: "红线" },
+      ] },
+      { key: "habit", label: "习惯", icon: "clock", facts: [
+        { p: "habit.morning", v: "早上先看焦点条，再看需我验收的事", src: "日常" },
+      ] },
+    ],
+  };
+  const SA_ONTOLOGY_BRIEF = "按用户本体：先给结论，再给可回查证据；不要替用户确认验收；需要用户拍板时先列选项。";
+
   function dshSessionModel(s) {
     const id = String(s.id || "");
     return {
@@ -3287,16 +3375,16 @@ html[data-theme="3b1b"] .attention-map-modal{--fm-ink:#eaf4ff;--fm-muted:#9cb3cb
   }
 
   function dshSessionCardHTML(m) {
-    return `<button type="button" class="dsh-session-card ${esc(m.stateClass)}" data-action="open-dsh-session" data-session-id="${esc(m.sessionId)}" aria-label="打开 DSH 对话 ${esc(m.title)}">
+    return `<button type="button" class="dsh-session-card ${esc(m.stateClass)}" data-action="open-dsh-session" data-session-id="${esc(m.sessionId)}" aria-label="打开 SuperAgent ${esc(m.title)}">
       <span class="dsc-head">
-        <span class="dsc-tag">DSH 对话</span>
+        <span class="dsc-tag">SuperAgent</span>
         <span class="dsc-state">${icon(m.running ? "pulse" : "clock", 12)}${esc(m.stateLabel)}</span>
         <span class="dsc-origin">${esc(m.originLabel)}</span>
       </span>
       <span class="dsc-title">${esc(m.title)}</span>
       <span class="dsc-meta">${icon("layers", 12)}<span>${esc(m.workspace)}</span><span>·</span><span>${esc(m.updatedLabel)}</span></span>
       <span class="dsc-id">${esc(m.sessionId)}</span>
-      <span class="dsc-foot"><span>A2UI 只读摘要 · 详细内容在 DSH 对话</span><span class="dsc-cta">打开 DSH 对话 ${icon("arrow", 13)}</span></span>
+      <span class="dsc-foot"><span>A2UI 摘要 · 一行 sessionId 就是一个 SuperAgent</span><span class="dsc-cta">打开 SuperAgent ${icon("arrow", 13)}</span></span>
     </button>`;
   }
 
@@ -3309,29 +3397,56 @@ html[data-theme="3b1b"] .attention-map-modal{--fm-ink:#eaf4ff;--fm-muted:#9cb3cb
     ];
   }
 
+  function superAgentManagerPanelHTML(sessions) {
+    const running = sessions.filter((s) => s.running).length;
+    const workspaces = new Set(sessions.map((s) => s.cwd || "").filter(Boolean)).size;
+    const factCount = SUPERAGENT_ONTOLOGY.groups.reduce((n, g) => n + g.facts.length, 0);
+    return `<section class="sa-manager" aria-label="DSH SuperAgent 总管 · 用户分身">
+      <div class="sa-manager-main">
+        <span class="sa-manager-avatar">${icon("spark", 22)}</span>
+        <div class="sa-manager-copy">
+          <div class="eyebrow">DSH SuperAgent · 用户分身</div>
+          <h2>总管所有 ${sessions.length} 个 SuperAgent</h2>
+          <p>${running} 个运行中 · ${workspaces} 个工作区 · 本体 ${SUPERAGENT_ONTOLOGY.version}：${SUPERAGENT_ONTOLOGY.groups.length} 组 ${factCount} 个事实</p>
+        </div>
+        <div class="sa-manager-actions">
+          <button type="button" class="btn btn-ghost btn-sm" data-action="open-sa-ontology">${icon("layers", 14)}用户分身本体</button>
+          <button type="button" class="btn btn-primary btn-sm" data-action="sa-manager-open">${icon("spark", 14)}派任务 / 控制</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-action="sa-new-open">${icon("plus", 14)}新建 SuperAgent</button>
+        </div>
+      </div>
+      <div class="sa-manager-chips"><span>分身口径</span><i>先结论后证据</i><i>不代替本人确认验收</i><i>需你拍板先列选项</i></div>
+    </section>`;
+  }
+
   function dshPageHTML() {
     const sessions = Array.isArray(state.dshSessions) ? state.dshSessions : [];
+    const manager = superAgentManagerPanelHTML(sessions);
+    const pageTitle = "SuperAgent 总管";
+    const pageSub = "一个 DSH 对话 = 一个 SuperAgent（sessionId 即它的身份）。总管是你的用户分身：先按本体建模读懂你，再管理所有 SuperAgent。";
     if (!sessions.length) {
-      return `${pageHead("DSH 对话", "DSH 是底座：会话列表 / 工作区 / 跳转能力来自宿主；A2UI 只是这层看板的渲染方式，详细工作回到 DSH 对话。")}
+      return `${pageHead(pageTitle, pageSub)}
+        ${manager}
         <div class="dsh-empty-state">
           ${icon("chat", 26)}
-          <h3>${state.dshConnected ? "当前 DSH 实例没有非空对话" : "尚未连接 DSH 对话列表"}</h3>
-          <p>${state.dshConnected ? "开始一段 DSH 对话后，看板会自动出现；每个对话由 A2UI 生成一张只读卡片。" : "独立 HTML 预览里没有宿主数据。装进 DSH 插件后，这里会读取当前 DSH 实例的真实 session list；卡片展示状态 / 工作区 / 最近更新时间，点击卡片会打开对应 DSH 对话。"}</p>
+          <h3>${state.dshConnected ? "当前 DSH 实例没有非空 SuperAgent" : "尚未连接 DSH 对话列表"}</h3>
+          <p>${state.dshConnected ? "开始一段 DSH 对话后，它就会成为一个 SuperAgent；总管会把它纳入管理。" : "独立 HTML 预览里没有宿主数据。装进 DSH 插件后，这里会读取当前 DSH 实例的真实 session list；每个 Session 就是一个 SuperAgent，总管可派任务 / 新建 / 停止。"}</p>
           <div class="dsh-empty-actions">
-            <button type="button" class="btn btn-ghost btn-sm" data-action="nav" data-page="studio">先看模拟对话进度板</button>
-            <button type="button" class="btn btn-quiet btn-sm" data-action="open-about">为什么不是把对话搬进看板？</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-action="sa-new-open">${icon("plus", 14)}新建 SuperAgent</button>
+            <button type="button" class="btn btn-quiet btn-sm" data-action="open-about">为什么是「用户分身 + SuperAgent」？</button>
           </div>
         </div>`;
     }
-    return `${pageHead("DSH 对话", "DSH 是底座：对话、工作区和会话跳转来自宿主，卡片只是 A2UI 封装的只读摘要；点击打开对应的 DSH 对话，详细工作不在看板里完成。")}
+    return `${pageHead(pageTitle, pageSub)}
+      ${manager}
       <div class="dsh-board-head">
-        <div><div class="section-label">DSH 对话看板 · 宿主已连接</div><h2>${sessions.length} 个对话</h2></div>
+        <div><div class="section-label">SuperAgent 列表 · 宿主已连接</div><h2>${sessions.length} 个 SuperAgent</h2></div>
         <span class="dsh-live-tag">${icon("check", 13)} 真实 session list</span>
       </div>
       <div class="dsh-session-grid">
         ${sessions.map((s) => renderA2UISurface(buildDshSessionMessages(s))).join("")}
       </div>
-      <p class="studio-note">${icon("info", 14)} 这是基于 DSH session list 的只读进度看板：状态、工作区与最近更新时间来自宿主；更开放的工作请点卡片打开 DSH 对话继续。</p>`;
+      <p class="studio-note">${icon("info", 14)} 每个卡片就是一个 SuperAgent（真实 DSH Session）；点卡片进入它自己的工作区会话。总管是用户分身——所有 SuperAgent 都归它协调，但它不替你确认验收。</p>`;
   }
 
   /* ---------- studio (prototype assistants) ---------- */
@@ -5387,6 +5502,63 @@ html[data-theme="3b1b"] .attention-map-modal{--fm-ink:#eaf4ff;--fm-muted:#9cb3cb
       </div>`, { label: "选择工作区 Session", wide: true });
   }
 
+  function saPickRowHTML(s, selected) {
+    const m = dshSessionModel(s);
+    return `<label class="sa-pick${selected ? " selected" : ""}">
+      <input type="checkbox" data-sa-check="${esc(s.id)}" ${selected ? "checked" : ""}>
+      <span class="sa-pick-main"><b>${esc(m.title)}</b><small>${esc(m.workspace)} · ${esc(m.updatedLabel)} · ${esc(m.originLabel)}${m.running ? " · 运行中" : ""} · #${esc(String(s.id).slice(-8))}</small></span>
+      <span class="sa-pick-state${m.running ? " on" : ""}">${esc(m.stateLabel)}</span>
+    </label>`;
+  }
+
+  function saManagerModalHTML() {
+    const sessions = Array.isArray(state.dshSessions) ? [...state.dshSessions].sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)) : [];
+    const valid = new Set(sessions.map((s) => s.id));
+    const selectedIds = [...state.saSelected].filter((id) => valid.has(id));
+    const runningSelected = sessions.filter((s) => s.running && selectedIds.includes(s.id)).length;
+    const factCount = SUPERAGENT_ONTOLOGY.groups.reduce((n, g) => n + g.facts.length, 0);
+    return modalShell(`
+      <div class="modal-head"><div><div class="eyebrow">DSH SuperAgent 总管 · 用户分身</div><h2>派任务 / 控制 SuperAgent</h2><p class="modal-sub">总管按本体 ${esc(SUPERAGENT_ONTOLOGY.version)} 代表你：先结论后证据 · 不代替你确认验收 · 需你拍板时先列选项。</p></div></div>
+      <div class="modal-body sa-manager-modal">
+        <div class="sa-onto-strip">${icon("layers", 14)}<span>本体建模 · ${SUPERAGENT_ONTOLOGY.groups.length} 组 ${factCount} 个事实 · 用于分身派单</span><button type="button" class="link-btn" data-action="open-sa-ontology">查看本体</button></div>
+        <div class="sa-pick-head"><b>选择 SuperAgent</b><span id="sa-sel-count">已选 ${selectedIds.length} / ${sessions.length}</span><div><button type="button" class="link-btn" data-action="sa-select-all">全选</button><button type="button" class="link-btn" data-action="sa-select-clear">清空</button></div></div>
+        <div class="sa-pick-list">${sessions.map((s) => saPickRowHTML(s, selectedIds.includes(s.id))).join("")}</div>
+        <label class="field-label" for="sa-prompt">给选中的 SuperAgent 派任务</label>
+        <textarea id="sa-prompt" class="sa-prompt" rows="3" placeholder="例如：汇总你当前的进度与卡点；或检查这个需求还缺哪条验收证据。"></textarea>
+        <p class="sa-modal-error" id="sa-error" role="alert" hidden></p>
+        <div class="modal-foot"><span class="foot-note">${icon("info", 13)} 派任务会向每个选中的真实 Session 发一条 user prompt（queue）；停止会 cancel 运行中的 turn；总管不替你确认验收。</span><div class="foot-actions">
+          <button type="button" class="btn btn-quiet btn-sm" data-action="sa-stop">${icon("pause", 13)}停止运行中 (<span id="sa-stop-count">${runningSelected}</span>)</button>
+          <button type="button" class="btn btn-primary btn-sm" data-action="sa-send">${icon("spark", 13)}派任务 (<span id="sa-send-count">${selectedIds.length}</span>)</button>
+        </div></div>
+      </div>`, { label: "DSH SuperAgent 总管 · 派任务 / 控制", wide: true });
+  }
+
+  function saNewModalHTML() {
+    return modalShell(`
+      <div class="modal-head"><div><div class="eyebrow">SuperAgent · 新建</div><h2>让总管新建一个 SuperAgent</h2><p class="modal-sub">每个 SuperAgent 就是一个新的 DSH 会话；默认在当前 / 最近工作区创建。写一段首任务，或留空建一个空白 SuperAgent。</p></div></div>
+      <div class="modal-body sa-new-modal">
+        <label class="field-label" for="sa-new-prompt">首个任务（可选）</label>
+        <textarea id="sa-new-prompt" class="sa-prompt" rows="4" placeholder="例如：盘点支付结果页领券失败的所有证据缺口，给我结论和下一步。"></textarea>
+        <p class="sa-modal-error" id="sa-new-error" role="alert" hidden></p>
+        <div class="modal-foot"><span class="foot-note">${icon("info", 13)} 总管按用户本体创建：新的 DSH Session 会成为众多 SuperAgent 之一，之后可在「派任务 / 控制」里继续管理。</span><div class="foot-actions"><button type="button" class="btn btn-ghost btn-sm" data-action="sa-manager-open">返回选择</button><button type="button" class="btn btn-primary btn-sm" data-action="sa-create">${icon("plus", 13)}新建并打开</button></div></div>
+      </div>`, { label: "新建 SuperAgent", wide: true });
+  }
+
+  function saOntologyModalHTML() {
+    const groups = SUPERAGENT_ONTOLOGY.groups;
+    const factCount = groups.reduce((n, g) => n + g.facts.length, 0);
+    return modalShell(`
+      <div class="modal-head"><div><div class="eyebrow">SuperAgent 总管 · 用户分身</div><h2>本体建模：总管为什么能代表你</h2><p class="modal-sub">总管不是管理员，是你的数字分身。它只引用这里已确认的本体事实（身份 / 目标 / 偏好 / 边界…）来决定如何组织、如何给 SuperAgent 派任务。</p></div></div>
+      <div class="modal-body sa-ontology-modal">
+        <div class="sa-onto-meta"><span>ontology <b>${esc(SUPERAGENT_ONTOLOGY.version)}</b></span><span>${groups.length} 组 · ${factCount} 个事实</span><span>校准 ${esc(SUPERAGENT_ONTOLOGY.updated)}</span></div>
+        <div class="sa-onto-grid">
+          ${groups.map((g) => `<section class="sa-onto-card"><div class="sa-onto-card-head">${icon(g.icon, 16)}<b>${esc(g.label)}</b></div><ul>${g.facts.map((f) => `<li><code>${esc(f.p)}</code><span>${esc(f.v)}</span><em>${esc(f.src)}</em></li>`).join("")}</ul></section>`).join("")}
+        </div>
+        <div class="sa-onto-rule">${icon("shield", 15)}<span><b>派单时注入的口径：</b>${esc(SA_ONTOLOGY_BRIEF)}</span></div>
+        <div class="modal-foot"><span class="foot-note">${icon("info", 13)} 这是离线的演练本体（模拟）；真实环境可读取 DSH 本体 / 对话沉淀，只让已确认的事实参与总管判断。</span><div class="foot-actions"><button type="button" class="btn btn-ghost btn-sm" data-action="sa-manager-open">${icon("spark", 13)}去派任务 / 控制</button><button type="button" class="btn btn-primary btn-sm" data-action="close-modal">知道了</button></div></div>
+      </div>`, { label: "用户分身 · 本体建模", wide: true });
+  }
+
   function attentionMapModalHTML() {
     const groups = attentionMapGroups();
     const attn = groups.attn.length;
@@ -5467,6 +5639,9 @@ html[data-theme="3b1b"] .attention-map-modal{--fm-ink:#eaf4ff;--fm-muted:#9cb3cb
     else if (state.modal === "portal-import") modalRoot.innerHTML = portalImportModalHTML();
     else if (state.modal === "attention-map") modalRoot.innerHTML = attentionMapModalHTML();
     else if (state.modal === "workspace-session") modalRoot.innerHTML = workspaceSessionPickerHTML();
+    else if (state.modal === "sa-manager") modalRoot.innerHTML = saManagerModalHTML();
+    else if (state.modal === "sa-new") modalRoot.innerHTML = saNewModalHTML();
+    else if (state.modal === "sa-ontology") modalRoot.innerHTML = saOntologyModalHTML();
     syncBodyLock();
   }
 
@@ -5824,6 +5999,34 @@ html[data-theme="3b1b"] .attention-map-modal{--fm-ink:#eaf4ff;--fm-muted:#9cb3cb
     toast("独立 HTML 预览没有 DSH 宿主；请在 DSH 插件中打开该对话");
   }
 
+  function saSelectedIds() {
+    const valid = new Set((state.dshSessions || []).map((s) => s.id));
+    return [...state.saSelected].filter((id) => valid.has(id));
+  }
+
+  function saModalError(id, text) {
+    const el = document.getElementById(id);
+    if (!el) { toast(text); return; }
+    el.textContent = text;
+    el.hidden = !text;
+  }
+
+  function refreshSaSelectionUI() {
+    const sessions = Array.isArray(state.dshSessions) ? state.dshSessions : [];
+    const selected = saSelectedIds();
+    const running = sessions.filter((s) => s.running && state.saSelected.has(s.id)).length;
+    const count = document.getElementById("sa-sel-count");
+    if (count) count.textContent = `已选 ${selected.length} / ${sessions.length}`;
+    const sendCount = document.getElementById("sa-send-count");
+    if (sendCount) sendCount.textContent = String(selected.length);
+    const stopCount = document.getElementById("sa-stop-count");
+    if (stopCount) stopCount.textContent = String(running);
+    for (const input of document.querySelectorAll("[data-sa-check]")) {
+      const row = input.closest(".sa-pick");
+      if (row) row.classList.toggle("selected", input.checked);
+    }
+  }
+
   function handleA2uiAction(action) {
     if (!action || typeof action !== "object") return;
     const { name, context = {} } = action;
@@ -6049,6 +6252,67 @@ html[data-theme="3b1b"] .attention-map-modal{--fm-ink:#eaf4ff;--fm-muted:#9cb3cb
         renderModal();
         break;
       }
+      case "sa-manager-open": {
+        const valid = new Set((state.dshSessions || []).map((s) => s.id));
+        state.saSelected = new Set([...state.saSelected].filter((id) => valid.has(id)));
+        state.modal = "sa-manager";
+        renderModal();
+        break;
+      }
+      case "sa-select-all": {
+        state.saSelected = new Set((state.dshSessions || []).map((s) => s.id));
+        renderModal();
+        break;
+      }
+      case "sa-select-clear": {
+        state.saSelected.clear();
+        renderModal();
+        break;
+      }
+      case "sa-send": {
+        const text = (document.getElementById("sa-prompt")?.value || "").trim();
+        const ids = saSelectedIds();
+        if (!ids.length) { saModalError("sa-error", "先选择至少一个 SuperAgent。"); break; }
+        if (!text) { saModalError("sa-error", "先写要派给它们的任务。"); break; }
+        if (!(window.parent && window.parent !== window)) { saModalError("sa-error", "独立 HTML 预览没有 DSH 宿主，无法派任务。"); break; }
+        closeModal();
+        window.parent.postMessage({
+          type: "paymentgo:superagent-command", source: "paymentgo-redesign", command: "prompt", ids,
+          text: `【DSH SuperAgent 总管 · 用户分身派单】${SA_ONTOLOGY_BRIEF}\n任务：${text}`,
+        }, "*");
+        toast(`已交给 DSH SuperAgent 总管 · ${ids.length} 个 SuperAgent`);
+        break;
+      }
+      case "sa-stop": {
+        const ids = saSelectedIds().filter((id) => (state.dshSessions || []).some((s) => s.id === id && s.running));
+        if (!ids.length) { saModalError("sa-error", "选中的 SuperAgent 里没有运行中的；先勾选运行中的那个。"); break; }
+        if (!(window.parent && window.parent !== window)) { saModalError("sa-error", "独立 HTML 预览没有 DSH 宿主，无法停止。"); break; }
+        closeModal();
+        window.parent.postMessage({ type: "paymentgo:superagent-command", source: "paymentgo-redesign", command: "cancel", ids }, "*");
+        toast(`已交给 DSH SuperAgent 总管 · 停止 ${ids.length} 个`);
+        break;
+      }
+      case "sa-new-open": {
+        state.modal = "sa-new";
+        renderModal();
+        break;
+      }
+      case "sa-create": {
+        const text = (document.getElementById("sa-new-prompt")?.value || "").trim();
+        if (!(window.parent && window.parent !== window)) { saModalError("sa-new-error", "独立 HTML 预览没有 DSH 宿主，无法新建 SuperAgent。"); break; }
+        closeModal();
+        window.parent.postMessage({
+          type: "paymentgo:superagent-command", source: "paymentgo-redesign", command: "new",
+          text: text ? `【DSH SuperAgent 总管 · 用户分身派单】${SA_ONTOLOGY_BRIEF}\n任务：${text}` : "",
+        }, "*");
+        toast("已交给 DSH SuperAgent 总管 · 新建一个 SuperAgent");
+        break;
+      }
+      case "open-sa-ontology": {
+        state.modal = "sa-ontology";
+        renderModal();
+        break;
+      }
       case "back-to-assist": state.newFlow = null; state.modalError = ""; renderModal(); break;
       case "choose-assistant": state.newFlow = { kind: el.dataset.kind, draft: null }; state.modal = "new"; state.modalError = ""; renderModal(); { const t = document.getElementById("assistant-input"); if (t) t.focus(); } break;
       case "open-assistant": state.modal = "new"; state.newFlow = { kind: el.dataset.kind, draft: null }; state.modalError = ""; renderModal(); break;
@@ -6185,6 +6449,12 @@ html[data-theme="3b1b"] .attention-map-modal{--fm-ink:#eaf4ff;--fm-muted:#9cb3cb
   document.addEventListener("change", (e) => {
     const t = e.target;
     if (!(t instanceof HTMLElement)) return;
+    if (t.dataset.saCheck) {
+      if (t.checked) state.saSelected.add(t.dataset.saCheck);
+      else state.saSelected.delete(t.dataset.saCheck);
+      refreshSaSelectionUI();
+      return;
+    }
     if (t.dataset.filter === "business") {
       state.filters.business = t.value;
       renderApp();
@@ -6258,6 +6528,10 @@ html[data-theme="3b1b"] .attention-map-modal{--fm-ink:#eaf4ff;--fm-muted:#9cb3cb
   window.addEventListener("message", (event) => {
     const data = event.data;
     if (!data || data.source !== "paymentgo-host") return;
+    if (data.type === "paymentgo:superagent-result") {
+      toast(data.message || "SuperAgent 总管已执行");
+      return;
+    }
     if (data.type === "paymentgo:host-mode" && data.hostRail) {
       state.hostRail = true;
       document.documentElement.dataset.hostRail = "1";
