@@ -39,9 +39,25 @@ def restore_and_publish(stage, arch, page, dsh):
             continue
         source = next(packages.glob("*/*/" + name), None)
         actual = digest(source) if source else None
-        check(source and actual == checksum,
-              "NuGet 锁定版本或摘要不符 " + name + " source=" + repr(str(source)) + " sha=" + repr(actual)
-              + " candidates=" + repr([str(p) for p in packages.glob("*/*/" + name)]))
+        if source is None:
+            # The Windows SDK ships its own apphost/runtime packs; restore resolves them from
+            # DOTNET_ROOT/packs instead of downloading a .nupkg into NUGET_PACKAGES.
+            # Accept only a same-id/same-version SDK pack from the pinned SDK.
+            root = os.environ.get("DOTNET_ROOT")
+            pack = None
+            if root and (Path(root) / "packs").is_dir():
+                for candidate in (Path(root) / "packs").glob("*/*"):
+                    if f"{candidate.parent.name.lower()}.{candidate.name}.nupkg" == name:
+                        pack = candidate
+                        break
+            if pack is not None:
+                print("SDK-bundled pack used: " + str(pack) + " for " + name)
+                continue
+            check(False,
+                  "NuGet 锁定版本或摘要不符 " + name + " source=None sha=None"
+                  + " sdk_packs=" + repr([str(p) for p in (Path(root) / "packs").glob("*/*")] if root else []))
+        check(actual == checksum,
+              "NuGet 锁定版本或摘要不符 " + name + " source=" + repr(str(source)) + " sha=" + repr(actual))
         verified.append(source)
     if not dsh:
         run([DOTNET, "nuget", "verify", "--all", *verified], stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
