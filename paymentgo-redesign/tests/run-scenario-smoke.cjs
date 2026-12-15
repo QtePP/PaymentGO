@@ -211,6 +211,53 @@ scenario('S7', 'Windows 壳元数据与独立 HTML 无宿主降级', async (page
   assert.match(await text(page.locator('.oc-msg').last()), /独立 HTML 预览没有 DSH 宿主/);
 });
 
+scenario('S8', '浏览器工作台门户：Agent 输入权 → 我来接管 → 交还给 Agent → 输入即接管', async (page) => {
+  await go(page, 'portals');
+  await page.locator('.ptab[data-id="wisedevops"]').click();
+  await sleep(page, 250);
+  assert.equal(await page.locator('.page-head h1').innerText(), 'WiseDevOps');
+  assert.equal(await page.locator('.ptake-bar.agent').count(), 1);
+  assert.match(await text(page.locator('.ptake-bar')), /Agent 正在操作这个门户/);
+  assert.equal(await page.locator('[data-action="portal-takeover"]').count(), 1);
+  assert.equal(await page.locator('[data-action="portal-handback"]').count(), 0);
+
+  await page.locator('[data-action="portal-takeover"]').click();
+  await sleep(page, 220);
+  assert.equal(await page.locator('.ptake-bar.user').count(), 1);
+  assert.match(await text(page.locator('.ptake-bar')), /你已接管这个门户/);
+  assert.equal(await page.locator('[data-action="portal-handback"]').count(), 1);
+  assert.match(await text(page.locator('[data-action="portal-handback"]')), /交还给 Agent/);
+  assert.match(await text(page.locator('#toast')), /你已接管/);
+  assert.equal(await page.locator('.ptab[data-id="wisedevops"] .ptab-takeover-dot').count(), 1);
+
+  // 每个门户标签的输入权独立：切到别的标签不影响你接管的 WiseDevOps。
+  await page.locator('.ptab[data-id="harmony"]').click();
+  await sleep(page, 220);
+  assert.equal(await page.locator('.ptake-bar.agent').count(), 1);
+  await page.locator('.ptab[data-id="wisedevops"]').click();
+  await sleep(page, 220);
+  assert.equal(await page.locator('.ptake-bar.user').count(), 1);
+  assert.match(await text(page.locator('.ptake-bar')), /你已接管这个门户/);
+
+  await page.locator('[data-action="portal-handback"]').click();
+  await sleep(page, 220);
+  assert.equal(await page.locator('.ptake-bar.agent').count(), 1);
+  assert.match(await text(page.locator('.ptake-bar')), /Agent 正在操作这个门户/);
+  assert.match(await text(page.locator('#toast')), /已交还给 Agent/);
+  assert.equal(await page.locator('.ptab[data-id="wisedevops"] .ptab-takeover-dot').count(), 0);
+
+  // 交还后你再次输入，会重新接管输入权。
+  await page.locator('[data-portal-demo-input="wisedevops"]').fill('按回执筛选');
+  await sleep(page, 260);
+  assert.equal(await page.locator('.ptake-bar.user').count(), 1);
+  assert.match(await text(page.locator('#toast')), /你一输入，就接管了这个门户/);
+
+  await page.locator('[data-action="portal-handback"]').click();
+  await sleep(page, 220);
+  assert.equal(await page.locator('.ptake-bar.agent').count(), 1);
+  assert.equal(await page.locator('[data-portal-demo-input="wisedevops"]').inputValue(), '按回执筛选');
+});
+
 async function launchBrowser() {
   const options = { headless: true };
   if (process.env.PG_BROWSER_CHANNEL) {

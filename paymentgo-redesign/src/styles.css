@@ -1496,6 +1496,35 @@ html[data-host-rail="1"] .rail{display:none}
 .ws-session-empty h3{margin:2px 0 0;font-size:14px;color:var(--ink);font-weight:600}
 .ws-session-empty p{margin:0;font-size:10.5px;line-height:1.65;max-width:480px}
 
+/* ============ 浏览器工作台 · Agent 输入权接管 ============ */
+.ptake-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 13px;border-bottom:1px solid var(--line);background:var(--surface)}
+.ptake-bar.user{background:color-mix(in srgb,var(--amber) 7%,var(--surface))}
+.ptake-main{display:flex;align-items:flex-start;gap:8px;flex:1;min-width:210px}
+.ptake-icon{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:var(--blue-soft);color:var(--blue);flex:none}
+.ptake-bar.user .ptake-icon{background:color-mix(in srgb,var(--amber) 18%,var(--surface));color:#96691f}
+.ptake-copy{min-width:0;display:flex;flex-direction:column;gap:2px}
+.ptake-title{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.ptake-title b{font-size:11px;font-weight:650;color:var(--ink)}
+.ptake-badge{padding:1px 5px;border-radius:4px;background:var(--blue);color:#fff;font-family:var(--mono);font-size:7.5px;font-weight:650}
+.ptake-bar.user .ptake-badge{background:#96691f}
+.ptake-copy small{font-size:9px;line-height:1.5;color:var(--muted)}
+.ptake-actions{display:flex;gap:5px;flex:none}
+.ptake-input{display:flex;align-items:center;gap:7px;margin:0;padding:7px 13px;border-bottom:1px solid var(--line);background:var(--paper);font-size:9px;color:var(--muted)}
+.ptake-input > span{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;flex:none}
+.ptake-input input{flex:1;min-width:90px;height:27px;border:1px solid var(--line);border-radius:6px;background:var(--surface);padding:0 8px;font:inherit;font-size:10px;color:var(--ink);outline:none}
+.ptake-input input:focus{border-color:var(--blue);box-shadow:0 0 0 2px color-mix(in srgb,var(--blue) 12%,transparent)}
+.ptake-input.is-user{background:color-mix(in srgb,var(--amber) 5%,var(--surface))}
+.ptake-input.is-user input{border-color:color-mix(in srgb,var(--amber) 38%,var(--line))}
+.ptake-input em{font-style:normal;font-family:var(--mono);font-size:8px;color:var(--muted);white-space:nowrap}
+.ptake-input.is-user em{color:#96691f}
+.ptab-takeover-dot{width:6px;height:6px;border-radius:50%;background:var(--amber);flex:none;box-shadow:0 0 0 2px color-mix(in srgb,var(--amber) 15%,transparent)}
+.portal-frame.is-user-owned{border-color:color-mix(in srgb,var(--amber) 40%,var(--line))}
+@media (max-width:760px){
+  .ptake-bar{align-items:flex-start}
+  .ptake-input{flex-wrap:wrap}
+  .ptake-input em{margin-left:22px}
+}
+
 /* ============ 内部精选插件市场 ============ */
 .portal-market-banner{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 12px;padding:11px 13px;border:1px solid color-mix(in srgb,var(--blue) 22%,var(--line));border-radius:12px;background:linear-gradient(100deg,color-mix(in srgb,var(--blue) 8%,var(--surface)),var(--surface) 68%);text-align:left;font:inherit;color:inherit;cursor:pointer}
 .portal-market-banner:hover{border-color:var(--blue)}

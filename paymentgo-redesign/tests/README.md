@@ -2,7 +2,7 @@
 
 这些用例跑在提交的 `dist-3b1b-light/index.html` 单文件上（`file://`），不依赖 DSH 宿主。
 
-- `run-scenario-smoke.cjs`：7 组原型场景（首屏 / 注意力坐标 / 插件市场 / WeLink / 本体对话 / 本体代办 / 独立 HTML 无宿主降级）
+- `run-scenario-smoke.cjs`：8 组原型场景（首屏 / 注意力坐标 / 插件市场 / WeLink / 本体对话 / 本体代办 / 独立 HTML 无宿主降级 / 浏览器工作台输入权接管）
 - `exe-cdp-smoke.cjs`：Windows exe 启动后，通过 WebView2 CDP 检验页面真的加载
 - `windows-exe-smoke.ps1`：在 Windows CI 上启动 `PaymentGo-x64.exe` 并把 CDP 端点交给 Node 用例
 

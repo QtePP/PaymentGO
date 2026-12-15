@@ -517,6 +517,19 @@
   ];
   const MARKET_CATEGORIES = ["全部", "已安装", "数据", "协作", "效率", "质量"];
 
+  // 浏览器工作台门户：Agent 正在操作时的任务摘要；输入权在用户接管后必须显式交还。
+  const PORTAL_AGENT_TASKS = {
+    wisedevops: "读取需求列表 · 定位 PG-243",
+    code: "查看 PG-243 的变更记录",
+    testcases: "拉取 PG-248 的回归用例",
+    logs: "筛选支付结果页近 1 小时日志",
+    wisedba: "只读查看 PG-245 的数据库工单",
+    harmony: "安装 PG-248 到真机并读取日志",
+    cloud: "查看测试资源占用",
+    analytics: "查询通勤卡片埋点事件",
+    bot: "查看本机 Bot 运行状态",
+  };
+
   const state = {
     page: "board",
     view: "stage",
@@ -573,6 +586,8 @@
     portalQuery: "",
     marketQuery: "",
     marketFilter: "全部",
+    portalInputOwner: {},
+    portalDemoValue: {},
     marketInstalled: new Set(MARKET_PLUGINS.filter((p) => p.installed).map((p) => p.id)),
     marketDetailId: null,
     saActiveHidden: new Set(),
@@ -1097,10 +1112,10 @@
     const active = activeConversationSessions();
     return `<div class="portal-tabs" role="tablist" aria-label="快捷入口标签">
       <button type="button" role="tab" class="ptab ${state.portalTab === "library" ? "active" : ""}" data-action="portal-tab" data-id="library" aria-selected="${state.portalTab === "library"}">${icon("grid", 15)}快捷入口</button>
-      ${items.map((p) => `<div class="ptab-item ${state.portalTab === p.id ? "active" : ""}">
-        <button type="button" role="tab" class="ptab" data-action="portal-tab" data-id="${esc(p.id)}" aria-selected="${state.portalTab === p.id}"><span class="ptab-ic" style="--pc-accent:${esc(p.accent)}">${icon(p.icon || "grid", 14)}</span><span>${esc(p.name)}</span></button>
+      ${items.map((p) => { const owner = portalInputOwner(p.id); return `<div class="ptab-item ${state.portalTab === p.id ? "active" : ""}">
+        <button type="button" role="tab" class="ptab" data-action="portal-tab" data-id="${esc(p.id)}" aria-selected="${state.portalTab === p.id}"><span class="ptab-ic" style="--pc-accent:${esc(p.accent)}">${icon(p.icon || "grid", 14)}</span><span>${esc(p.name)}</span>${owner === "user" ? `<span class="ptab-takeover-dot" title="你已接管此门户" aria-label="你已接管此门户"></span>` : ""}</button>
         <button type="button" class="ptab-x" data-action="portal-close" data-id="${esc(p.id)}" aria-label="关闭 ${esc(p.name)}">×</button>
-      </div>`).join("")}
+      </div>`; }).join("")}
       ${active.length ? `<span class="ptab-sep" aria-hidden="true"></span><span class="ptab-group-label">${icon("spark", 13)}活跃对话</span>${active.map((s) => { const m = dshSessionModel(s); return `<div class="ptab-item ptab-session-item${m.running ? " running" : ""}">
         <button type="button" role="tab" class="ptab ptab-session" data-action="open-dsh-session" data-session-id="${esc(s.id)}" aria-selected="false" title="${esc(m.title)} · ${esc(m.sessionId)} · 打开 SuperAgent"><span class="ptab-ic" style="--pc-accent:${m.running ? "var(--blue)" : "var(--muted)"}">${icon("chat", 14)}</span><span class="ptab-session-title">${esc(m.title)}</span><span class="ptab-session-tail">#${esc(String(s.id).slice(-4))}</span><i class="ptab-live-dot" aria-hidden="true"></i></button>
         <button type="button" class="ptab-x" data-action="sa-active-hide" data-session-id="${esc(s.id)}" aria-label="从活跃对话中移除 ${esc(m.title)}（会话保留）">×</button>
@@ -1292,13 +1307,44 @@
       </div>`;
   }
 
+  function portalInputOwner(id) {
+    return state.portalInputOwner[id] === "user" ? "user" : "agent";
+  }
+
+  function portalTakeoverBlockHTML(p) {
+    const owner = portalInputOwner(p.id);
+    const task = p.agentTask || PORTAL_AGENT_TASKS[p.id] || "读取这个门户并整理需要你决定的事";
+    const value = state.portalDemoValue[p.id] || "";
+    return `<div class="ptake-bar ${owner}">
+      <div class="ptake-main">
+        <span class="ptake-icon">${icon(owner === "agent" ? "cpu" : "user", 15)}</span>
+        <div class="ptake-copy">
+          <div class="ptake-title"><b>${owner === "agent" ? "Agent 正在操作这个门户" : "你已接管这个门户"}</b><span class="ptake-badge">${owner === "agent" ? "Agent" : "你"}</span></div>
+          <small>${owner === "agent" ? `输入权：Agent · ${esc(task)} · 点「我来接管」或直接在下面输入就会接管` : "输入权：你 · Agent 已暂停输入，不会抢回焦点；改完点「交还给 Agent」恢复它的输入权"}</small>
+        </div>
+      </div>
+      <div class="ptake-actions">
+        ${owner === "agent"
+          ? `<button type="button" class="btn btn-ghost btn-sm" data-action="portal-takeover" data-id="${esc(p.id)}">${icon("user", 14)}我来接管</button>`
+          : `<button type="button" class="btn btn-primary btn-sm" data-action="portal-handback" data-id="${esc(p.id)}">${icon("cpu", 14)}交还给 Agent</button>`}
+      </div>
+    </div>
+    <label class="ptake-input${owner === "user" ? " is-user" : ""}">
+      <span>${icon(owner === "agent" ? "cpu" : "user", 13)}${owner === "agent" ? "Agent 的页面输入" : "你的页面输入"}</span>
+      <input type="text" data-portal-demo-input="${esc(p.id)}" value="${esc(value)}" placeholder="${owner === "agent" ? "在这里输入会立即接管输入权…" : "你现在拥有输入权，输入不会被打断…"}" aria-label="浏览器工作台页面输入">
+      <em>${owner === "agent" ? "Agent 持有输入权" : "Agent 已暂停"}</em>
+    </label>`;
+  }
+
   function portalOpenHTML(p) {
     if (p.market) return pluginMarketHTML();
     if (p.welink) return welinkPageHTML();
     if (p.host) return portalHostHTML(p);
+    const owner = portalInputOwner(p.id);
     return `${pageHead(p.name, `${p.category} · ${p.external ? "外部网站" : "内部门户"} · ${p.url}`, `<button type="button" class="btn btn-ghost btn-sm" data-action="portal-tab" data-id="library">${icon("grid", 14)}返回快捷入口</button><button type="button" class="btn btn-quiet btn-sm" data-action="portal-close" data-id="${esc(p.id)}">关闭此页</button>`)}
-      <div class="portal-frame">
+      <div class="portal-frame${owner === "user" ? " is-user-owned" : ""}">
         <div class="portal-frame-bar">${icon(p.icon || "grid", 16)}<span class="portal-url">${esc(p.external ? p.url : "portal://" + p.id)}</span><span class="portal-frame-type">${p.external ? "外部网站" : "内部门户"}</span></div>
+        ${portalTakeoverBlockHTML(p)}
         <div class="portal-frame-body">
           <div class="portal-placeholder-art" style="--pc-accent:${esc(p.accent)}">${icon(p.icon || "grid", 44)}</div>
           <h2>${esc(p.name)} 已打开</h2>
@@ -4406,10 +4452,29 @@
         renderApp();
         break;
       }
+      case "portal-takeover": {
+        const id = el.dataset.id || state.portalTab;
+        if (!id) break;
+        state.portalInputOwner[id] = "user";
+        renderApp();
+        toast("你已接管 · Agent 已暂停输入，不会抢回焦点");
+        break;
+      }
+      case "portal-handback": {
+        const id = el.dataset.id || state.portalTab;
+        if (state.portalTab !== id) { toast("请在被接管的门户标签里确认交还"); break; }
+        if (portalInputOwner(id) !== "user") break;
+        state.portalInputOwner[id] = "agent";
+        renderApp();
+        toast("已交还给 Agent · Agent 的输入权已恢复；你再次输入会重新接管");
+        break;
+      }
       case "portal-close": {
         const id = el.dataset.id;
         state.portalTabs = state.portalTabs.filter((x) => x !== id);
         if (state.portalTab === id) state.portalTab = "library";
+        delete state.portalInputOwner[id];
+        delete state.portalDemoValue[id];
         renderApp();
         toast("已关闭门户标签");
         break;
@@ -5056,6 +5121,18 @@
     } else if (t.id === "market-search-input") {
       state.marketQuery = t.value;
       refreshMarketGridOnly();
+    } else if (t.dataset.portalDemoInput) {
+      const id = t.dataset.portalDemoInput;
+      state.portalDemoValue[id] = t.value;
+      if (state.portalInputOwner[id] !== "user" && t.value.length > 0) {
+        state.portalInputOwner[id] = "user";
+        renderApp();
+        toast("你一输入，就接管了这个门户。Agent 已暂停输入。");
+        requestAnimationFrame(() => {
+          const next = [...document.querySelectorAll("[data-portal-demo-input]")].find((n) => n.dataset.portalDemoInput === id);
+          if (next) { next.focus(); try { next.setSelectionRange(next.value.length, next.value.length); } catch (error) { /* non-text input */ } }
+        });
+      }
     } else if (t.id === "welink-input") {
       state.welinkDraft = t.value;
     } else if (t.id === "sa-history-search") {

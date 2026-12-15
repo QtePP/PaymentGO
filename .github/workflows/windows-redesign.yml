@@ -75,7 +75,7 @@ jobs:
         shell: pwsh
         run: npm ci --prefix paymentgo-redesign/tests --no-audit --no-fund
 
-      - name: Browser scenario smoke (7 cases)
+      - name: Browser scenario smoke (8 cases)
         shell: pwsh
         run: node paymentgo-redesign/tests/run-scenario-smoke.cjs
 

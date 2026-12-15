@@ -109,6 +109,18 @@
 - **全部 36 个 SuperAgent →** 跳到 SuperAgent 总管页；没有宿主 session（独立 HTML）时活跃对话区块和标签自动不显示。
 - 门户搜索 / 分类 / 收藏 / 添加 / 导入 / 研发联调组不变。
 
+## 浏览器工作台门户 · Agent 输入权接管（对齐 DSH 0.3.0）
+
+标准门户页（WiseDevOps / 代码仓 / 测试用例平台 / 日志平台 / 鸿蒙真机 / 云服务 / 埋点 / Bot 平台…）顶部的浏览器工作台条里，新增「输入权」状态机，语义对齐 DSH 0.3.0 终端：
+
+- **Agent 持有输入权（默认）**：`Agent 正在操作这个门户` + `Agent` 徽标 + 当前任务（如 `读取需求列表 · 定位 PG-243`）；按钮「我来接管」；演示输入框提示「Agent 的页面输入 / 在这里输入会立即接管输入权…」。
+- **你已接管**：点「我来接管」后，状态变 `你已接管这个门户`，`Agent 已暂停输入，不会抢回焦点`，主按钮变成蓝色 **「交还给 Agent」**；门户标签出现琥珀小点，边框也变琥珀色。
+- **交还给 Agent**：点「交还给 Agent」→ 校验当前仍是同门户标签（`portalTab === id`）→ 切回 Agent 持有输入权，按钮恢复「我来接管」；toast `已交还给 Agent · Agent 的输入权已恢复；你再次输入会重新接管`。
+- **你再次输入就重新接管**：在演示输入框里输入会立刻把 owner 切回 user，保持焦点与光标位置；不需要再点「我来接管」。
+- **按标签隔离**：`state.portalInputOwner[id]` / `state.portalDemoValue[id]` 按门户 id 存；切到另一个门户标签仍是它自己的 Agent 状态；关闭门户标签会清掉该门户的 owner 与输入值。
+- 专属页（WeLink 消息 / 内部精选插件市场 / DSH 宿主）不走这条通用输入权条。
+- 这是离线原型的状态机演练（没有真实浏览器控制协议），但交互契约与 DSH 终端一致：接管后 Agent 暂停、必须显式交还、交还前不执行 Agent 输入、再次输入会重新接管。
+
 ## 内部精选插件市场
 
 - **入口**：快捷入口页顶部新增横幅「内部精选插件市场」（`12 个插件 · 已安装 6 · SQLite 搜索 / WeLink 接入 / 本体代办`），以及新的门户卡 `内部精选插件市场`（分类 `内部精选`、收藏，快捷入口共 14 个门户）。
@@ -288,10 +300,10 @@ node build.mjs
 
 - 用 `workbench/windows` 现有的 C# **WinForms + WebView2** 壳嵌入 `paymentgo-redesign/dist-3b1b-light/index.html`（只把 C# 当窗口/边界壳，原型 UI 不重写）。
 - 兼容处理：`src/index.html` 增加 `<meta name="pg-host" content="offline">`；`Shell.cs` 只放行 `about:srcdoc` / `about:blank` 的本地 iframe（原版功能 `legacy-frame` 用 srcdoc 嵌入），其他 frame / 新窗口 / 外链仍被拦截；`build.py` 允许唯一的 `legacy-frame` iframe。
-- GitHub Actions：`.github/workflows/windows-redesign.yml`（push `codex/pg-redesign-001` 或手动）。在 `windows-latest` 上：.NET SDK **10.0.405** → NSIS → `python windows/build.py --arch x64 --html ../paymentgo-redesign/dist-3b1b-light/index.html --out windows/dist-redesign` → `verify.py` 静态校验 PE / 内嵌 HTML / NSIS 内容 → npm ci → 跑 7 组浏览器场景 → 启动打包后的 `PaymentGo-x64.exe`，通过 `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=9223` 连上真实 WebView2（CDP）验首屏；产出 artifact `PaymentGo-redesign-Windows-x64`，含 `PaymentGo-x64.exe`、`PaymentGo-Setup-x64.exe`、`build.json`、`SHA256SUMS.txt`、`NOTICE.txt`、`versions.lock.json` 与 exe 截图。
+- GitHub Actions：`.github/workflows/windows-redesign.yml`（push `codex/pg-redesign-001` 或手动）。在 `windows-latest` 上：.NET SDK **10.0.405** → NSIS → `python windows/build.py --arch x64 --html ../paymentgo-redesign/dist-3b1b-light/index.html --out windows/dist-redesign` → `verify.py` 静态校验 PE / 内嵌 HTML / NSIS 内容 → npm ci → 跑 8 组浏览器场景 → 启动打包后的 `PaymentGo-x64.exe`，通过 `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=9223` 连上真实 WebView2（CDP）验首屏；产出 artifact `PaymentGo-redesign-Windows-x64`，含 `PaymentGo-x64.exe`、`PaymentGo-Setup-x64.exe`、`build.json`、`SHA256SUMS.txt`、`NOTICE.txt`、`versions.lock.json` 与 exe 截图。
 - 旧 `workbench/windows/dist` 的 exe 内嵌的是旧 `workbench/dist/PaymentGo.html`（且被 `.gitignore` 忽略、不在 git），不能拿来当新版 exe；必须用新 HTML 重新走 C# 打包链。
 - 本机没有 dotnet SDK / NSIS，无法直接生成本地新版 exe；Windows 打包由 GitHub Actions windows runner 完成。
-- 场景用例：`paymentgo-redesign/tests/run-scenario-smoke.cjs`（7 组：首屏/注意力坐标/插件市场/WeLink/本体对话/本体代办/无宿主降级）；`exe-cdp-smoke.cjs` + `windows-exe-smoke.ps1` 验真实 exe。本地（macOS）实测 **7/7 PASS**。
+- 场景用例：`paymentgo-redesign/tests/run-scenario-smoke.cjs`（8 组：首屏/注意力坐标/插件市场/WeLink/本体对话/本体代办/无宿主降级/浏览器工作台输入权接管）；`exe-cdp-smoke.cjs` + `windows-exe-smoke.ps1` 验真实 exe。本地（macOS）实测 **8/8 PASS**。
 - 本地跑：`cd paymentgo-redesign/tests && npm ci --no-audit --no-fund && node run-scenario-smoke.cjs`；可用 `PG_BROWSER_CHANNEL=msedge` 或 `PG_CHROME_PATH=…` 指定浏览器。
 - **Windows 实机结果（2026-12-15 21:46，Actions run 49554389801，全部绿）**：`Build PaymentGo x64 exe + setup exe`、`Verify PE + embedded HTML + NSIS contents`、`Browser scenario smoke (7 cases) 7/7`、`Launch packaged exe and attach to real WebView2 CDP` 全部成功。真实窗口标题 `PaymentGo · 离线演练`；WebView2 中 h1 = 交付概览、48 张需求卡、14 个门户、12 个插件、预设 pill「预设：交付优先 · 例外驱动」；CDP 断言通过（见 `shots-final/windows-exe-redesign.png` 和 `shots-final/windows-exe-board.png`）。CDP 端口只在测试环境变量 `PG_SMOKE_CDP_PORT` 设置时开启（通过 `CoreWebView2EnvironmentOptions.AdditionalBrowserArguments` 显式传递）。
 - 产物下载（本次）：`~/Downloads/PaymentGo-redesign-Windows-x64/workbench/windows/dist-redesign/` 含 `PaymentGo-x64.exe`（50MB 便携版）、`PaymentGo-Setup-x64.exe`（51MB 安装包）、`NOTICE.txt`、`SHA256SUMS.txt`、`build.json`、`versions.lock.json`。构建未企业签名；`build.json.windowsRuntimeTested` 是 build.py 构建时写的 `false`，应以本段运行日志 + 截图为准。
