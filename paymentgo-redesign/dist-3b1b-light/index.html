@@ -1503,6 +1503,75 @@ html[data-host-rail="1"] .rail{display:none}
 .ws-session-empty h3{margin:2px 0 0;font-size:14px;color:var(--ink);font-weight:600}
 .ws-session-empty p{margin:0;font-size:10.5px;line-height:1.65;max-width:480px}
 
+/* ============ WeLink 消息（当成微信；WeLinkCLI 接口） ============ */
+.wl-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:10px;color:var(--sub)}
+.wl-meta span{display:inline-flex;align-items:center;gap:5px}
+.wl-meta b{font-family:var(--mono);color:var(--ink);font-weight:650}
+.wl-layout{display:grid;grid-template-columns:218px minmax(0,1fr) 290px;gap:10px;align-items:start}
+.wl-threads,.wl-chat,.wl-extract{min-width:0}
+.wl-threads{display:flex;flex-direction:column;gap:3px;padding:8px 6px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.wl-threads-head{display:flex;align-items:center;justify-content:space-between;padding:5px 6px 7px;font-size:9px;color:var(--muted)}
+.wl-thread{position:relative;display:flex;align-items:flex-start;gap:7px;width:100%;padding:8px 6px;border:1px solid transparent;border-radius:9px;background:transparent;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.wl-thread:hover{background:var(--paper)}
+.wl-thread.active{background:var(--blue-soft);border-color:color-mix(in srgb,var(--blue) 22%,var(--line))}
+.wl-avatar{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;color:#fff;font-size:11px;font-weight:700;flex:none}
+.wl-thread-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.wl-thread-top{display:flex;align-items:center;gap:5px}
+.wl-thread-top b{font-size:10.5px;font-weight:650;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wl-thread-top em{margin-left:auto;font-style:normal;font-family:var(--mono);font-size:8px;color:var(--muted)}
+.wl-thread-main > small{font-size:8.5px;color:var(--muted)}
+.wl-thread-last{font-size:9px;line-height:1.45;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wl-unread{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 5px;border-radius:9px;background:var(--blue);color:#fff;font-size:9px;font-weight:650;flex:none}
+.wl-thread > .wl-unread{position:absolute;right:5px;bottom:6px;margin:0}
+.wl-chat{display:flex;flex-direction:column;min-height:520px;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.wl-chat-head{display:flex;align-items:center;gap:8px;padding:11px 13px;border-bottom:1px solid var(--line);background:var(--paper)}
+.wl-chat-head > div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.wl-chat-head b{font-size:12px;font-weight:650;color:var(--ink)}
+.wl-chat-head small{font-size:9px;color:var(--muted)}
+.wl-chat-tag{margin-left:auto;display:inline-flex;align-items:center;gap:4px;padding:2px 5px;border:1px solid var(--line);border-radius:5px;background:var(--surface);font-family:var(--mono);font-size:8px;color:var(--muted);flex:none}
+.wl-messages{display:flex;flex-direction:column;gap:8px;flex:1;min-height:250px;max-height:350px;overflow-y:auto;padding:14px 12px}
+.wl-msg{display:flex;align-items:flex-end;gap:5px;max-width:88%}
+.wl-msg.me{align-self:flex-end;flex-direction:row-reverse}
+.wl-msg-av{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;color:#fff;font-size:9px;font-weight:700;flex:none}
+.wl-bubble{min-width:0;padding:7px 9px;border:1px solid var(--line);border-radius:10px 10px 10px 3px;background:var(--paper)}
+.wl-msg.me .wl-bubble{background:var(--blue-soft);border-color:#cfe1eb;border-radius:10px 10px 3px 10px}
+.wl-bubble small{display:block;margin-bottom:2px;font-size:8px;color:var(--muted)}
+.wl-bubble p{margin:0;font-size:10.5px;line-height:1.6;color:var(--ink-2);white-space:pre-wrap;overflow-wrap:anywhere}
+.wl-composer{padding:10px 12px 12px;border-top:1px solid var(--line);background:var(--surface)}
+.wl-label{display:block;margin-bottom:5px;font-size:9.5px;font-weight:650;color:var(--sub)}
+.wl-input{display:block;width:100%;min-height:56px;padding:8px 9px;border:1px solid var(--line-2);border-radius:9px;background:var(--paper);resize:vertical;font:inherit;font-size:11px;line-height:1.55;color:var(--ink);outline:none}
+.wl-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 12%,transparent)}
+.wl-compose-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:8.5px;color:var(--muted)}
+.wl-compose-foot > span{display:inline-flex;align-items:center;gap:4px}
+.wl-compose-foot > div{display:flex;gap:5px}
+.wl-extract{display:flex;flex-direction:column;gap:8px}
+.wl-panel{padding:10px 11px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.wl-panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:8px}
+.wl-panel-head h3{margin:2px 0 0;font-size:11px;font-weight:650;color:var(--ink)}
+.wl-panel-count{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:19px;padding:0 5px;border:1px solid var(--line);border-radius:9px;background:var(--paper);font-family:var(--mono);font-size:9px;color:var(--sub);flex:none}
+.wl-cand{margin-bottom:6px;padding:8px 9px;border:1px solid var(--line);border-radius:9px;background:var(--paper)}
+.wl-cand:last-child{margin-bottom:0}
+.wl-cand.done{opacity:.78}
+.wl-cand code{font-family:var(--mono);font-size:8px;color:var(--blue)}
+.wl-cand p{margin:3px 0 2px;font-size:10px;line-height:1.55;color:var(--ink-2)}
+.wl-cand > small{display:block;font-size:8.5px;line-height:1.45;color:var(--muted)}
+.wl-cand .wl-todo-title{margin:0 0 3px;font-size:10.5px;font-weight:600;color:var(--ink)}
+.wl-cand-actions{display:flex;gap:4px;margin-top:6px}
+.wl-cand-done{display:inline-flex;align-items:center;gap:3px;margin-top:6px;font-size:8.5px;font-weight:650;color:#2d9160}
+.wl-cand-done.muted{color:var(--muted);font-weight:500}
+.wl-empty-small{margin:0;font-size:9.5px;line-height:1.55;color:var(--muted)}
+.wl-extract-note{display:flex;align-items:flex-start;gap:5px;margin:0;padding:0 2px;font-size:8.5px;line-height:1.55;color:var(--muted)}
+@media (max-width:1100px){
+  .wl-layout{grid-template-columns:200px minmax(0,1fr)}
+  .wl-extract{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}
+  .wl-extract .wl-panel{flex:1;min-width:220px}
+}
+@media (max-width:760px){
+  .wl-layout{grid-template-columns:1fr}
+  .wl-threads{max-height:240px;overflow-y:auto}
+  .wl-chat{min-height:0}
+}
+
 /* ============ SuperAgent 总管 · 用户分身 ============ */
 .sa-manager{margin:2px 0 16px;padding:16px 18px 12px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(120deg,var(--surface),var(--paper));box-shadow:0 6px 18px rgba(16,25,40,.04)}
 .sa-manager-main{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -2273,6 +2342,59 @@ html[data-theme="3b1b-light"] .attention-map-modal{--fm-ink:#172b42;--fm-muted:#
     return { type: "dsh", label: "DSH", bot: "", runId: "", weLinkAssistant: "" };
   }
 
+  // WeLink 消息：把 WeLink 当微信。WeLinkCLI 是接口边界；演示用静态线程 + 待同步队列。
+  // 真实接入只需把 listThreads/listMessages/pullSince/sendMessage 换成 welinkcli 的实现。
+  const WELINK_THREADS = [
+    { id: "wl-gaoyuan", name: "高远", subtitle: "SE · 测试方案", avatar: "高", color: "#3f6fd8", unread: 1, draft: "收到，我下午确认 PG-243 的分级提醒方向和口径。" },
+    { id: "wl-shenyue", name: "沈越 · 测试验收", subtitle: "测试验收 · 回归回执", avatar: "沈", color: "#2d9160", unread: 1, draft: "收到，我看一下 PG-248 的 12/12 回归回执。" },
+    { id: "wl-gu-chuan", name: "顾川 · 云侧", subtitle: "云侧 · 幂等回执", avatar: "顾", color: "#6b57c9", unread: 0, draft: "收到，幂等回执到了告诉我，先不进入验证。" },
+    { id: "wl-group", name: "支付交付群", subtitle: "群聊 · 6 人", avatar: "群", color: "#b4802f", unread: 2, draft: "收到，今天下班前更新 PRD 和验收结论，并和顾川对一下 PG-247 券后价。" },
+  ];
+  const WELINK_MESSAGES = [
+    { id: "wl-m1", seq: 1, threadId: "wl-gaoyuan", role: "them", author: "高远", time: "15:02", text: "PG-243 我按「分级提醒」方向出了第二版测试方案，你确认下这个方向？" },
+    { id: "wl-m2", seq: 2, threadId: "wl-gaoyuan", role: "me", author: "我", time: "15:03", text: "可以，先把强提醒和延迟确认两条验收口径列出来。" },
+    { id: "wl-m3", seq: 3, threadId: "wl-gaoyuan", role: "them", author: "高远", time: "15:04", text: "好，我 18:00 前把口径和检查点补齐。" },
+    { id: "wl-m4", seq: 4, threadId: "wl-shenyue", role: "them", author: "沈越", time: "14:41", text: "PG-248 弱网缓存回归 12/12 通过，回执已经传到测试记录。" },
+    { id: "wl-m5", seq: 5, threadId: "wl-shenyue", role: "me", author: "我", time: "14:52", text: "好，我下午看一眼三条验收口径。" },
+    { id: "wl-m6", seq: 6, threadId: "wl-shenyue", role: "them", author: "沈越", time: "14:53", text: "收到；弱网缓存超过 10 分钟要提示刷新这条也覆盖了。" },
+    { id: "wl-m7", seq: 7, threadId: "wl-gu-chuan", role: "them", author: "顾川", time: "13:57", text: "余额通知去重的幂等回执还在跑，云侧流水线跑完我回你。" },
+    { id: "wl-m8", seq: 8, threadId: "wl-gu-chuan", role: "me", author: "我", time: "14:10", text: "好，先别进验证。" },
+    { id: "wl-m9", seq: 9, threadId: "wl-group", role: "them", author: "王敏", time: "15:10", text: "明天 10:30 评审支付结果页和负一屏，请大家把 PRD 的验收结论更新一下。" },
+    { id: "wl-m10", seq: 10, threadId: "wl-group", role: "me", author: "林芮", time: "15:12", text: "收到，我今天下班前更新。" },
+    { id: "wl-m11", seq: 11, threadId: "wl-group", role: "them", author: "王敏", time: "15:13", text: "另外 @林芮 PG-247 券后价展示的版本还要跟顾川对一下。" },
+  ];
+  const WELINK_PENDING = [
+    { id: "wl-m12", seq: 12, threadId: "wl-gaoyuan", role: "them", author: "高远", time: "15:32", text: "补充：PG-243 的检查点我补到 4 条了，你确认时看一下。" },
+    { id: "wl-m13", seq: 13, threadId: "wl-shenyue", role: "them", author: "沈越", time: "15:34", text: "回执补传了一条 14:55 的云侧确认。" },
+  ];
+  const WELINK_ONTOLOGY_CANDIDATES = [
+    { id: "wo1", threadId: "wl-gaoyuan", predicate: "decision.style", value: "PG-243 原型方向选「分级提醒」：先小范围灰度", source: "高远 · 15:02", confidence: "高" },
+    { id: "wo2", threadId: "wl-shenyue", predicate: "decision.style", value: "PG-248 弱网缓存超过 10 分钟必须提示刷新", source: "沈越 · 14:53", confidence: "中" },
+    { id: "wo3", threadId: "wl-gu-chuan", predicate: "risk.boundary", value: "云侧幂等回执未到，余额通知去重不进入验证", source: "顾川 · 13:57", confidence: "高" },
+    { id: "wo4", threadId: "wl-group", predicate: "pref.comm", value: "评审前先更新 PRD 的验收结论", source: "王敏 · 15:10", confidence: "中" },
+    { id: "wo5", threadId: "wl-gaoyuan", predicate: "risk.boundary", value: "PG-243 未确认前不进入发布", source: "高远 · 15:32", confidence: "中", needsMessage: "wl-m12" },
+  ];
+  const WELINK_TODO_CANDIDATES = [
+    { id: "wt1", threadId: "wl-gaoyuan", title: "确认 PG-243 分级提醒方向与测试口径", meta: "高远 · WeLink · 今天 18:00 前", tag: "WeLink", req: "PG-243" },
+    { id: "wt2", threadId: "wl-shenyue", title: "验收 PG-248 弱网缓存三条口径", meta: "沈越 · WeLink · 回归 12/12 通过", tag: "WeLink", req: "PG-248" },
+    { id: "wt3", threadId: "wl-gu-chuan", title: "跟进云侧幂等回执（等待中）", meta: "顾川 · WeLink · 回执未到，不催", tag: "WeLink", req: "PG-245" },
+    { id: "wt4", threadId: "wl-group", title: "明天 10:30 前更新 PRD 的验收结论", meta: "支付交付群 · WeLink · PG-247 券后价同步顾川", tag: "WeLink", req: "PG-247" },
+    { id: "wt5", threadId: "wl-gaoyuan", title: "确认 PG-243 新增的第 4 个检查点", meta: "高远 · WeLink · 恢复同步后新消息", tag: "WeLink", req: "PG-243", needsMessage: "wl-m12" },
+  ];
+  const WeLinkCLI = {
+    listThreads() { return WELINK_THREADS.map((t) => ({ ...t })); },
+    listMessages({ threadId, sinceSeq = 0 } = {}) {
+      return WELINK_MESSAGES.filter((m) => (!threadId || m.threadId === threadId) && (m.seq == null || m.seq > sinceSeq)).map((m) => ({ ...m }));
+    },
+    pullSince(cursor) { return WELINK_PENDING.filter((m) => m.seq > cursor).map((m) => ({ ...m })); },
+    sendMessage({ threadId, text }) {
+      const msg = { id: `wl-out-${Date.now()}`, threadId, role: "me", author: "我（用户分身）", time: "刚刚", text: String(text || "").trim() };
+      WELINK_MESSAGES.push(msg);
+      return { ...msg };
+    },
+  };
+  if (typeof window !== "undefined") window.WeLinkCLI = WeLinkCLI;
+
   const MODELS = [
     { id: "deepseek-v3.2", name: "DeepSeek V3.2", by: "DeepSeek · 主力", calls: 6210, success: "99.6%", p95: "1.1s", tokens: "4.2M", trend: [8, 9, 7, 9, 8, 10, 9, 9, 10, 8, 9, 10] },
     { id: "deepseek-r1", name: "DeepSeek R1", by: "DeepSeek · 深度推理", calls: 3120, success: "99.1%", p95: "2.6s", tokens: "2.1M", trend: [5, 6, 6, 7, 6, 5, 7, 8, 7, 6, 7, 7] },
@@ -2360,6 +2482,7 @@ html[data-theme="3b1b-light"] .attention-map-modal{--fm-ink:#172b42;--fm-muted:#
     { id: "cloud", name: "云服务", category: "运维", desc: "设备云 / 测试资源", fav: false, accent: "#7b61c9", icon: "server", url: "cloud.local/console" },
     { id: "analytics", name: "埋点", category: "运营", desc: "事件 / 回执 / 查询", fav: false, accent: "#b4802f", icon: "pulse", url: "analytics.local/streams" },
     { id: "bot", name: "Bot 平台", category: "团队", desc: "本机与服务器", fav: false, accent: "#3f6fd8", icon: "cpu", url: "bot.local/agents" },
+    { id: "welink", name: "WeLink 消息", category: "团队", desc: "微信式消息 · 本体 / 待办 / 回复", fav: true, accent: "#2d9160", icon: "chat", url: "welink.local/messages", welink: true },
     { id: "dsh-host", name: "DSH 宿主", category: "宿主", desc: "新会话 · 插件 · 自动化任务 · 更多", fav: false, accent: "#5b6b82", icon: "layers", url: "dsh://host", host: true },
     { id: "google", name: "Google", category: "外部", desc: "外部网站", fav: false, accent: "#4d7cff", icon: "search", url: "https://www.google.com", external: true },
     { id: "bilibili", name: "Bilibili", category: "外部", desc: "外部网站", fav: false, accent: "#c25788", icon: "play", url: "https://www.bilibili.com", external: true },
@@ -2408,6 +2531,11 @@ html[data-theme="3b1b-light"] .attention-map-modal{--fm-ink:#172b42;--fm-muted:#
     wsPickerFor: "",
     saSelected: new Set(),
     saSourceFilter: "all",
+    welinkThreadId: "wl-gaoyuan",
+    welinkCursor: 11,
+    welinkDraft: "",
+    welinkOntologyDone: {},
+    welinkTodoDone: {},
     portals: PORTAL_SEED.map((p) => ({ ...p })),
     portalTab: "library",
     portalTabs: ["wisedevops", "harmony", "cloud", "analytics"],
@@ -2959,7 +3087,8 @@ html[data-theme="3b1b-light"] .attention-map-modal{--fm-ink:#172b42;--fm-muted:#
         <span class="portal-active-go">${icon("arrow", 14)}</span>
       </button>`; }).join("")}</div>
     </section>` : "";
-    return `${pageHead("快捷入口", "常用门户和活跃对话收在一处；需要时直接点标签。门户只提供入口，真正的判断和对话仍在 DSH。", `<button type="button" class="btn btn-ghost btn-sm" data-action="portal-import-open">${icon("import", 14)}从浏览器导入</button><button type="button" class="btn btn-primary btn-sm" data-action="portal-add-open">${icon("plus", 14)}添加门户</button>`)}
+    const wlUnread = welinkUnreadTotal();
+    return `${pageHead("快捷入口", "常用门户和活跃对话收在一处；需要时直接点标签。门户只提供入口，真正的判断和对话仍在 DSH。", `<button type="button" class="btn btn-ghost btn-sm" data-action="portal-open" data-id="welink">${icon("chat", 14)}WeLink 消息${wlUnread ? `<span class="wl-unread">${wlUnread}</span>` : ""}</button><button type="button" class="btn btn-ghost btn-sm" data-action="portal-import-open">${icon("import", 14)}从浏览器导入</button><button type="button" class="btn btn-primary btn-sm" data-action="portal-add-open">${icon("plus", 14)}添加门户</button>`)}
       ${activeHTML}
       <div class="portal-toolbar">
         <label class="portal-search">${icon("search", 16)}<input id="portal-search-input" type="search" value="${esc(state.portalQuery)}" placeholder="搜索门户名称、网址或别名" aria-label="搜索门户" autocomplete="off"></label>
@@ -2972,7 +3101,81 @@ html[data-theme="3b1b-light"] .attention-map-modal{--fm-ink:#172b42;--fm-muted:#
       <div class="portal-foot"><span id="portal-count">${filteredPortals().length} 个门户</span><button type="button" class="link-btn" data-action="portal-group-open">${icon("spark", 14)}打开研发联调组 ${icon("arrow", 13)}</button></div>`;
   }
 
+  function welinkThread(id) {
+    return WELINK_THREADS.find((t) => t.id === id) || WELINK_THREADS[0];
+  }
+  function welinkMessagesFor(threadId) {
+    return WELINK_MESSAGES.filter((m) => m.threadId === threadId);
+  }
+  function welinkUnreadTotal() {
+    return WELINK_THREADS.reduce((n, t) => n + (t.unread || 0), 0);
+  }
+  function welinkCandidateVisible(c) {
+    return !c.needsMessage || WELINK_MESSAGES.some((m) => m.id === c.needsMessage);
+  }
+  function addOntologyFactFromWeLink(c) {
+    const key = String(c.predicate || "").split(".")[0];
+    const group = SUPERAGENT_ONTOLOGY.groups.find((g) => g.key === key);
+    if (!group) return;
+    if (group.facts.some((f) => f.p === c.predicate && f.v === c.value)) return;
+    group.facts.push({ p: c.predicate, v: c.value, src: `WeLink · ${c.source}` });
+  }
+
+  function welinkPageHTML() {
+    const thread = welinkThread(state.welinkThreadId);
+    state.welinkThreadId = thread.id;
+    if (thread.unread) thread.unread = 0;
+    const msgs = welinkMessagesFor(thread.id);
+    const unread = welinkUnreadTotal();
+    const ontology = WELINK_ONTOLOGY_CANDIDATES.filter((c) => c.threadId === thread.id && welinkCandidateVisible(c));
+    const todos = WELINK_TODO_CANDIDATES.filter((c) => c.threadId === thread.id && welinkCandidateVisible(c));
+    return `${pageHead("WeLink 消息", "把 WeLink 当微信：消息从 WeLinkCLI 进来 → 候选本体 / 候选待办 → 回复与断线恢复。", `<button type="button" class="btn btn-ghost btn-sm" data-action="welink-sync">${icon("retry", 14)}同步新消息 · cursor #${state.welinkCursor}</button><button type="button" class="btn btn-quiet btn-sm" data-action="portal-tab" data-id="library">${icon("grid", 14)}返回快捷入口</button>`)}
+      <div class="wl-meta"><span>${icon("chat", 13)}WeLinkCLI 已连接 · ${WELINK_THREADS.length} 个会话 · ${unread} 条未读</span><span>同步游标 <b>#${state.welinkCursor}</b></span><span>把 WeLink 当成微信：线程 / 消息 / 未读 / 回复</span></div>
+      <div class="wl-layout">
+        <aside class="wl-threads" aria-label="WeLink 会话">
+          <div class="wl-threads-head"><div class="section-label">WeLink 会话</div><span>${WELINK_THREADS.length} 个</span></div>
+          ${WELINK_THREADS.map((t) => { const tm = welinkMessagesFor(t.id); const last = tm[tm.length - 1]; return `<button type="button" class="wl-thread${t.id === thread.id ? " active" : ""}" data-action="welink-thread" data-id="${esc(t.id)}" aria-pressed="${t.id === thread.id}">
+            <span class="wl-avatar" style="background:${esc(t.color)}">${esc(t.avatar)}</span>
+            <span class="wl-thread-main"><span class="wl-thread-top"><b>${esc(t.name)}</b><em>${esc(last ? last.time : "")}</em></span><small>${esc(t.subtitle)}</small><span class="wl-thread-last">${esc(last ? last.text : "暂无消息")}</span></span>
+            ${t.unread ? `<span class="wl-unread">${t.unread}</span>` : ""}
+          </button>`; }).join("")}
+        </aside>
+        <section class="wl-chat" aria-label="WeLink 对话内容">
+          <div class="wl-chat-head"><span class="wl-avatar" style="background:${esc(thread.color)}">${esc(thread.avatar)}</span><div><b>${esc(thread.name)}</b><small>${esc(thread.subtitle)} · WeLink 会话</small></div><span class="wl-chat-tag">${icon("lock", 12)}WeLinkCLI</span></div>
+          <div class="wl-messages" id="welink-messages">
+            ${msgs.map((m) => `<div class="wl-msg ${m.role === "me" ? "me" : "them"}">
+              ${m.role === "me" ? "" : `<span class="wl-msg-av" style="background:${esc(thread.color)}">${esc(thread.avatar)}</span>`}
+              <div class="wl-bubble"><small>${esc(m.author)} · ${esc(m.time)}</small><p>${esc(m.text)}</p></div>
+            </div>`).join("")}
+          </div>
+          <div class="wl-composer">
+            <label class="wl-label" for="welink-input">通过 WeLink 助手回复「${esc(thread.name)}」</label>
+            <textarea id="welink-input" class="wl-input" rows="2" placeholder="写回复，或点「分身起草」按本体填一句…">${esc(state.welinkDraft)}</textarea>
+            <div class="wl-compose-foot"><span>${icon("info", 12)}发送前由你确认；总管不自动外发</span><div><button type="button" class="btn btn-ghost btn-sm" data-action="welink-draft">${icon("spark", 13)}分身起草</button><button type="button" class="btn btn-primary btn-sm" data-action="welink-send">${icon("arrow", 13)}发送回复</button></div></div>
+          </div>
+        </section>
+        <aside class="wl-extract" aria-label="从 WeLink 消息提炼">
+          <section class="wl-panel">
+            <div class="wl-panel-head"><div><div class="section-label">本体候选</div><h3>补进用户分身本体</h3></div><span class="wl-panel-count">${ontology.length}</span></div>
+            ${ontology.length ? ontology.map((c) => { const done = state.welinkOntologyDone[c.id]; return `<div class="wl-cand${done === "accepted" ? " done" : ""}">
+              <code>${esc(c.predicate)}</code><p>${esc(c.value)}</p><small>来自 ${esc(c.source)} · 置信度 ${esc(c.confidence)}</small>
+              ${done === "accepted" ? `<span class="wl-cand-done">${icon("check", 12)} 已写入本体</span>` : done === "ignored" ? `<span class="wl-cand-done muted">已忽略</span>` : `<div class="wl-cand-actions"><button type="button" class="btn btn-ghost btn-xs" data-action="welink-onto-accept" data-id="${esc(c.id)}">采纳</button><button type="button" class="btn btn-quiet btn-xs" data-action="welink-onto-ignore" data-id="${esc(c.id)}">忽略</button></div>`}
+            </div>`; }).join("") : `<p class="wl-empty-small">当前对话没有待确认的本体候选。</p>`}
+          </section>
+          <section class="wl-panel">
+            <div class="wl-panel-head"><div><div class="section-label">待办候选</div><h3>加入我的待办</h3></div><span class="wl-panel-count">${todos.length}</span></div>
+            ${todos.length ? todos.map((c) => `<div class="wl-cand${state.welinkTodoDone[c.id] ? " done" : ""}">
+              <p class="wl-todo-title">${esc(c.title)}</p><small>${esc(c.meta)}</small>
+              ${state.welinkTodoDone[c.id] ? `<span class="wl-cand-done">${icon("check", 12)} 已加入我的待办</span>` : `<div class="wl-cand-actions"><button type="button" class="btn btn-primary btn-xs" data-action="welink-todo-add" data-id="${esc(c.id)}">＋ 加入待办</button></div>`}
+            </div>`).join("") : `<p class="wl-empty-small">当前对话没有待办候选。</p>`}
+          </section>
+          <p class="wl-extract-note">${icon("info", 13)}本体事实与待办都先给候选，点采纳 / 加入才写入；WeLink 是微信式外部消息，不是另一个 agent。</p>
+        </aside>
+      </div>`;
+  }
+
   function portalOpenHTML(p) {
+    if (p.welink) return welinkPageHTML();
     if (p.host) return portalHostHTML(p);
     return `${pageHead(p.name, `${p.category} · ${p.external ? "外部网站" : "内部门户"} · ${p.url}`, `<button type="button" class="btn btn-ghost btn-sm" data-action="portal-tab" data-id="library">${icon("grid", 14)}返回快捷入口</button><button type="button" class="btn btn-quiet btn-sm" data-action="portal-close" data-id="${esc(p.id)}">关闭此页</button>`)}
       <div class="portal-frame">
@@ -5953,6 +6156,81 @@ html[data-theme="3b1b-light"] .attention-map-modal{--fm-ink:#172b42;--fm-muted:#
         }
         break;
       }
+      case "welink-thread": {
+        state.welinkThreadId = el.dataset.id || "wl-gaoyuan";
+        welinkThread(state.welinkThreadId).unread = 0;
+        state.welinkDraft = "";
+        renderApp();
+        requestAnimationFrame(() => { const box = document.getElementById("welink-messages"); if (box) box.scrollTop = box.scrollHeight; });
+        break;
+      }
+      case "welink-sync": {
+        const fresh = WeLinkCLI.pullSince(state.welinkCursor);
+        if (!fresh.length) { toast("已是最新 · 没有新的 WeLink 消息"); break; }
+        const known = new Set(WELINK_MESSAGES.map((m) => m.id));
+        let added = 0;
+        let maxSeq = state.welinkCursor;
+        for (const m of fresh) {
+          if (known.has(m.id)) continue;
+          known.add(m.id);
+          WELINK_MESSAGES.push(m);
+          added++;
+          maxSeq = Math.max(maxSeq, Number(m.seq) || 0);
+          if (m.threadId !== state.welinkThreadId) {
+            const t = welinkThread(m.threadId);
+            t.unread = (t.unread || 0) + 1;
+          }
+        }
+        state.welinkCursor = maxSeq;
+        renderApp();
+        toast(added ? `已同步 ${added} 条新消息 · cursor #${maxSeq}；右侧出现新的待办候选` : "没有新的 WeLink 消息（已去重）");
+        break;
+      }
+      case "welink-draft": {
+        const t = welinkThread(state.welinkThreadId);
+        state.welinkDraft = t.draft || "收到。";
+        renderApp();
+        requestAnimationFrame(() => document.getElementById("welink-input")?.focus());
+        break;
+      }
+      case "welink-send": {
+        const ta = document.getElementById("welink-input");
+        const text = (ta?.value ?? state.welinkDraft).trim();
+        if (!text) { toast("先写一句回复"); break; }
+        const t = welinkThread(state.welinkThreadId);
+        WeLinkCLI.sendMessage({ threadId: t.id, text });
+        state.welinkDraft = "";
+        renderApp();
+        requestAnimationFrame(() => { const box = document.getElementById("welink-messages"); if (box) box.scrollTop = box.scrollHeight; });
+        toast(`已通过 WeLink 助手回复 ${t.name} · 等待回执`);
+        break;
+      }
+      case "welink-onto-accept": {
+        const c = WELINK_ONTOLOGY_CANDIDATES.find((x) => x.id === el.dataset.id);
+        if (!c) break;
+        state.welinkOntologyDone[c.id] = "accepted";
+        addOntologyFactFromWeLink(c);
+        renderApp();
+        toast(`已写入本体 · ${c.predicate} · 来源 WeLink`);
+        break;
+      }
+      case "welink-onto-ignore": {
+        state.welinkOntologyDone[el.dataset.id] = "ignored";
+        renderApp();
+        toast("已忽略这条本体候选");
+        break;
+      }
+      case "welink-todo-add": {
+        const c = WELINK_TODO_CANDIDATES.find((x) => x.id === el.dataset.id);
+        if (!c) break;
+        if (!PERSONAL_TODOS.some((t) => t.id === `wlt-${c.id}`)) {
+          PERSONAL_TODOS.push({ id: `wlt-${c.id}`, title: c.title, meta: c.meta, tag: c.tag || "WeLink" });
+        }
+        state.welinkTodoDone[c.id] = true;
+        renderApp();
+        toast("已加入我的待办 · 来源 WeLink");
+        break;
+      }
       case "open-req": openReq(el.dataset.id); break;
       case "open-trace": {
         openTraceFor(el.dataset.id || state.drawer, el.dataset.step);
@@ -6289,6 +6567,8 @@ html[data-theme="3b1b-light"] .attention-map-modal{--fm-ink:#172b42;--fm-muted:#
     } else if (t.id === "portal-search-input") {
       state.portalQuery = t.value;
       refreshPortalGridOnly();
+    } else if (t.id === "welink-input") {
+      state.welinkDraft = t.value;
     }
   });
 
