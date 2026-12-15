@@ -1577,6 +1577,8 @@ html[data-host-rail="1"] .rail{display:none}
 .oc-pending{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 9px;padding:8px 10px;border:1px solid color-mix(in srgb,var(--amber) 35%,var(--line));border-radius:9px;background:color-mix(in srgb,var(--amber) 7%,var(--surface));font-size:10px;color:var(--sub)}
 .oc-pending code{font-family:var(--mono);font-size:9px;color:var(--blue)}
 .oc-pending > div{display:flex;gap:4px}
+.oc-action-pending b{font-weight:650;color:var(--ink)}
+.oc-action-pending{margin-top:2px}
 .oc-quick{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 7px}
 .oc-compose{display:flex;align-items:flex-end;gap:6px}
 .oc-compose textarea{flex:1;min-height:46px;padding:8px 9px;border:1px solid var(--line-2);border-radius:9px;background:var(--paper);font:inherit;font-size:11px;line-height:1.5;color:var(--ink);resize:vertical;outline:none}

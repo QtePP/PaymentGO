@@ -1584,6 +1584,8 @@ html[data-host-rail="1"] .rail{display:none}
 .oc-pending{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 9px;padding:8px 10px;border:1px solid color-mix(in srgb,var(--amber) 35%,var(--line));border-radius:9px;background:color-mix(in srgb,var(--amber) 7%,var(--surface));font-size:10px;color:var(--sub)}
 .oc-pending code{font-family:var(--mono);font-size:9px;color:var(--blue)}
 .oc-pending > div{display:flex;gap:4px}
+.oc-action-pending b{font-weight:650;color:var(--ink)}
+.oc-action-pending{margin-top:2px}
 .oc-quick{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 7px}
 .oc-compose{display:flex;align-items:flex-end;gap:6px}
 .oc-compose textarea{flex:1;min-height:46px;padding:8px 9px;border:1px solid var(--line-2);border-radius:9px;background:var(--paper);font:inherit;font-size:11px;line-height:1.5;color:var(--ink);resize:vertical;outline:none}
@@ -2933,6 +2935,7 @@ html[data-theme="3b1b"] .attention-map-modal{--fm-ink:#eaf4ff;--fm-muted:#9cb3cb
     welinkTodoDone: {},
     ontologyChat: [],
     ontologyChatPending: "",
+    ontologyPendingAction: null,
     portals: PORTAL_SEED.map((p) => ({ ...p })),
     portalTab: "library",
     portalTabs: ["wisedevops", "harmony", "cloud", "analytics"],
@@ -3548,7 +3551,7 @@ html[data-theme="3b1b"] .attention-map-modal{--fm-ink:#eaf4ff;--fm-muted:#9cb3cb
           <div class="wl-composer">
             <label class="wl-label" for="welink-input">通过 WeLink 助手回复「${esc(thread.name)}」</label>
             <textarea id="welink-input" class="wl-input" rows="2" placeholder="写回复，或点「分身起草」按本体填一句…">${esc(state.welinkDraft)}</textarea>
-            <div class="wl-compose-foot"><span>${icon("info", 12)}发送前由你确认；总管不自动外发</span><div><button type="button" class="btn btn-ghost btn-sm" data-action="welink-draft">${icon("spark", 13)}分身起草</button><button type="button" class="btn btn-primary btn-sm" data-action="welink-send">${icon("arrow", 13)}发送回复</button></div></div>
+            <div class="wl-compose-foot"><span>${icon("info", 12)}发送前由你确认；总管不自动外发</span><div><button type="button" class="btn btn-ghost btn-sm" data-action="welink-twin-reply" title="按本体和当前对话直接代你回复；验收确认不代发">${icon("spark", 13)}分身代回</button><button type="button" class="btn btn-ghost btn-sm" data-action="welink-draft">${icon("doc", 13)}分身起草</button><button type="button" class="btn btn-primary btn-sm" data-action="welink-send">${icon("arrow", 13)}发送回复</button></div></div>
           </div>
         </section>
         <aside class="wl-extract" aria-label="从 WeLink 消息提炼">
@@ -5955,6 +5958,15 @@ html[data-theme="3b1b"] .attention-map-modal{--fm-ink:#eaf4ff;--fm-muted:#9cb3cb
     { group: "risk", keys: ["边界", "禁区", "不该", "不能", "红线"] },
     { group: "habit", keys: ["习惯", "每天", "日常", "早上"] },
   ];
+  function twinReplyGuard(text) {
+    return /(验收通过|确认验收|同意验收|批准发布|我确认验收|验收确认)/.test(String(text || ""))
+      ? "这条涉及验收 / 发布确认，按本体边界必须由你本人决定；分身不能代发。"
+      : "";
+  }
+  function ontChatThreadByName(who) {
+    const n = String(who || "").replace(/^@/, "").trim();
+    return WELINK_THREADS.find((t) => t.name.includes(n) || n.includes(t.name.split(" · ")[0]) || (t.id === "wl-group" && /群/.test(n)));
+  }
   function ontologyChatInit() {
     if (!Array.isArray(state.ontologyChat) || !state.ontologyChat.length) {
       state.ontologyChat = [{
@@ -6018,6 +6030,32 @@ html[data-theme="3b1b"] .attention-map-modal{--fm-ink:#eaf4ff;--fm-muted:#9cb3cb
       }
       return true;
     }
+    const reply = /^(?:(?:帮我|让分身|替我|请分身|请)\s*)?(?:回复|代回)\s*@?([^\s:：]+)\s*[:：]\s*(.+)$/.exec(text);
+    if (reply) {
+      const who = reply[1].trim();
+      const content = reply[2].trim();
+      const t = ontChatThreadByName(who);
+      if (!t) {
+        state.ontologyChat.push({ role: "onto", text: `没找到名叫「${who}」的 WeLink 会话。当前可代回：${WELINK_THREADS.map((x) => x.name).join(" / ")}。`, time: "刚刚" });
+        return true;
+      }
+      const blocked = twinReplyGuard(content);
+      if (blocked) {
+        state.ontologyPendingAction = null;
+        state.ontologyChat.push({ role: "onto", text: `${blocked}\n请你自己在 WeLink 里确认或手动发送。`, time: "刚刚" });
+        return true;
+      }
+      state.ontologyPendingAction = { type: "welink-reply", threadId: t.id, threadName: t.name, text: content };
+      state.ontologyChat.push({ role: "onto", text: `可以。我会用 WeLink 助手回复「${t.name}」：\n“${content}”\n这是代你回复，点「确认发送」才会发出；我不会代你确认验收。`, time: "刚刚" });
+      return true;
+    }
+    const create = /^(?:(?:让分身|让总管|请分身|请总管|帮我|请|让)\s*)?(?:新建|创建|开一个|建一个|加一个)\s*(?:一个)?\s*(?:SuperAgent|superagent|subagent|子代理|分身)\s*[:：]?\s*(.*)$/i.exec(text);
+    if (create) {
+      const task = create[1].trim();
+      state.ontologyPendingAction = { type: "new-superagent", text: task };
+      state.ontologyChat.push({ role: "onto", text: `可以。总管会新建一个 SuperAgent${task ? `，并派出首任务：\n“${task}”` : "（空白会话）"}。点「确认新建」后执行；新 SuperAgent 会继承你的本体。`, time: "刚刚" });
+      return true;
+    }
     state.ontologyChat.push({ role: "onto", text: ontologyChatAnswer(text), time: "刚刚" });
     return true;
   }
@@ -6032,15 +6070,25 @@ html[data-theme="3b1b"] .attention-map-modal{--fm-ink:#eaf4ff;--fm-muted:#9cb3cb
 
   function ontologyChatModalHTML() {
     ontologyChatInit();
-    const quick = ["我的沟通偏好是什么？", "我定过哪些决定？", "哪些事不该替我做？", "我是谁？"];
+    const quick = [
+      { label: "我的沟通偏好是什么？", text: "我的沟通偏好是什么？" },
+      { label: "我定过哪些决定？", text: "我定过哪些决定？" },
+      { label: "哪些事不该替我做？", text: "哪些事不该替我做？" },
+      { label: "我是谁？", text: "我是谁？" },
+      { label: "代回高远", text: "回复高远：收到，我下午确认 PG-243 的分级提醒方向。" },
+      { label: "新建一个 subagent", text: "新建 SuperAgent：核对 PG-243 的 4 个检查点" },
+    ];
+    const action = state.ontologyPendingAction;
+    const actionLabel = action ? (action.type === "welink-reply" ? `WeLink 代回「${action.threadName}」：${action.text}` : `新建 SuperAgent${action.text ? `：${action.text}` : "（空白会话）"}`) : "";
     return modalShell(`
-      <div class="modal-head"><div><div class="eyebrow">SuperAgent 总管 · 用户分身本体</div><h2>和本体对话</h2><p class="modal-sub">直接问本体：身份 / 目标 / 判断 / 偏好 / 决策 / 关系 / 边界 / 习惯。回答只引用已确认的本体事实并带来源；也可以说「记住：pref.comm = …」写入候选，确认才生效。</p></div></div>
+      <div class="modal-head"><div><div class="eyebrow">SuperAgent 总管 · 用户分身本体</div><h2>和本体对话</h2><p class="modal-sub">直接问本体：身份 / 目标 / 判断 / 偏好 / 决策 / 关系 / 边界 / 习惯。本体也能替你做事：说「回复高远：…」或「新建 SuperAgent：…」，确认后执行。</p></div></div>
       <div class="modal-body ontology-chat-modal">
         <div class="oc-log" id="oc-log">${state.ontologyChat.map(ontologyChatBubbleHTML).join("")}</div>
         ${state.ontologyChatPending ? `<div class="oc-pending"><span>${icon("alert", 14)}待确认写入：<code>${esc(state.ontologyChatPending.predicate)}</code> = ${esc(state.ontologyChatPending.value)}</span><div><button type="button" class="btn btn-quiet btn-xs" data-action="ontology-chat-discard">先不</button><button type="button" class="btn btn-primary btn-xs" data-action="ontology-chat-commit">确认写入本体</button></div></div>` : ""}
-        <div class="oc-quick">${quick.map((q) => `<button type="button" class="chip" data-action="ontology-chat-ask" data-text="${esc(q)}">${esc(q)}</button>`).join("")}</div>
-        <div class="oc-compose"><textarea id="ontology-chat-input" rows="2" placeholder="问本体，或说「记住：pref.comm = 先给结论」…" aria-label="和本体对话"></textarea><button type="button" class="btn btn-primary btn-sm" data-action="ontology-chat-send">${icon("arrow", 13)}问本体</button></div>
-        <div class="modal-foot"><span class="foot-note">${icon("info", 13)} 回答来自已确认的 ontology 事实；新事实只先列候选，点「确认写入本体」才写入，不替你确认。</span><div class="foot-actions"><button type="button" class="btn btn-ghost btn-sm" data-action="open-sa-ontology">看完整本体</button><button type="button" class="btn btn-quiet btn-sm" data-action="close-modal">关闭</button></div></div>
+        ${action ? `<div class="oc-pending oc-action-pending"><span>${icon(action.type === "welink-reply" ? "chat" : "spark", 14)}<b>分身动作待确认</b>　${esc(actionLabel)}</span><div><button type="button" class="btn btn-quiet btn-xs" data-action="ontology-action-discard">先不</button><button type="button" class="btn btn-primary btn-xs" data-action="ontology-action-execute">${action.type === "welink-reply" ? "确认发送" : "确认新建"}</button></div></div>` : ""}
+        <div class="oc-quick">${quick.map((q) => `<button type="button" class="chip" data-action="ontology-chat-ask" data-text="${esc(q.text)}">${esc(q.label)}</button>`).join("")}</div>
+        <div class="oc-compose"><textarea id="ontology-chat-input" rows="2" placeholder="问本体；或说「回复高远：…」「新建 SuperAgent：…」「记住：pref.comm = …」…" aria-label="和本体对话"></textarea><button type="button" class="btn btn-primary btn-sm" data-action="ontology-chat-send">${icon("arrow", 13)}问本体</button></div>
+        <div class="modal-foot"><span class="foot-note">${icon("info", 13)} 回答来自已确认的本体事实；新事实 / 对外回复 / 新建 SuperAgent 都先列候选，点确认才执行；验收确认等边界动作分身不能代做。</span><div class="foot-actions"><button type="button" class="btn btn-ghost btn-sm" data-action="open-sa-ontology">看完整本体</button><button type="button" class="btn btn-quiet btn-sm" data-action="close-modal">关闭</button></div></div>
       </div>`, { label: "和本体对话", wide: true });
   }
 
@@ -6691,6 +6739,19 @@ html[data-theme="3b1b"] .attention-map-modal{--fm-ink:#eaf4ff;--fm-muted:#9cb3cb
         requestAnimationFrame(() => document.getElementById("welink-input")?.focus());
         break;
       }
+      case "welink-twin-reply": {
+        const t = welinkThread(state.welinkThreadId);
+        const text = (t.draft || "").trim();
+        if (!text) { toast("当前对话没有可用的分身回复草稿"); break; }
+        const blocked = twinReplyGuard(text);
+        if (blocked) { toast(blocked); break; }
+        WeLinkCLI.sendMessage({ threadId: t.id, text });
+        state.welinkDraft = "";
+        renderApp();
+        requestAnimationFrame(() => { const box = document.getElementById("welink-messages"); if (box) box.scrollTop = box.scrollHeight; });
+        toast(`分身已代你回复 ${t.name} · 依据本体与当前对话`);
+        break;
+      }
       case "welink-send": {
         const ta = document.getElementById("welink-input");
         const text = (ta?.value ?? state.welinkDraft).trim();
@@ -6934,6 +6995,53 @@ html[data-theme="3b1b"] .attention-map-modal{--fm-ink:#eaf4ff;--fm-muted:#9cb3cb
         state.ontologyChat.push({ role: "onto", text: "好，这条不写入本体。", time: "刚刚" });
         renderModal();
         ontologyChatFollowUp();
+        break;
+      }
+      case "ontology-action-discard": {
+        state.ontologyPendingAction = null;
+        state.ontologyChat.push({ role: "onto", text: "好，这个动作不执行。", time: "刚刚" });
+        renderModal();
+        ontologyChatFollowUp();
+        break;
+      }
+      case "ontology-action-execute": {
+        const action = state.ontologyPendingAction;
+        if (!action) break;
+        if (action.type === "welink-reply") {
+          const blocked = twinReplyGuard(action.text);
+          if (blocked) {
+            state.ontologyPendingAction = null;
+            state.ontologyChat.push({ role: "onto", text: blocked, time: "刚刚" });
+            renderModal();
+            ontologyChatFollowUp();
+            break;
+          }
+          WeLinkCLI.sendMessage({ threadId: action.threadId, text: action.text });
+          state.ontologyPendingAction = null;
+          state.ontologyChat.push({ role: "onto", text: `已用 WeLink 助手代你回复「${action.threadName}」：\n“${action.text}”\n来源：用户分身本体 · 经你确认`, time: "刚刚" });
+          renderApp();
+          renderModal();
+          ontologyChatFollowUp();
+          toast(`分身已代你回复 ${action.threadName}`);
+          break;
+        }
+        if (action.type === "new-superagent") {
+          if (!(window.parent && window.parent !== window)) {
+            state.ontologyPendingAction = null;
+            state.ontologyChat.push({ role: "onto", text: "独立 HTML 预览没有 DSH 宿主，无法新建 SuperAgent；请在 DSH 插件里再试。", time: "刚刚" });
+            renderModal();
+            ontologyChatFollowUp();
+            break;
+          }
+          const actionText = action.text || "";
+          state.ontologyPendingAction = null;
+          state.ontologyChat.push({ role: "onto", text: `已交给 DSH SuperAgent 总管：新建一个 SuperAgent${actionText ? `，首任务：${actionText}` : ""}。`, time: "刚刚" });
+          window.parent.postMessage({ type: "paymentgo:superagent-command", source: "paymentgo-redesign", command: "new", text: actionText }, "*");
+          renderModal();
+          ontologyChatFollowUp();
+          toast("分身已让总管新建一个 SuperAgent");
+          break;
+        }
         break;
       }
       case "back-to-assist": state.newFlow = null; state.modalError = ""; renderModal(); break;
