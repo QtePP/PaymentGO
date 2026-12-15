@@ -5,6 +5,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $exePath = (Resolve-Path -LiteralPath $Exe).Path
 $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = "--remote-debugging-port=$Port"
+$env:PG_SMOKE_CDP_PORT = "$Port"
 $cdp = "http://127.0.0.1:$Port"
 Write-Output "CDP args env: $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS"
 $runtimeKeys = @(

@@ -76,7 +76,18 @@ internal sealed class Workspace : Form
         {
             string data = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
                 "PaymentGoWorkbench", Profile, "WebView2");
-            var environment = await CoreWebView2Environment.CreateAsync(userDataFolder: data);
+            CoreWebView2EnvironmentOptions? options = null;
+            var smokePort = Environment.GetEnvironmentVariable("PG_SMOKE_CDP_PORT");
+            if (!string.IsNullOrWhiteSpace(smokePort) && int.TryParse(smokePort, out var parsedPort))
+            {
+                // Test-only surface: enabling this environment variable opens a local CDP port
+                // for the Windows runner smoke. Normal launches do not set it.
+                options = new CoreWebView2EnvironmentOptions
+                {
+                    AdditionalBrowserArguments = "--remote-debugging-port=" + parsedPort,
+                };
+            }
+            var environment = await CoreWebView2Environment.CreateAsync(userDataFolder: data, options: options);
             if (shuttingDown) return;
             if (!string.Equals(Path.TrimEndingDirectorySeparator(environment.UserDataFolder),
                     Path.TrimEndingDirectorySeparator(data), StringComparison.OrdinalIgnoreCase))
